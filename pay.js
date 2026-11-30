@@ -30,7 +30,7 @@
   function save(b) { try { sessionStorage.setItem('mr_buyer', JSON.stringify(b)); } catch (x) {} }
   function send(data) {
     try {
-      var fd = new URLSearchParams(); Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+      var fd = new URLSearchParams(); Object.keys(data).forEach(function (k) { fd.append(k, data[k]); }); if (window.mrNguon) { var _n = window.mrNguon(); fd.append('nguon', _n.nguon); fd.append('chien_dich', _n.chien_dich); fd.append('mau_quang_cao', _n.mau_quang_cao); } 
       fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true });
     } catch (x) {}
   }
@@ -60,6 +60,7 @@
       var q = new URLSearchParams(location.search), out = {};
       try { out = JSON.parse(sessionStorage.getItem('mr_utm') || '{}') || {}; } catch (x) {}
       if (q.get('utm_source')) { out.source = q.get('utm_source'); out.campaign = q.get('utm_campaign') || ''; out.ad = q.get('utm_content') || ''; }
+      if (!out.source && window.mrNguon) { var n = window.mrNguon(); if (n.nguon !== 'truc-tiep') { out.source = n.nguon; out.campaign = n.chien_dich; out.ad = n.mau_quang_cao; } }
       return out;
     }
     /* Tạo đơn có mã riêng ở máy chủ. Máy chủ lỗi thì dùng mã cũ (tiền tố + số Zalo) để khách vẫn chuyển được. */

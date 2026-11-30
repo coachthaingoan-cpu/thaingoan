@@ -346,6 +346,7 @@ h2{font-size:28px;line-height:36px}
 .qz select{width:100%;min-height:52px;padding:12px 14px;border:1px solid #CFC4AE;border-radius:10px;background:#fff;font:400 16px/24px 'Be Vietnam Pro',system-ui,sans-serif;color:#14262B}
 .opt-l{font-weight:400;color:#4A5C61}
 </style>
+<script src="nguon.js"></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1873158107039231&ev=PageView&noscript=1" alt=""></noscript>
@@ -700,7 +701,7 @@ h2{font-size:28px;line-height:36px}
       var fd = new FormData();
       Object.keys(lead).forEach(function (k) { fd.append(k, lead[k]); });
       Object.keys(extra).forEach(function (k) { fd.append(k, extra[k]); });
-      fd.append('source', '06-money-root-check');
+      fd.append('source', '06-money-root-check'); if (window.mrNguon) { var _n = window.mrNguon(); fd.append('nguon', _n.nguon); fd.append('chien_dich', _n.chien_dich); fd.append('mau_quang_cao', _n.mau_quang_cao); } 
       fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true });
     } catch (x) {}
   }

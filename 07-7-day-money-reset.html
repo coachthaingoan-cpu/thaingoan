@@ -323,6 +323,7 @@ h2{font-size:28px;line-height:36px}
 .day .how{font-size:14.5px;line-height:23px;color:#4A5C61;margin-top:6px}
 .day .ben b{font-weight:600;color:#0F2A33;background:linear-gradient(transparent 62%,rgba(201,169,106,.32) 62%)}
 </style>
+<script src="nguon.js"></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1873158107039231&ev=PageView&noscript=1" alt=""></noscript>
@@ -702,7 +703,7 @@ h2{font-size:28px;line-height:36px}
       try { sessionStorage.setItem('mr_reset_buyer', JSON.stringify(buyer)); } catch (x) {}
       track('Lead', { content_name: o ? '7-Day Money Reset' : '7-Day Money Reset, chờ mở bán' });
       if (!isPh(CONFIG.formEndpoint)) {
-        try { var fd = new FormData(); Object.keys(buyer).forEach(function (k) { fd.append(k, buyer[k]); }); fd.append('trangthai', o ? 'sang-thanh-toan' : 'cho-mo-ban'); fd.append('source', '07-7-day-money-reset'); fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true }); } catch (x) {}
+        try { var fd = new FormData(); Object.keys(buyer).forEach(function (k) { fd.append(k, buyer[k]); }); fd.append('trangthai', o ? 'sang-thanh-toan' : 'cho-mo-ban'); fd.append('source', '07-7-day-money-reset'); if (window.mrNguon) { var _n = window.mrNguon(); fd.append('nguon', _n.nguon); fd.append('chien_dich', _n.chien_dich); fd.append('mau_quang_cao', _n.mau_quang_cao); }  fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true }); } catch (x) {}
       }
       if (o) { window.location.href = CONFIG.nextUrl + (force ? '?preview=open' : ''); } else { form.closest('[data-box]').classList.add('sent'); }
     });

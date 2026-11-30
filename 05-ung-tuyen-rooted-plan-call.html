@@ -370,6 +370,7 @@ h2{font-size:28px;line-height:36px}
 @media(min-width:768px){.case dl div{grid-template-columns:200px 1fr;gap:16px}}
 @media(min-width:900px){.case-grid{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}.case .tshot{margin-bottom:0}}
 </style>
+<script src="nguon.js"></script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1873158107039231&ev=PageView&noscript=1" alt=""></noscript>
@@ -670,7 +671,7 @@ h2{font-size:28px;line-height:36px}
       c4_gia_dinh: radio('q4a'), c4_vo_chong: radio('q4b'), c4_muc_hieu: radio('q4c'), c4_chong_du: radio('q4d'),
       c5: txt('q5'), c6_cam_ket: checks('q6').join(' | '), c6_hoc_phi: radio('q6b') };
     if (!isPh(CONFIG.formEndpoint)) {
-      try { var fd = new FormData(); Object.keys(a).forEach(function (k) { fd.append(k, a[k]); }); fd.append('source', '05-ung-tuyen-rooted-plan-call'); fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true }); } catch (x) {}
+      try { var fd = new FormData(); Object.keys(a).forEach(function (k) { fd.append(k, a[k]); }); fd.append('source', '05-ung-tuyen-rooted-plan-call'); if (window.mrNguon) { var _n = window.mrNguon(); fd.append('nguon', _n.nguon); fd.append('chien_dich', _n.chien_dich); fd.append('mau_quang_cao', _n.mau_quang_cao); }  fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true }); } catch (x) {}
     }
     track('SubmitApplication', { hoc_phi: a.c6_hoc_phi });
     document.body.classList.add('done');
