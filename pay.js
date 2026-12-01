@@ -117,7 +117,8 @@
       box.hidden = false; dlg.querySelector('#mrp-a').hidden = true;
       Array.prototype.forEach.call(box.querySelectorAll('.mrp-cp'), function (btn) { btn.onclick = function () { copy(btn.getAttribute('data-c'), btn); }; });
       box.querySelector('#mrp-done').onclick = function () {
-        send({ source: 'don-hang', fullname: b2.fullname || '', zalo: b2.zalo || '', email: b2.email || '', goi: o.goi, so_tien: o.amount, noi_dung_ck: code, trang: location.pathname.replace('/', '') });
+        /* Có máy chủ (live): đơn chỉ ghi vào Sheet một lần, lúc SePay báo tiền về (lib/sheet.js). Không ghi thêm ở đây để khỏi trùng dòng. */
+        if (!live) { send({ source: 'don-hang', fullname: b2.fullname || '', zalo: b2.zalo || '', email: b2.email || '', goi: o.goi, so_tien: o.amount, noi_dung_ck: code, trang: location.pathname.replace('/', '') }); }
         if (!live) {
           if (o.onDone) { o.onDone(); }
           setTimeout(function () { window.location.href = o.next; }, 300);
