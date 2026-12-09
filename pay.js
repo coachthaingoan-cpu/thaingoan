@@ -2,7 +2,7 @@
 (function () {
   var BANK = { code: 'ACB', acc: '51449897', name: 'HO KINH DOANH COACH THAI NGOAN BINH AN TAI CHINH', label: 'ACB, Ngân hàng TMCP Á Châu' };
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVv_4f-BZKnlcRw48q89jmtYKAjD6To7Qu_i4j21tG2KSu9RdLm1yz0vMdY--Nlb8pPw/exec';
-  var ZALO = '0914309986';
+  var ZALO = '0566503999';
 
   var css = '.mrp{border:0;padding:0;margin:auto;border-radius:16px;max-width:420px;width:calc(100% - 24px);background:#F7F2E8;color:#14262B;font-family:"Be Vietnam Pro",system-ui,sans-serif}' +
     '.mrp::backdrop{background:rgba(11,33,40,.72)}' +
@@ -112,7 +112,7 @@
         '<div class="mrp-row"><span>Nội dung</span><b>' + esc(code) + '<button class="mrp-cp" type="button" data-c="' + esc(code) + '">Chép</button></b></div>' +
         '</div><p class="mrp-note">' + (live ? '<b>Chị giữ nguyên nội dung chuyển khoản</b> để hệ thống tự xác nhận. Tiền về, trang này tự chuyển tiếp. ' : '') +
         'Chuyển xong, chị bấm nút dưới. Link Zoom gửi qua email và Zalo trong 24 giờ. Cần hỗ trợ, chị nhắn Zalo ' +
-        '<a href="https://zalo.me/' + ZALO + '" target="_blank" rel="noopener">0914 309 986</a>.</p>' +
+        '<a href="https://zalo.me/' + ZALO + '" target="_blank" rel="noopener">056 6503 999</a>.</p>' +
         '<button class="mrp-btn" type="button" id="mrp-done">Tôi đã chuyển khoản</button>';
       box.hidden = false; dlg.querySelector('#mrp-a').hidden = true;
       Array.prototype.forEach.call(box.querySelectorAll('.mrp-cp'), function (btn) { btn.onclick = function () { copy(btn.getAttribute('data-c'), btn); }; });
@@ -127,7 +127,7 @@
         /* Có mã đơn: chờ ngân hàng báo tiền về, trang tự chuyển khi xác nhận. */
         var w = me.querySelector('#mrp-b');
         w.innerHTML = '<h3>Đang chờ ngân hàng xác nhận…</h3><p class="mrp-sub">Thường mất 10 đến 60 giây. Chị giữ trang này mở, tiền về là trang tự chuyển tiếp.</p>' +
-          '<p class="mrp-note">Mã đơn của chị: <b>' + esc(code) + '</b></p><div id="mrp-late" hidden><p class="mrp-note">Sau 2 phút vẫn chưa thấy? Chị nhắn Zalo <a href="https://zalo.me/' + ZALO + '" target="_blank" rel="noopener">0914 309 986</a> kèm mã đơn, mình kiểm tra ngay. Chỗ của chị vẫn được giữ.</p>' +
+          '<p class="mrp-note">Mã đơn của chị: <b>' + esc(code) + '</b></p><div id="mrp-late" hidden><p class="mrp-note">Sau 2 phút vẫn chưa thấy? Chị nhắn Zalo <a href="https://zalo.me/' + ZALO + '" target="_blank" rel="noopener">056 6503 999</a> kèm mã đơn, mình kiểm tra ngay. Chỗ của chị vẫn được giữ.</p>' +
           '<button class="mrp-btn" type="button" id="mrp-skip">Tiếp tục</button></div>';
         setTimeout(function () {
           var late = me.querySelector('#mrp-late'); if (!late) { return; }
