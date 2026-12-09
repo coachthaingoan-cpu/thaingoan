@@ -8,6 +8,7 @@ const vnc = require("../lib/vnc-connect");
 const PRODUCTS = {
   ws: { prefix: "MR", amount: 299000, name: "Money Root Workshop 10-11/12", tag: "WS" },
   vip: { prefix: "VIP", amount: 200000, name: "Nang cap VIP Money Root Workshop", tag: "VIP" },
+  tt7: { prefix: "TT", amount: 2999000, name: "Thu thach 7 ngay Tra luong cho minh 20-26/12", tag: "TT7" },
 };
 const BUMP = { amount: 99000, name: "Money Date Kit", tag: "KIT" };
 

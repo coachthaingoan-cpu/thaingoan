@@ -45,7 +45,7 @@
     var need = !(b.fullname && b.zalo && b.email);
     if (dlg) { dlg.remove(); }
     dlg = document.createElement('dialog'); dlg.className = 'mrp'; dlg.setAttribute('aria-label', 'Chuyển khoản');
-    var form = need ? '<p class="mrp-sub">Chị điền thông tin để Thái Ngoan gửi link Zoom sau khi nhận tiền.</p>' +
+    var form = need ? '<p class="mrp-sub">' + (o.formNote || 'Chị điền thông tin để Thái Ngoan gửi link Zoom sau khi nhận tiền.') + '</p>' +
       '<div class="mrp-f"><label for="mrp-n">Họ và tên</label><input id="mrp-n" autocomplete="name" value="' + esc(b.fullname || '') + '"><span class="mrp-err">Chị điền họ tên giúp em.</span></div>' +
       '<div class="mrp-f"><label for="mrp-z">Số Zalo</label><input id="mrp-z" inputmode="tel" autocomplete="tel" value="' + esc(b.zalo || '') + '"><span class="mrp-err">Số Zalo 10 số, ví dụ 0912345678.</span></div>' +
       '<div class="mrp-f"><label for="mrp-m">Email</label><input id="mrp-m" type="email" autocomplete="email" value="' + esc(b.email || '') + '"><span class="mrp-err">Email chưa đúng.</span></div>' +
@@ -111,7 +111,7 @@
         '<div class="mrp-row"><span>Số tiền</span><b>' + vnd(o.amount) + '<button class="mrp-cp" type="button" data-c="' + o.amount + '">Chép</button></b></div>' +
         '<div class="mrp-row"><span>Nội dung</span><b>' + esc(code) + '<button class="mrp-cp" type="button" data-c="' + esc(code) + '">Chép</button></b></div>' +
         '</div><p class="mrp-note">' + (live ? '<b>Chị giữ nguyên nội dung chuyển khoản</b> để hệ thống tự xác nhận. Tiền về, trang này tự chuyển tiếp. ' : '') +
-        'Chuyển xong, chị bấm nút dưới. Link Zoom gửi qua email và Zalo trong 24 giờ. Cần hỗ trợ, chị nhắn Zalo ' +
+        'Chuyển xong, chị bấm nút dưới. ' + (o.after || 'Link Zoom gửi qua email và Zalo trong 24 giờ.') + ' Cần hỗ trợ, chị nhắn Zalo ' +
         '<a href="https://zalo.me/' + ZALO + '" target="_blank" rel="noopener">056 6503 999</a>.</p>' +
         '<button class="mrp-btn" type="button" id="mrp-done">Tôi đã chuyển khoản</button>';
       box.hidden = false; dlg.querySelector('#mrp-a').hidden = true;

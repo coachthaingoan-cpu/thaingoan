@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chào mừng chị vào Thử thách 7 ngày | Thái Ngoan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2A33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F7F2E8;color:#14262B;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:17px;line-height:28px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1{font:600 36px/42px 'Cormorant Garamond',Georgia,serif;color:#F7F2E8}
+.hero{background:#0F2A33;color:#D6DCD8;padding:44px 0}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:13px;font-weight:600;color:#C9A96A;margin-bottom:10px}
+.sub{margin-top:12px}
+.sec{padding:36px 0}
+.card{background:#FFFDF8;border:1px solid rgba(201,169,106,.45);border-radius:14px;padding:22px;margin-bottom:16px}
+.card h2{font:600 24px/30px 'Cormorant Garamond',Georgia,serif;margin-bottom:8px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;background:#C9A96A;color:#0F2A33;font-weight:600;text-decoration:none;margin-top:12px}
+.btn:hover{background:#D7BC83}
+.muted{font-size:15px;line-height:24px;color:#4A5C61}
+ol{padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:26px}
+.foot{font-size:13px;line-height:20px;color:#4A5C61;text-align:center;padding:12px 20px 40px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">ĐÃ NHẬN HỌC PHÍ</p>
+    <h1>Chào mừng chị vào Thử thách 7 Ngày Trả Lương Cho Mình</h1>
+    <p class="sub">Ngày 1 bắt đầu Chủ Nhật 20/12. Kỳ lương đầu tiên của chị: 01/01/2027.</p>
+  </div>
+</header>
+<section class="sec">
+  <div class="wrap">
+    <div class="card">
+      <h2>Bước 1. Vào nhóm Zalo của thử thách</h2>
+      <div id="has-group" hidden>
+        <p class="muted">Mọi bài, video và lịch live đều gửi trong nhóm này.</p>
+        <a class="btn" id="group-link" href="#" target="_blank" rel="noopener">Vào nhóm Zalo thử thách</a>
+      </div>
+      <div id="no-group">
+        <p class="muted">Trợ lý Thái Ngoan sẽ thêm chị vào nhóm qua số Zalo chị vừa điền, chậm nhất 12 giờ. Nếu chị muốn vào ngay, nhắn Zalo trợ lý kèm mã đơn.</p>
+        <a class="btn" href="https://zalo.me/0566503999" target="_blank" rel="noopener">Nhắn Zalo Trợ lý · 056 6503 999</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bước 2. Chuẩn bị trước, 5 phút</h2>
+      <ol>
+        <li>Bật thông báo nhóm Zalo để không lỡ tin 7h sáng.</li>
+        <li>Mở app ngân hàng của tài khoản kinh doanh, tìm sẵn sao kê tháng 11 (dùng ở Ngày 2).</li>
+        <li>Chọn sẵn một khung 20 phút mỗi ngày từ 20/12 đến 26/12.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Lịch live</h2>
+      <p class="muted">Thứ Ba 22/12, 20h · Chủ Nhật 27/12, 20h. Link Zoom gửi trong nhóm.</p>
+    </div>
+  </div>
+</section>
+<p class="foot">Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.<br>Hỗ trợ Zalo <a href="https://zalo.me/0566503999" target="_blank" rel="noopener">056 6503 999</a></p>
+<script>
+/* Dán link nhóm Zalo thử thách vào đây khi đã tạo nhóm. Để trống thì trang hiện nút nhắn Zalo trợ lý. */
+var ZALO_GROUP = '';
+if (ZALO_GROUP) {
+  document.getElementById('group-link').href = ZALO_GROUP;
+  document.getElementById('has-group').hidden = false;
+  document.getElementById('no-group').hidden = true;
+}
+</script>
+</body>
+</html>
