@@ -682,6 +682,8 @@ h2{font-size:28px;line-height:36px}
     if (!isPh(CONFIG.formEndpoint)) {
       try { var fd = new FormData(); Object.keys(a).forEach(function (k) { fd.append(k, a[k]); }); fd.append('source', '09-dat-cuoc-goi'); if (window.mrNguon) { var _n = window.mrNguon(); fd.append('nguon', _n.nguon); fd.append('chien_dich', _n.chien_dich); fd.append('mau_quang_cao', _n.mau_quang_cao); } fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true }); } catch (x) {}
     }
+    /* Lưu thêm vào Supabase (bảng vnc_leads, type booking) để đọc và lọc phiếu nhanh. */
+    try { var sb = Object.assign({ type: 'booking', trang: '09-dat-cuoc-goi' }, a); if (window.mrNguon) { var _s = window.mrNguon(); sb.source = _s.nguon; sb.campaign = _s.chien_dich; sb.ad = _s.mau_quang_cao; } fetch('/api/vnc-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sb), keepalive: true }); } catch (x) {}
     track('SubmitApplication', { hinh_thuc: a.hinh_thuc });
     document.body.classList.add('done');
     document.getElementById('kq-dat').classList.add('show');
