@@ -150,7 +150,7 @@ h2{font-size:27px;line-height:34px;margin-bottom:14px}
     nb.fullname = n.value.trim(); nb.zalo = clean(z.value); nb.email = m.value.trim();
     try { sessionStorage.setItem('mr_buyer', JSON.stringify(nb)); } catch (x) {}
     try { if (typeof fbq === 'function') { fbq('track', 'InitiateCheckout', { value: 2999000, currency: 'VND', content_name: 'Thu thach 7 ngay' }); } } catch (x) {}
-    MRPay.open({ kind: 'tt7', amount: 2999000, prefix: 'TT', goi: 'Thử thách 7 ngày', next: NEXT, after: 'Trợ lý Thái Ngoan thêm chị vào nhóm Zalo thử thách trong 12 giờ.', formNote: 'Chị điền thông tin để Ngoan thêm chị vào nhóm thử thách.' });
+    MRPay.open({ kind: 'tt7', amount: 2999000, prefix: 'TT', goi: 'Thử thách 7 ngày', next: NEXT, after: 'Tiền về, trang tự chuyển sang link vào nhóm Zalo thử thách.', formNote: 'Chị điền thông tin để Ngoan thêm chị vào nhóm thử thách.' });
   });
 })();
 </script>
