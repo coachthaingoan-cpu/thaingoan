@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/", "destination": "/00-workshop-mien-phi.html" },
     { "source": "/thu-thach", "destination": "/09-thu-thach-7-ngay.html" },
+    { "source": "/buoi-2", "destination": "/02-thanh-toan-workshop.html" },
     { "source": "/ung-tuyen", "destination": "/05-ung-tuyen-rooted-plan-call.html" }
   ]
 }
