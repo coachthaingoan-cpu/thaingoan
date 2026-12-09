@@ -104,7 +104,6 @@ h2{font-size:27px;line-height:34px;margin-bottom:14px}
 <section class="sec" style="padding-top:0" id="dk">
   <div class="wrap">
     <div class="card" id="box">
-      <div class="closed">Thử thách đã đóng đăng ký lúc 23h59 Thứ Hai 14/12. Chị cần hỗ trợ, nhắn Zalo <a href="https://zalo.me/0566503999" target="_blank" rel="noopener">056 6503 999</a>.</div>
       <p class="eyebrow" style="color:#7A5C24;margin-bottom:4px">HỌC PHÍ CHO CÁC CHỊ TRONG PHÒNG</p>
       <div class="price"><strong>2.999.000đ</strong></div>
       <p class="back">Làm đủ 7 ngày, <b>1.000.000đ quay về tài khoản Tài sản</b> của chị trước 31/12. Thực chất chị đầu tư 1.999.000đ.</p>
@@ -136,20 +135,13 @@ h2{font-size:27px;line-height:34px;margin-bottom:14px}
 <script src="pay.js"></script>
 <script>
 (function () {
-  var CLOSE_AT = new Date('2026-12-14T23:59:59+07:00').getTime();
   var NEXT = '10-cam-on-thu-thach.html';
-  var preview = /[?&]preview=open/.test(location.search);
-  var box = document.getElementById('box'), go = document.getElementById('go');
-  function closed() { return !preview && Date.now() > CLOSE_AT; }
-  function lock() { if (closed()) { box.classList.add('is-closed'); go.disabled = true; go.textContent = 'Đã đóng đăng ký'; } }
-  lock(); setInterval(lock, 30000);
   function clean(v) { return (v || '').replace(/[\s.]/g, ''); }
   var b = {}; try { b = JSON.parse(sessionStorage.getItem('mr_buyer') || 'null') || {}; } catch (x) {}
   var n = document.getElementById('n'), z = document.getElementById('z'), m = document.getElementById('m');
   n.value = b.fullname || ''; z.value = b.zalo || ''; m.value = b.email || '';
   document.getElementById('f').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (closed()) { return; }
     var bad = false;
     function mark(i, x) { i.closest('.field').classList.toggle('bad', x); if (x) { bad = true; } }
     mark(n, n.value.trim().length < 2); mark(z, !/^(0|\+84)\d{9}$/.test(clean(z.value))); mark(m, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim()));
