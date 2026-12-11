@@ -41,6 +41,14 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
 .btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
 .foot{font-size:13px;color:var(--mut);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
 .saved{color:var(--g);font-size:14px}
+.row input[type=text],.row input[type=date],.row select,textarea{font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;background:#fff}
+.row input[type=text]{width:200px}
+textarea{width:100%;min-height:70px;margin-top:6px}
+.sec{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.06em;text-transform:uppercase;margin:26px 0 8px}
+.ok{color:var(--g);font-weight:700}
+.frame{margin:6px 0 0;padding-left:20px}
+.frame li{margin:4px 0}
+@media print{.bar,.btn,#clear{display:none}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -110,6 +118,52 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
   <div class="row"><label for="tm">Con số trả mình trước của tôi cho tháng 12<small>triệu đồng</small></label><input id="tm" type="number" inputmode="decimal" min="0" step="0.5"></div>
 </section>
 
+<p class="sec">Phần làm cùng Ngoan ở buổi 2</p>
+
+<section class="card">
+  <h2><span class="n">7</span>Việc 1 · Tách tiền kinh doanh khỏi tiền nhà</h2>
+  <p class="hint">Một túi cho kinh doanh, một túi cho nhà. Giữa hai túi chỉ có một đường ống: lương của chị.</p>
+  <div class="row"><label for="v1a">Tài khoản kinh doanh<small>Ngân hàng hoặc tên chị đặt</small></label><input id="v1a" type="text"></div>
+  <div class="row"><label for="v1b">Tài khoản tiền nhà<small>Chưa có thì ghi ngày chị sẽ mở</small></label><input id="v1b" type="text"></div>
+  <div class="row"><label for="v1c">Hai tài khoản đã tách riêng?</label><select id="v1c"><option value="">Chọn</option><option value="1">Rồi</option><option value="0">Chưa, tuần này mở</option></select></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">8</span>Việc 2 · Lương chủ cố định và 3 tài khoản</h2>
+  <p class="hint">Lãi bình quân: cộng lợi nhuận 6 đến 12 tháng gần nhất rồi chia đều. Dự phòng, tái đầu tư chỉ trích một lần ở đây, để lại trong túi kinh doanh.</p>
+  <div class="row"><label for="L">Lãi bình quân mỗi tháng</label><input id="L" type="number" inputmode="decimal" min="0" step="0.5"></div>
+  <div class="row"><label for="Lp">Dự phòng, tái đầu tư (ở lại kinh doanh)<small>% của lãi bình quân · <span id="Lkd">0</span> triệu</small></label><input id="Lp" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="30"></div>
+  <div class="row"><label>Quỹ lương chủ tối đa</label><span class="out" id="Lq">0</span></div>
+  <div class="row"><label for="W"><b>Lương chủ cố định mỗi tháng</b><small>Từ nay đây chính là T của nhà chị</small></label><input id="W" type="number" inputmode="decimal" min="0" step="0.5"></div>
+  <div class="row"><label for="Wd">Lương về ngày</label><input id="Wd" type="number" inputmode="numeric" min="1" max="31" step="1"></div>
+  <div class="warn" id="wW">Lương chủ đang cao hơn quỹ lương. Chị hạ lương xuống, hoặc bắt đầu thấp rồi nâng dần.</div>
+  <p class="hint" style="margin-top:12px">Lương về túi nhà, tự chia vào 3 tài khoản. <button class="btn" type="button" id="fromB">Lấy tỷ lệ từ Cách B</button></p>
+  <div class="row"><label for="p1">Tài sản (ít nhất 20%)<small>dòng 1 Cách B · <span id="m1">0</span> triệu</small></label><input id="p1" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
+  <div class="row"><label for="p2">Chi tiêu thiết yếu<small>dòng 2 + 4 · <span id="m2">0</span> triệu</small></label><input id="p2" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
+  <div class="row"><label for="p3">Chi tiêu hưởng thụ<small>dòng 3 + 5 · <span id="m3">0</span> triệu</small></label><input id="p3" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
+  <div class="row sum"><span>Tổng</span><span class="out" id="psum">0%</span></div>
+  <div class="warn" id="wP"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">9</span>Việc 3 · Họp tiền gia đình lần đầu</h2>
+  <p class="hint">Bước đầu không phải kế hoạch. Bước đầu chỉ là một buổi họp tiền 30 phút.</p>
+  <div class="row"><label for="hd">Ngày họp tiền đầu tiên<small>Một ngày cụ thể, không phải "khi nào rảnh"</small></label><input id="hd" type="date"></div>
+  <label for="hm" class="hint" style="display:block;margin:10px 0 0">Câu chị mời anh ngồi họp</label>
+  <textarea id="hm" placeholder="Anh ơi, tối Chủ Nhật mình ngồi 30 phút nhìn tiền nhà mình nhé…"></textarea>
+  <p class="hint" style="margin:14px 0 0"><b>Khung 30 phút</b></p>
+  <ol class="frame">
+    <li><b>10 phút · Ba con số:</b> tiền vào <span id="h1">…</span>, tiền ra, số tiền trả mình trước <span id="h2">…</span>.</li>
+    <li><b>10 phút · Mỗi người kể một câu chuyện tiền</b> mình mang từ nhà bố mẹ.</li>
+    <li><b>10 phút · Một quyết định cho tháng sau</b>, dù nhỏ, hai người cùng đưa ra.</li>
+  </ol>
+  <label for="hq" class="hint" style="display:block;margin:10px 0 0">Quyết định chị muốn đề xuất</label>
+  <textarea id="hq"></textarea>
+  <p class="hint" style="margin-top:10px">Quy tắc: không trách, không kể khổ, chỉ nhìn con số hôm nay. Mẹo: đưa trang này cho anh xem trước buổi họp.</p>
+</section>
+
+<div class="bar"><button class="btn pri" type="button" id="prt">In hoặc lưu PDF để đưa anh xem</button></div>
+
 <p class="foot">20% là tỷ lệ chuyển vào tài sản mỗi tháng, không phải lợi suất. Nội dung mang tính giáo dục, không phải khuyến nghị đầu tư. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình. Cần hỗ trợ: Zalo 056 6503 999.</p>
 </div>
 
@@ -122,7 +176,7 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
     'Khoản lớn gần nhất trên 50 triệu được quyết theo quy tắc, có bàn với chồng?',
     'Chi theo phản ứng cộng không rõ đi đâu dưới 10% của T? (bảng tự điền theo bước 2)'
   ];
-  var ids = ['T', 'a1', 'a2', 'a3', 'a4', 'a5', 'A', 'b4', 'tm'];
+  var ids = ['T', 'a1', 'a2', 'a3', 'a4', 'a5', 'A', 'b4', 'tm', 'v1a', 'v1b', 'v1c', 'L', 'Lp', 'W', 'Wd', 'p1', 'p2', 'p3', 'hd', 'hm', 'hq'];
   var el = function (id) { return document.getElementById(id); };
   var yn = [null, null, null, null, null];
   var a5auto = true;
@@ -200,12 +254,31 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
     else if (A >= T * 0.2 && yes === 5) { type = 'Rooted'; act = 'Việc tuần này: liệt kê tài sản đang nằm ở đâu, theo tỷ lệ bao nhiêu.'; }
     else { type = 'Tangled'; act = 'Việc tuần này: mở tài khoản thứ hai, đặt tên "Tiền nhà".'; }
     el('type').textContent = type; el('act').textContent = act;
+
+    var L = n('L'), Lp = el('Lp').value === '' ? 30 : n('Lp'), kd = L * Lp / 100, Wq = L - kd, W = n('W');
+    el('Lkd').textContent = f(kd); el('Lq').textContent = f(Wq);
+    el('wW').style.display = L > 0 && W > Wq + 0.05 ? 'block' : 'none';
+    var p1 = n('p1'), p2 = n('p2'), p3 = n('p3'), ps = p1 + p2 + p3;
+    el('m1').textContent = f(W * p1 / 100); el('m2').textContent = f(W * p2 / 100); el('m3').textContent = f(W * p3 / 100);
+    el('psum').textContent = f(ps) + '%';
+    var wP = el('wP'), msg = '';
+    if (ps > 0 && Math.abs(ps - 100) > 0.5) { msg = 'Ba tỷ lệ đang cộng ra ' + f(ps) + '%, chưa đủ 100%.'; }
+    else if (el('p1').value !== '' && p1 < 20) { msg = 'Tài sản nên từ 20% trở lên. Chưa được thì ghi số thấp hơn, rồi nâng dần mỗi quý.'; }
+    wP.style.display = msg ? 'block' : 'none'; wP.textContent = msg;
+    el('h1').textContent = W > 0 ? '(lương chủ ' + f(W) + ' triệu)' : (T > 0 ? '(' + f(T) + ' triệu)' : '');
+    el('h2').textContent = n('tm') > 0 ? '(' + f(n('tm')) + ' triệu)' : '';
     if (store) { save(); }
   }
 
   ids.forEach(function (id) {
     el(id).addEventListener('input', function () { if (id === 'a5') { a5auto = el('a5').value === ''; } calc(true); });
   });
+  el('fromB').addEventListener('click', function () {
+    var T = n('T'); if (!(T > 0) || el('b4').value === '') { el('wP').style.display = 'block'; el('wP').textContent = 'Chị nhập T và dòng 4 ở Cách B trước nhé.'; return; }
+    var t = 20, e = Math.round((0.1 * T + n('b4')) / T * 100), h = 100 - t - e;
+    el('p1').value = t; el('p2').value = e; el('p3').value = h < 0 ? 0 : h; calc(true);
+  });
+  el('prt').addEventListener('click', function () { window.print(); });
   sel.addEventListener('change', load);
   el('clear').addEventListener('click', function () {
     try { localStorage.removeItem(key()); } catch (x) {}
