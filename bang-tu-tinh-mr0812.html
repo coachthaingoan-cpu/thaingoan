@@ -79,11 +79,11 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
 <section class="card">
   <h2><span class="n">3</span>Cách B: chia lại T theo thứ tự trả</h2>
   <p class="hint">Bảng chia từ trên xuống. Chị chỉ cần nhập mức chi gia đình thiết yếu cố định.</p>
-  <div class="row"><label>1 · Vào tài sản (B)<small>20% × T</small></label><span class="out" id="b1">0</span></div>
-  <div class="row"><label>2 · Dự phòng, tái đầu tư có quy tắc<small>10% × T</small></label><span class="out" id="b2">0</span></div>
-  <div class="row"><label>3 · Quỹ tự do của chị<small>10% × T</small></label><span class="out" id="b3">0</span></div>
-  <div class="row"><label for="b4">4 · Chi gia đình thiết yếu<small>Mức cố định chị chọn</small></label><input id="b4" type="number" inputmode="decimal" min="0" step="0.5"></div>
-  <div class="row"><label>5 · Chi tận hưởng cuộc sống<small>Phần còn lại</small></label><span class="out" id="b5">0</span></div>
+  <div class="row"><label>1 · Vào tài sản (B)<small>20% × T · tài khoản Tài sản</small></label><span class="out" id="b1">0</span></div>
+  <div class="row"><label>2 · Dự phòng gia đình<small>10% × T · tài khoản Thiết yếu</small></label><span class="out" id="b2">0</span></div>
+  <div class="row"><label>3 · Quỹ tự do của chị<small>10% × T · tài khoản Hưởng thụ</small></label><span class="out" id="b3">0</span></div>
+  <div class="row"><label for="b4">4 · Chi gia đình thiết yếu<small>Mức cố định chị chọn · tài khoản Thiết yếu</small></label><input id="b4" type="number" inputmode="decimal" min="0" step="0.5"></div>
+  <div class="row"><label>5 · Chi tận hưởng cuộc sống<small>Phần còn lại · tài khoản Hưởng thụ</small></label><span class="out" id="b5">0</span></div>
   <div class="warn" id="wB">Dòng 5 đang âm hoặc quá thấp. Chị cứ giữ nguyên, đây là con số để làm ở giai đoạn Decide, không phải thất bại.</div>
 </section>
 
@@ -104,6 +104,12 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
   <p class="act" id="act"></p>
 </section>
 
+<section class="card">
+  <h2><span class="n">6</span>Con số chị mang về</h2>
+  <p class="hint">Tỷ lệ tối qua, giờ thành tiền. Gợi ý: 20% × T = <b id="sug">0</b> triệu. Chị chọn số mình chắc chắn làm được, số tròn là đủ.</p>
+  <div class="row"><label for="tm">Con số trả mình trước của tôi cho tháng 12<small>triệu đồng</small></label><input id="tm" type="number" inputmode="decimal" min="0" step="0.5"></div>
+</section>
+
 <p class="foot">20% là tỷ lệ chuyển vào tài sản mỗi tháng, không phải lợi suất. Nội dung mang tính giáo dục, không phải khuyến nghị đầu tư. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình. Cần hỗ trợ: Zalo 056 6503 999.</p>
 </div>
 
@@ -116,7 +122,7 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
     'Khoản lớn gần nhất trên 50 triệu được quyết theo quy tắc, có bàn với chồng?',
     'Chi theo phản ứng cộng không rõ đi đâu dưới 10% của T? (bảng tự điền theo bước 2)'
   ];
-  var ids = ['T', 'a1', 'a2', 'a3', 'a4', 'a5', 'A', 'b4'];
+  var ids = ['T', 'a1', 'a2', 'a3', 'a4', 'a5', 'A', 'b4', 'tm'];
   var el = function (id) { return document.getElementById(id); };
   var yn = [null, null, null, null, null];
   var a5auto = true;
@@ -173,7 +179,7 @@ select,.btn{font-size:16px;padding:8px 12px;border-radius:8px;border:1.5px solid
     if (T > 0 && sumA - T > 0.05) { wA.style.display = 'block'; wA.textContent = 'Tổng đang lớn hơn T ' + f(sumA - T) + ' triệu. Chị xem lại một khoản nhé.'; } else { wA.style.display = 'none'; }
 
     var B = T * 0.2, b2 = T * 0.1, b3 = T * 0.1, b5 = T - B - b2 - b3 - n('b4');
-    el('b1').textContent = f(B); el('b2').textContent = f(b2); el('b3').textContent = f(b3);
+    el('b1').textContent = f(B); el('sug').textContent = f(B); el('b2').textContent = f(b2); el('b3').textContent = f(b3);
     el('b5').textContent = f(b5); el('b5').classList.toggle('neg', b5 < 0);
     el('wB').style.display = T > 0 && el('b4').value !== '' && b5 < T * 0.05 ? 'block' : 'none';
 
