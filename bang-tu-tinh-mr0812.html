@@ -49,6 +49,12 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 .frame{margin:6px 0 0;padding-left:20px}
 .frame li{margin:4px 0}
 @media print{.bar,.btn,#clear{display:none}.card{break-inside:avoid}}
+.tm{font-size:12.5px;font-weight:700;color:var(--g);background:var(--soft);border-radius:20px;padding:2px 10px;margin-left:auto;white-space:nowrap}
+.guide{background:var(--soft);border-left:4px solid var(--g);border-radius:8px;padding:8px 12px;font-size:14.5px;margin:0 0 10px}
+.guide b{color:var(--gd)}
+.road{margin:0;padding-left:20px;font-size:15px}
+.types{font-size:14.5px;margin:10px 0 0;padding-left:18px}
+.types li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -64,16 +70,27 @@ textarea{width:100%;min-height:70px;margin-top:6px}
   <button class="btn" type="button" id="clear">Xoá số tháng này</button>
   <span class="saved" id="saved"></span>
 </div>
+<section class="card">
+  <h2>Lộ trình tối nay</h2>
+  <ol class="road">
+    <li><b>Phiếu Money Root</b>, mục 1 đến 6 · khoảng 10 phút tự làm</li>
+    <li><b>Việc 1</b> · tách tiền kinh doanh khỏi tiền nhà (mục 7)</li>
+    <li><b>Việc 2</b> · lương chủ cố định và 3 tài khoản (mục 8)</li>
+    <li><b>Việc 3</b> · họp tiền gia đình lần đầu (mục 9)</li>
+  </ol>
+</section>
 <p class="hint">Nhập số tròn, đơn vị <b>triệu đồng</b>. Số chỉ lưu trên máy của chị, không gửi đi đâu. Tháng sau chọn tháng mới và nhập lại để so.</p>
 
 <section class="card">
-  <h2><span class="n">1</span>Số tiền về tay</h2>
+  <h2><span class="n">1</span>Số tiền về tay<span class="tm">1 phút</span></h2>
+  <p class="guide">Số tròn là đủ. Số nào không chắc thì ước. Phiếu này là của riêng chị, không ai cần biết số của chị.</p>
   <p class="hint">Tiền về tay chị trong tháng, gồm lương chủ và lợi nhuận rút ra.</p>
   <div class="row"><label for="T">T, tiền về tay</label><input id="T" type="number" inputmode="decimal" min="0" step="0.5"></div>
 </section>
 
 <section class="card">
-  <h2><span class="n">2</span>Cách A: tháng vừa rồi tiền đã đi đâu</h2>
+  <h2><span class="n">2</span>Cách A: tháng vừa rồi tiền đã đi đâu<span class="tm">3 phút</span></h2>
+  <p class="guide">Không nhớ chính xác thì ước. Khoản nào không nhớ, để trống dòng "Không rõ đi đâu", bảng tự gom phần còn lại. Dòng đó để gom, không phải để tự trách.</p>
   <div class="row"><label for="a1">Chi gia đình thiết yếu</label><input id="a1" type="number" inputmode="decimal" min="0" step="0.5"></div>
   <div class="row"><label for="a2">Chi tận hưởng cuộc sống</label><input id="a2" type="number" inputmode="decimal" min="0" step="0.5"></div>
   <div class="row"><label for="a3">Chi theo phản ứng, cho vay, mua theo tin</label><input id="a3" type="number" inputmode="decimal" min="0" step="0.5"></div>
@@ -85,8 +102,8 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 </section>
 
 <section class="card">
-  <h2><span class="n">3</span>Cách B: chia lại T theo thứ tự trả</h2>
-  <p class="hint">Bảng chia từ trên xuống. Chị chỉ cần nhập mức chi gia đình thiết yếu cố định.</p>
+  <h2><span class="n">3</span>Cách B: chia lại T theo thứ tự trả<span class="tm">3 phút</span></h2>
+  <p class="guide">Lần này chia lại <b>đúng số T đó</b>, nhưng theo thứ tự, từ trên xuống. <b>Người được trả đầu tiên là tài sản.</b> Chị chỉ cần nhập dòng 4, mức chi gia đình thiết yếu cố định. Dòng 5 ra âm hoặc quá thấp: ghi lại, không sửa.</p>
   <div class="row"><label>1 · Vào tài sản (B)<small>20% × T · tài khoản Tài sản</small></label><span class="out" id="b1">0</span></div>
   <div class="row"><label>2 · Dự phòng gia đình<small>10% × T · tài khoản Thiết yếu</small></label><span class="out" id="b2">0</span></div>
   <div class="row"><label>3 · Quỹ tự do của chị<small>10% × T · tài khoản Hưởng thụ</small></label><span class="out" id="b3">0</span></div>
@@ -96,13 +113,15 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 </section>
 
 <section class="card">
-  <h2><span class="n">4</span>Chênh lệch mỗi năm</h2>
+  <h2><span class="n">4</span>Chênh lệch mỗi năm<span class="tm">1 phút</span></h2>
+  <p class="guide">Chị nhìn con số này. Đó là phần nhà chị có thể chuyển thêm vào tài sản mỗi năm, <b>không cần kiếm thêm</b>, chỉ đổi thứ tự. 20% là tỷ lệ chuyển vào tài sản, không phải lợi suất.</p>
   <p class="hint">(B − A) × 12, số tiền chuyển vào tài sản thêm mỗi năm. Chưa tính lãi hay lợi suất.</p>
   <p class="big" id="diff">0 triệu / năm</p>
 </section>
 
 <section class="card">
-  <h2><span class="n">5</span>Năm câu Có / Không</h2>
+  <h2><span class="n">5</span>Năm câu Có / Không<span class="tm">2 phút</span></h2>
+  <p class="guide">Trả lời thật lòng. Câu 5 bảng tự điền theo số ở mục 2.</p>
   <div id="qs"></div>
 </section>
 
@@ -110,10 +129,16 @@ textarea{width:100%;min-height:70px;margin-top:6px}
   <p class="hint" style="margin:0">Kiểu quyết tiền của nhà chị</p>
   <p class="type" id="type">Nhập số để xem</p>
   <p class="act" id="act"></p>
+  <ul class="types">
+    <li><b>Reactive:</b> tiền đi theo việc gấp, tài sản nhận phần còn lại, thường bằng 0.</li>
+    <li><b>Tangled:</b> có để dành được, nhưng tiền kinh doanh và tiền nhà còn chung một túi, chưa có lương chủ cố định.</li>
+    <li><b>Rooted:</b> đã tách tiền, có lương chủ, đã trả mình trước, quyết lớn có bàn với chồng.</li>
+  </ul>
+  <p class="hint" style="margin:10px 0 0">Kiểu nào cũng có đường đi tiếp. Con số này là thông tin, không phải khuyết điểm. Chị gõ vào chat Zoom: <b>R</b>, <b>T</b> hoặc <b>Rooted</b>.</p>
 </section>
 
 <section class="card">
-  <h2><span class="n">6</span>Con số chị mang về</h2>
+  <h2><span class="n">6</span>Con số chị mang về<span class="tm">1 phút</span></h2>
   <p class="hint">Tỷ lệ tối qua, giờ thành tiền. Gợi ý: 20% × T = <b id="sug">0</b> triệu. Chị chọn số mình chắc chắn làm được, số tròn là đủ.</p>
   <div class="row"><label for="tm">Con số trả mình trước của tôi cho tháng 12<small>triệu đồng</small></label><input id="tm" type="number" inputmode="decimal" min="0" step="0.5"></div>
 </section>
@@ -122,7 +147,7 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 
 <section class="card">
   <h2><span class="n">7</span>Việc 1 · Tách tiền kinh doanh khỏi tiền nhà</h2>
-  <p class="hint">Một túi cho kinh doanh, một túi cho nhà. Giữa hai túi chỉ có một đường ống: lương của chị.</p>
+  <p class="guide">Một túi cho kinh doanh: doanh thu, tiền hàng, lương nhân viên, quỹ dự phòng và tái đầu tư. Một túi cho nhà. <b>Giữa hai túi chỉ có một đường ống: lương của chị</b>, có con số, có ngày cố định. Chưa có tài khoản thứ hai: việc tuần này là mở, đặt tên "Tiền nhà".</p>
   <div class="row"><label for="v1a">Tài khoản kinh doanh<small>Ngân hàng hoặc tên chị đặt</small></label><input id="v1a" type="text"></div>
   <div class="row"><label for="v1b">Tài khoản tiền nhà<small>Chưa có thì ghi ngày chị sẽ mở</small></label><input id="v1b" type="text"></div>
   <div class="row"><label for="v1c">Hai tài khoản đã tách riêng?</label><select id="v1c"><option value="">Chọn</option><option value="1">Rồi</option><option value="0">Chưa, tuần này mở</option></select></div>
@@ -130,24 +155,26 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 
 <section class="card">
   <h2><span class="n">8</span>Việc 2 · Lương chủ cố định và 3 tài khoản</h2>
-  <p class="hint">Lãi bình quân: cộng lợi nhuận 6 đến 12 tháng gần nhất rồi chia đều. Dự phòng, tái đầu tư chỉ trích một lần ở đây, để lại trong túi kinh doanh.</p>
+  <p class="guide"><b>Bước 1, lương chủ.</b> Lãi bình quân: cộng lợi nhuận 6 đến 12 tháng gần nhất rồi chia đều. Ví dụ lãi bình quân 100 triệu: 30 triệu ở lại làm dự phòng, tái đầu tư; 70 triệu là lương chủ cố định. Dự phòng, tái đầu tư chỉ trích một lần ở đây. Tháng lãi cao để dư trong quỹ, tháng không lời lấy từ quỹ ra trả, nên lương về đều. Chưa có quỹ dư thì bắt đầu lương thấp hơn rồi nâng dần.</p>
   <div class="row"><label for="L">Lãi bình quân mỗi tháng</label><input id="L" type="number" inputmode="decimal" min="0" step="0.5"></div>
   <div class="row"><label for="Lp">Dự phòng, tái đầu tư (ở lại kinh doanh)<small>% của lãi bình quân · <span id="Lkd">0</span> triệu</small></label><input id="Lp" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="30"></div>
   <div class="row"><label>Quỹ lương chủ tối đa</label><span class="out" id="Lq">0</span></div>
   <div class="row"><label for="W"><b>Lương chủ cố định mỗi tháng</b><small>Từ nay đây chính là T của nhà chị</small></label><input id="W" type="number" inputmode="decimal" min="0" step="0.5"></div>
   <div class="row"><label for="Wd">Lương về ngày</label><input id="Wd" type="number" inputmode="numeric" min="1" max="31" step="1"></div>
   <div class="warn" id="wW">Lương chủ đang cao hơn quỹ lương. Chị hạ lương xuống, hoặc bắt đầu thấp rồi nâng dần.</div>
-  <p class="hint" style="margin-top:12px">Lương về túi nhà, tự chia vào 3 tài khoản. <button class="btn" type="button" id="fromB">Lấy tỷ lệ từ Cách B</button></p>
+  <p class="guide" style="margin-top:12px"><b>Bước 2, 3 tài khoản.</b> Lương về túi nhà, tự chia vào 3 tài khoản: Tài sản để bảo vệ và tăng trưởng, Chi tiêu thiết yếu, Chi tiêu hưởng thụ. Ít nhất 20% vào Tài sản trước tiên. 5 dòng Cách B gom thành 3 tài khoản: dòng 1 là Tài sản, dòng 2 và 4 là Thiết yếu, dòng 3 và 5 là Hưởng thụ.</p>
+  <p class="hint"> <button class="btn" type="button" id="fromB">Lấy tỷ lệ từ Cách B</button></p>
   <div class="row"><label for="p1">Tài sản (ít nhất 20%)<small>dòng 1 Cách B · <span id="m1">0</span> triệu</small></label><input id="p1" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
   <div class="row"><label for="p2">Chi tiêu thiết yếu<small>dòng 2 + 4 · <span id="m2">0</span> triệu</small></label><input id="p2" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
   <div class="row"><label for="p3">Chi tiêu hưởng thụ<small>dòng 3 + 5 · <span id="m3">0</span> triệu</small></label><input id="p3" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
   <div class="row sum"><span>Tổng</span><span class="out" id="psum">0%</span></div>
   <div class="warn" id="wP"></div>
+  <p class="guide" style="margin-top:10px"><b>Bước 3, lệnh chuyển tự động.</b> Cài lệnh chuyển vào đúng ngày lương về, chạy trước khi chị kịp tiêu. Đây mới là bản nháp: tên tài khoản, ngày chuyển, tỷ lệ chia lợi nhuận kinh doanh làm kỹ ở tuần 4–7.</p>
 </section>
 
 <section class="card">
   <h2><span class="n">9</span>Việc 3 · Họp tiền gia đình lần đầu</h2>
-  <p class="hint">Bước đầu không phải kế hoạch. Bước đầu chỉ là một buổi họp tiền 30 phút.</p>
+  <p class="guide">Đích đến là một kế hoạch tài sản 12 tháng cả hai vợ chồng cùng thống nhất. Nhưng <b>bước đầu không phải kế hoạch, chỉ là một buổi họp tiền 30 phút.</b> Tối qua chị đã có câu mời chồng, tối nay thêm khung 30 phút để khi anh ngồi xuống, chị biết bắt đầu từ đâu.</p>
   <div class="row"><label for="hd">Ngày họp tiền đầu tiên<small>Một ngày cụ thể, không phải "khi nào rảnh"</small></label><input id="hd" type="date"></div>
   <label for="hm" class="hint" style="display:block;margin:10px 0 0">Câu chị mời anh ngồi họp</label>
   <textarea id="hm" placeholder="Anh ơi, tối Chủ Nhật mình ngồi 30 phút nhìn tiền nhà mình nhé…"></textarea>
