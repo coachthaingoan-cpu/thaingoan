@@ -163,11 +163,13 @@ textarea{width:100%;min-height:70px;margin-top:6px}
   <div class="row"><label for="Wd">Lương về ngày</label><input id="Wd" type="number" inputmode="numeric" min="1" max="31" step="1"></div>
   <div class="warn" id="wW">Lương chủ đang cao hơn quỹ lương. Chị hạ lương xuống, hoặc bắt đầu thấp rồi nâng dần.</div>
   <p class="guide" style="margin-top:12px"><b>Bước 2, 3 tài khoản.</b> Lương về túi nhà, tự chia vào 3 tài khoản: Tài sản để bảo vệ và tăng trưởng, Chi tiêu thiết yếu, Chi tiêu hưởng thụ. Ít nhất 20% vào Tài sản trước tiên. 5 dòng Cách B gom thành 3 tài khoản: dòng 1 là Tài sản, dòng 2 và 4 là Thiết yếu, dòng 3 và 5 là Hưởng thụ.</p>
-  <p class="hint"> <button class="btn" type="button" id="fromB">Lấy tỷ lệ từ Cách B</button></p>
-  <div class="row"><label for="p1">Tài sản (ít nhất 20%)<small>dòng 1 Cách B · <span id="m1">0</span> triệu</small></label><input id="p1" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
-  <div class="row"><label for="p2">Chi tiêu thiết yếu<small>dòng 2 + 4 · <span id="m2">0</span> triệu</small></label><input id="p2" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
-  <div class="row"><label for="p3">Chi tiêu hưởng thụ<small>dòng 3 + 5 · <span id="m3">0</span> triệu</small></label><input id="p3" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
-  <div class="row sum"><span>Tổng</span><span class="out" id="psum">0%</span></div>
+  <p class="hint">Bảng chia lại <b>lương chủ</b> theo đúng 5 dòng Cách B. Chị chỉ cần nhập mức chi gia đình thiết yếu cố định.</p>
+  <div class="row"><label for="p1">Tài sản, dòng 1 (%)<small>ít nhất 20% lương chủ · <span id="m1">0</span> triệu</small></label><input id="p1" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="20"></div>
+  <div class="row"><label for="e4">Chi gia đình thiết yếu, dòng 4<small>mức cố định mỗi tháng, triệu đồng</small></label><input id="e4" type="number" inputmode="decimal" min="0" step="0.5"></div>
+  <div class="row"><label>→ Tài khoản Tài sản<small>dòng 1</small></label><span class="out" id="k1">0</span></div>
+  <div class="row"><label>→ Tài khoản Chi tiêu thiết yếu<small>dự phòng gia đình 10% (<span id="k2a">0</span>) + chi gia đình (<span id="k2b">0</span>)</small></label><span class="out" id="k2">0</span></div>
+  <div class="row"><label>→ Tài khoản Chi tiêu hưởng thụ<small>quỹ tự do 10% (<span id="k3a">0</span>) + phần còn lại cho tận hưởng (<span id="k3b">0</span>)</small></label><span class="out" id="k3">0</span></div>
+  <div class="row sum"><span>Tổng = lương chủ</span><span class="out" id="psum">0</span></div>
   <div class="warn" id="wP"></div>
   <p class="guide" style="margin-top:10px"><b>Bước 3, lệnh chuyển tự động.</b> Cài lệnh chuyển vào đúng ngày lương về, chạy trước khi chị kịp tiêu. Đây mới là bản nháp: tên tài khoản, ngày chuyển, tỷ lệ chia lợi nhuận kinh doanh làm kỹ ở tuần 4–7.</p>
 </section>
@@ -203,7 +205,7 @@ textarea{width:100%;min-height:70px;margin-top:6px}
     'Khoản lớn gần nhất trên 50 triệu được quyết theo quy tắc, có bàn với chồng?',
     'Chi theo phản ứng cộng không rõ đi đâu dưới 10% của T? (bảng tự điền theo mục 2)'
   ];
-  var ids = ['T', 'a1', 'a2', 'a3', 'a4', 'a5', 'A', 'b4', 'tm', 'v1a', 'v1b', 'v1c', 'L', 'Lp', 'W', 'Wd', 'p1', 'p2', 'p3', 'hd', 'hm', 'hq'];
+  var ids = ['T', 'a1', 'a2', 'a3', 'a4', 'a5', 'A', 'b4', 'tm', 'v1a', 'v1b', 'v1c', 'L', 'Lp', 'W', 'Wd', 'p1', 'e4', 'hd', 'hm', 'hq'];
   var el = function (id) { return document.getElementById(id); };
   var yn = [null, null, null, null, null];
   var a5auto = true;
@@ -285,11 +287,17 @@ textarea{width:100%;min-height:70px;margin-top:6px}
     var L = n('L'), Lp = el('Lp').value === '' ? 30 : n('Lp'), kd = L * Lp / 100, Wq = L - kd, W = n('W');
     el('Lkd').textContent = f(kd); el('Lq').textContent = f(Wq);
     el('wW').style.display = L > 0 && W > Wq + 0.05 ? 'block' : 'none';
-    var p1 = n('p1'), p2 = n('p2'), p3 = n('p3'), ps = p1 + p2 + p3;
-    el('m1').textContent = f(W * p1 / 100); el('m2').textContent = f(W * p2 / 100); el('m3').textContent = f(W * p3 / 100);
-    el('psum').textContent = f(ps) + '%';
+    var p1 = el('p1').value === '' ? 20 : n('p1'), e4 = el('e4').value === '' ? n('b4') : n('e4');
+    el('e4').placeholder = el('b4').value !== '' ? el('b4').value : '';
+    var a1 = W * p1 / 100, dp = W * 0.1, qt = W * 0.1, rest = W - a1 - dp - qt - e4;
+    var k2 = dp + e4, k3 = qt + rest, pc = function (x) { return W > 0 ? ' (' + Math.round(x / W * 100) + '%)' : ''; };
+    el('m1').textContent = f(a1); el('k1').textContent = f(a1) + pc(a1);
+    el('k2a').textContent = f(dp); el('k2b').textContent = f(e4); el('k2').textContent = f(k2) + pc(k2);
+    el('k3a').textContent = f(qt); el('k3b').textContent = f(rest); el('k3').textContent = f(k3) + pc(k3);
+    el('k3').classList.toggle('neg', rest < 0);
+    el('psum').textContent = f(W);
     var wP = el('wP'), msg = '';
-    if (ps > 0 && Math.abs(ps - 100) > 0.5) { msg = 'Ba tỷ lệ đang cộng ra ' + f(ps) + '%, chưa đủ 100%.'; }
+    if (W > 0 && rest < 0) { msg = 'Phần tận hưởng đang âm ' + f(-rest) + ' triệu. Chị giữ nguyên để làm tiếp ở giai đoạn Decision, hoặc giảm chi thiết yếu, không giảm phần Tài sản.'; }
     else if (el('p1').value !== '' && p1 < 20) { msg = 'Tài sản nên từ 20% trở lên. Chưa được thì ghi số thấp hơn, rồi nâng dần mỗi quý.'; }
     wP.style.display = msg ? 'block' : 'none'; wP.textContent = msg;
     el('h1').textContent = W > 0 ? '(lương chủ ' + f(W) + ' triệu)' : (T > 0 ? '(' + f(T) + ' triệu)' : '');
@@ -299,11 +307,6 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 
   ids.forEach(function (id) {
     el(id).addEventListener('input', function () { if (id === 'a5') { a5auto = el('a5').value === ''; } calc(true); });
-  });
-  el('fromB').addEventListener('click', function () {
-    var T = n('T'); if (!(T > 0) || el('b4').value === '') { el('wP').style.display = 'block'; el('wP').textContent = 'Chị nhập T và dòng 4 ở Cách B trước nhé.'; return; }
-    var t = 20, e = Math.round((0.1 * T + n('b4')) / T * 100), h = 100 - t - e;
-    el('p1').value = t; el('p2').value = e; el('p3').value = h < 0 ? 0 : h; calc(true);
   });
   el('prt').addEventListener('click', function () { window.print(); });
   sel.addEventListener('change', load);
