@@ -85,7 +85,6 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
 <fieldset class="q"><legend>Chị muốn thay đổi chuyện này khi nào?</legend><div class="opts"><label class="opt"><input type="radio" name="khi_nao" value="ngay-bay-gio">Ngay bây giờ</label><label class="opt"><input type="radio" name="khi_nao" value="trong-3-thang">Trong 3 tháng tới</label><label class="opt"><input type="radio" name="khi_nao" value="3-6-thang">Trong 3 đến 6 tháng</label><label class="opt"><input type="radio" name="khi_nao" value="chua-biet">Chưa biết</label></div></fieldset>
 <p class="sec">Hẹn giờ trò chuyện</p>
 <fieldset class="q"><legend>Chị tiện khung giờ nào? <span class="req">*</span><small>Từ 17/12 đến 23/12. Chọn bao nhiêu cũng được.</small></legend><div class="opts"><label class="opt"><input type="checkbox" name="khung_gio" value="sang-9-11">Sáng 9h–11h</label><label class="opt"><input type="checkbox" name="khung_gio" value="chieu-15-17">Chiều 15h–17h</label></div></fieldset>
-<fieldset class="q"><legend>Chị đồng ý trò chuyện qua Zoom và cho Ngoan ghi âm để nghe lại (chỉ Ngoan nghe)?</legend><div class="opts"><label class="opt"><input type="radio" name="dong_y_ghi_am" value="co">Có</label><label class="opt"><input type="radio" name="dong_y_ghi_am" value="khong">Không, chị muốn trò chuyện không ghi âm</label></div></fieldset>
       <button class="btn" type="submit">Gửi phiếu cho Ngoan</button>
       <p class="err" id="err" role="alert"></p>
     </form>
@@ -123,7 +122,7 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
       thanh_pho: f.thanh_pho.value.trim(), doanh_thu: pick('doanh_thu'), tien_ve_tay: pick('tien_ve_tay'),
       du_hang_thang: pick('du_hang_thang'), tien_du_o_dau: picks('tien_du_o_dau'), van_de: f.van_de.value.trim(),
       da_thu: f.da_thu.value.trim(), hinh_dung: f.hinh_dung.value.trim(), diem_quan_trong: pick('diem_quan_trong'),
-      khi_nao: pick('khi_nao'), khung_gio: picks('khung_gio'), dong_y_ghi_am: pick('dong_y_ghi_am'),
+      khi_nao: pick('khi_nao'), khung_gio: picks('khung_gio'),
       website: f.website.value, source: src, campaign: camp
     };
     var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Đang gửi...';

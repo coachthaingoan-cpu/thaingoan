@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
       doanh_thu: t(b.doanh_thu, 40), tien_ve_tay: t(b.tien_ve_tay, 40), du_hang_thang: t(b.du_hang_thang, 60),
       tien_du_o_dau: list(b.tien_du_o_dau), van_de: t(b.van_de, 2000), da_thu: t(b.da_thu, 2000),
       hinh_dung: t(b.hinh_dung, 2000), diem_quan_trong: t(b.diem_quan_trong, 4), khi_nao: t(b.khi_nao, 40),
-      khung_gio: list(b.khung_gio), dong_y_ghi_am: t(b.dong_y_ghi_am, 10), ua: t(req.headers["user-agent"], 200),
+      khung_gio: list(b.khung_gio), ua: t(req.headers["user-agent"], 200),
     },
   };
   const h = { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" };
