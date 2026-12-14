@@ -1,9 +1,28 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/00-workshop-mien-phi.html" },
-    { "source": "/thu-thach", "destination": "/09-thu-thach-7-ngay.html" },
-    { "source": "/buoi-2", "destination": "/02-thanh-toan-workshop.html" },
-    { "source": "/dat-cuoc-goi", "destination": "/09-dat-cuoc-goi.html" },
-    { "source": "/ung-tuyen", "destination": "/09-dat-cuoc-goi.html" }
+    {
+      "source": "/",
+      "destination": "/00-workshop-mien-phi.html"
+    },
+    {
+      "source": "/thu-thach",
+      "destination": "/09-thu-thach-7-ngay.html"
+    },
+    {
+      "source": "/buoi-2",
+      "destination": "/02-thanh-toan-workshop.html"
+    },
+    {
+      "source": "/dat-cuoc-goi",
+      "destination": "/09-dat-cuoc-goi.html"
+    },
+    {
+      "source": "/ung-tuyen",
+      "destination": "/09-dat-cuoc-goi.html"
+    },
+    {
+      "source": "/khao-sat",
+      "destination": "/11-khao-sat.html"
+    }
   ]
 }
