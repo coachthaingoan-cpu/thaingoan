@@ -14,6 +14,50 @@ function phone(p) {
   else if (/^84\d{9}$/.test(s)) s = "0" + s.slice(2);
   return /^0\d{9}$/.test(s) ? s : "";
 }
+
+// Email bao cho chi Ngoan moi khi co phieu moi (gui bang Gmail cua chi qua Apps Script, dung MAIL_TOKEN).
+const NHAN = {
+  so_nam: { "duoi-1-nam": "Dưới 1 năm", "1-3-nam": "1–3 năm", "3-5-nam": "3–5 năm", "tren-5-nam": "Trên 5 năm" },
+  gia_dinh: { "doc-than": "Độc thân", "co-chong-chua-con": "Có chồng, chưa con", "co-chong-va-con": "Có chồng và con", "khac": "Hoàn cảnh khác" },
+  doanh_thu: { "duoi-100tr": "Dưới 100 triệu", "100-300tr": "100–300 triệu", "300tr-1ty": "300 triệu–1 tỷ", "tren-1ty": "Trên 1 tỷ" },
+  tien_ve_tay: { "duoi-30tr": "Dưới 30 triệu", "30-60tr": "30–60 triệu", "60-150tr": "60–150 triệu", "tren-150tr": "Trên 150 triệu", "chua-tinh-duoc": "Chưa tính được" },
+  du_hang_thang: { "thuong-thieu": "Thường thiếu", "vua-du": "Vừa đủ", "du-khong-deu": "Có dư nhưng không đều", "du-deu-chua-biet": "Dư đều, chưa biết đưa đi đâu", "du-deu-co-ke-hoach": "Dư đều, đã có kế hoạch" },
+  khi_nao: { "ngay-bay-gio": "Ngay bây giờ", "trong-3-thang": "Trong 3 tháng", "3-6-thang": "3–6 tháng", "chua-biet": "Chưa biết" },
+};
+const nhan = (k, v) => (v ? String(v).split(", ").map((x) => (NHAN[k] && NHAN[k][x]) || x).join(", ") : "—");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function danhGia(x) {
+  const ok = [], thieu = [];
+  (["3-5-nam", "tren-5-nam"].includes(x.so_nam) ? ok : thieu).push("kinh doanh từ 3 năm");
+  (["co-chong-chua-con", "co-chong-va-con"].includes(x.gia_dinh) ? ok : thieu).push("có gia đình");
+  (["60-150tr", "tren-150tr"].includes(x.tien_ve_tay) ? ok : thieu).push("tiền về tay từ 60 triệu");
+  (["du-khong-deu", "du-deu-chua-biet", "du-deu-co-ke-hoach"].includes(x.du_hang_thang) ? ok : thieu).push("có tiền dư");
+  const muc = thieu.length === 0 ? "Ưu tiên 1" : thieu.length === 1 && ok.includes("có tiền dư") ? "Ưu tiên 2" : "Chưa đúng chân dung";
+  return { muc, thieu };
+}
+async function baoChiNgoan(row) {
+  const token = process.env.MAIL_TOKEN || "";
+  const to = process.env.KHAO_SAT_NOTIFY || "coachthaingoan@gmail.com";
+  if (!token) return;
+  const x = row.extra, d = danhGia(x);
+  const dong = (k, v) => `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#4A5C61;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(v) || "—"}</td></tr>`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#14262B;max-width:640px">
+<p><b>${esc(d.muc)}</b>${d.thieu.length ? " · Chưa đạt: " + esc(d.thieu.join(", ")) : ""}</p>
+<table style="border-collapse:collapse;width:100%">
+${dong("Tên", row.name)}${dong("Zalo", row.phone)}${dong("Ngành", x.nganh)}${dong("Số năm", nhan("so_nam", x.so_nam))}${dong("Gia đình", nhan("gia_dinh", x.gia_dinh))}${dong("Thành phố", x.thanh_pho)}
+${dong("Doanh thu/tháng", nhan("doanh_thu", x.doanh_thu))}${dong("Tiền về tay/tháng", nhan("tien_ve_tay", x.tien_ve_tay))}${dong("Sau chi tiêu nhà", nhan("du_hang_thang", x.du_hang_thang))}${dong("Tiền dư nằm ở", x.tien_du_o_dau)}
+${dong("Vấn đề lớn nhất", x.van_de)}${dong("Đã thử", x.da_thu)}${dong("Hình dung 6–12 tháng", x.hinh_dung)}${dong("Điểm quan trọng", x.diem_quan_trong)}${dong("Muốn thay đổi", nhan("khi_nao", x.khi_nao))}${dong("Khung giờ", x.khung_gio)}${dong("Nguồn", row.source)}
+</table>
+<p style="margin-top:14px"><a href="https://zalo.me/${esc(row.phone)}">Mở Zalo ${esc(row.phone)}</a></p></div>`;
+  const f = new URLSearchParams();
+  f.append("action", "gui_email"); f.append("token", token); f.append("to", to);
+  f.append("subject", `Phiếu khảo sát mới: ${row.name} · ${d.muc}`); f.append("html", html); f.append("loai", "khao-sat");
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
+  try { await fetch(require("../lib/sheet").endpoint() || "https://script.google.com/macros/s/AKfycbzVv_4f-BZKnlcRw48q89jmtYKAjD6To7Qu_i4j21tG2KSu9RdLm1yz0vMdY--Nlb8pPw/exec", { method: "POST", body: f, redirect: "manual", signal: ctrl.signal }); }
+  catch (e) { console.error("[khao-sat] gui email bao loi", e && e.message); }
+  finally { clearTimeout(timer); }
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ ok: false });
@@ -50,5 +94,6 @@ module.exports = async (req, res) => {
     console.error("[khao-sat]", e && e.message);
     return res.status(500).json({ ok: false, error: "Lưu chưa được, chị thử lại giúp Ngoan." });
   }
+  await baoChiNgoan(row);
   return res.status(200).json({ ok: true });
 };
