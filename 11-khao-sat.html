@@ -29,7 +29,7 @@ form{background:#FFFDF8;border:1px solid rgba(201,169,106,.45);border-radius:14p
 .q>label,.q>legend{display:block;font-weight:700;font-size:16px;line-height:24px;margin-bottom:8px}
 .q small{display:block;font-weight:400;font-size:13.5px;line-height:20px;color:#4A5C61;margin-top:2px}
 fieldset{border:0}
-input[type=text],input[type=tel],textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #CFC4AE;border-radius:10px;background:#fff;font:400 16px/24px 'Be Vietnam Pro',system-ui,sans-serif;color:#14262B}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #CFC4AE;border-radius:10px;background:#fff;font:400 16px/24px 'Be Vietnam Pro',system-ui,sans-serif;color:#14262B}
 textarea{min-height:110px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid #C9A96A;outline-offset:1px;border-color:#C9A96A}
 .two{display:grid;gap:12px}
@@ -67,6 +67,7 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
 <p class="sec" style="border-top:0;padding-top:0">Làm quen</p>
 <div class="q"><label for="name">Họ và tên <span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
 <div class="q"><label for="zalo">Số Zalo <span class="req">*</span><small>Trợ lý của Ngoan nhắn chị qua số này để chốt giờ.</small></label><input type="tel" id="zalo" name="zalo" inputmode="tel" autocomplete="tel"></div>
+<div class="q"><label for="email">Email<small>Ngoan gửi thư xác nhận và link Money Root Check vào email này.</small></label><input type="email" id="email" name="email" inputmode="email" autocomplete="email"></div>
 <div class="q"><label for="nganh">Chị đang kinh doanh lĩnh vực gì? <span class="req">*</span><small>Ví dụ: spa, thời trang, trung tâm tiếng Anh, coach, nhà hàng, phân phối…</small></label><input type="text" id="nganh" name="nganh" ></div>
 <fieldset class="q"><legend>Chị kinh doanh được bao lâu rồi? <span class="req">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="so_nam" value="duoi-1-nam">Dưới 1 năm</label><label class="opt"><input type="radio" name="so_nam" value="1-3-nam">1 đến 3 năm</label><label class="opt"><input type="radio" name="so_nam" value="3-5-nam">3 đến 5 năm</label><label class="opt"><input type="radio" name="so_nam" value="tren-5-nam">Trên 5 năm</label></div></fieldset>
 <fieldset class="q"><legend>Gia đình chị hiện tại <span class="req">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="gia_dinh" value="doc-than">Độc thân</label><label class="opt"><input type="radio" name="gia_dinh" value="co-chong-chua-con">Có chồng, chưa có con</label><label class="opt"><input type="radio" name="gia_dinh" value="co-chong-va-con">Có chồng và con</label><label class="opt"><input type="radio" name="gia_dinh" value="khac">Hoàn cảnh khác</label></div></fieldset>
@@ -111,6 +112,7 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
     var zalo = f.zalo.value.replace(/\D/g, '');
     if (!f.name.value.trim()) return fail('Chị ghi tên giúp Ngoan nhé.', f.name);
     if (!/^0\d{9}$/.test(zalo) && !/^84\d{9}$/.test(zalo)) return fail('Chị ghi số Zalo 10 số giúp Ngoan nhé.', f.zalo);
+    if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return fail('Email chưa đúng, chị kiểm tra giúp Ngoan nhé.', f.email);
     if (!f.nganh.value.trim()) return fail('Chị ghi lĩnh vực kinh doanh giúp Ngoan nhé.', f.nganh);
     if (!pick('so_nam')) return fail('Chị chọn giúp Ngoan chị kinh doanh được bao lâu nhé.', f.querySelector('input[name=so_nam]'));
     if (!pick('gia_dinh')) return fail('Chị chọn giúp Ngoan hoàn cảnh gia đình nhé.', f.querySelector('input[name=gia_dinh]'));
@@ -118,7 +120,7 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
     if (f.van_de.value.trim().length < 3) return fail('Chị kể giúp Ngoan vấn đề lớn nhất nhé.', f.van_de);
     if (!picks('khung_gio').length) return fail('Chị chọn giúp Ngoan khung giờ tiện nhé.', f.querySelector('input[name=khung_gio]'));
     var data = {
-      name: f.name.value.trim(), zalo: zalo, nganh: f.nganh.value.trim(), so_nam: pick('so_nam'), gia_dinh: pick('gia_dinh'),
+      name: f.name.value.trim(), zalo: zalo, email: f.email.value.trim(), nganh: f.nganh.value.trim(), so_nam: pick('so_nam'), gia_dinh: pick('gia_dinh'),
       thanh_pho: f.thanh_pho.value.trim(), doanh_thu: pick('doanh_thu'), tien_ve_tay: pick('tien_ve_tay'),
       du_hang_thang: pick('du_hang_thang'), tien_du_o_dau: picks('tien_du_o_dau'), van_de: f.van_de.value.trim(),
       da_thu: f.da_thu.value.trim(), hinh_dung: f.hinh_dung.value.trim(), diem_quan_trong: pick('diem_quan_trong'),

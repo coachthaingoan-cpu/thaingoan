@@ -37,8 +37,8 @@ function danhGia(x) {
 }
 async function baoChiNgoan(row) {
   const token = process.env.MAIL_TOKEN || "";
-  const to = process.env.KHAO_SAT_NOTIFY || "coachthaingoan@gmail.com";
-  if (!token) return;
+  const to = process.env.KHAO_SAT_NOTIFY || "";
+  if (!token || !to) return;
   const x = row.extra, d = danhGia(x);
   const dong = (k, v) => `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#4A5C61;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:6px 10px;border-bottom:1px solid #eee">${esc(v) || "—"}</td></tr>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#14262B;max-width:640px">
@@ -58,6 +58,47 @@ ${dong("Vấn đề lớn nhất", x.van_de)}${dong("Đã thử", x.da_thu)}${do
   finally { clearTimeout(timer); }
 }
 
+const SCRIPT = () => require("../lib/sheet").endpoint();
+async function post(f) {
+  const url = SCRIPT(); if (!url) return;
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 8000);
+  try { await fetch(url, { method: "POST", body: f, redirect: "manual", signal: ctrl.signal }); }
+  catch (e) { console.error("[khao-sat] apps script loi", e && e.message); }
+  finally { clearTimeout(timer); }
+}
+// Ghi 1 dong vao Google Sheet "Money Root - Dang ky" (cung Apps Script voi cac phieu khac), nguon "11-khao-sat".
+async function ghiSheet(row) {
+  const x = row.extra, f = new URLSearchParams();
+  const put = (k, v) => f.append(k, v == null ? "" : String(v));
+  put("source", "11-khao-sat"); put("fullname", row.name); put("zalo", row.phone); put("email", row.email || "");
+  put("muc_uu_tien", danhGia(x).muc); put("nganh", x.nganh); put("so_nam", nhan("so_nam", x.so_nam));
+  put("gia_dinh", nhan("gia_dinh", x.gia_dinh)); put("thanh_pho", x.thanh_pho); put("doanh_thu", nhan("doanh_thu", x.doanh_thu));
+  put("tien_ve_tay", nhan("tien_ve_tay", x.tien_ve_tay)); put("sau_chi_tieu", nhan("du_hang_thang", x.du_hang_thang));
+  put("tien_du_o_dau", x.tien_du_o_dau); put("van_de", x.van_de); put("da_thu", x.da_thu); put("hinh_dung", x.hinh_dung);
+  put("diem_quan_trong", x.diem_quan_trong); put("khi_nao", nhan("khi_nao", x.khi_nao)); put("khung_gio", x.khung_gio);
+  put("nguon", row.source || "truc-tiep"); put("chien_dich", row.campaign || "");
+  await post(f);
+}
+// Thu xac nhan cho khach (neu khach de lai dia chi), gui qua Apps Script bang MAIL_TOKEN.
+async function xacNhanKhach(row) {
+  const token = process.env.MAIL_TOKEN || "";
+  if (!token || !row.email) return;
+  const p = (h) => `<p style="margin:0 0 14px">${h}</p>`;
+  const ten = esc(String(row.name).trim().split(/\s+/).pop() || "chị");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#14262B;max-width:600px">
+${p(`Chào chị ${ten},`)}
+${p("Ngoan đã nhận phiếu đăng ký trò chuyện 1-1 của chị. Cảm ơn chị đã chia sẻ rất thật về chuyện tiền của nhà mình.")}
+${p("Trong 24 giờ, trợ lý của Ngoan sẽ nhắn Zalo cho chị từ số <b>056 6503 999</b> để chốt giờ trò chuyện (30 phút qua Zoom).")}
+${p("Trước buổi trò chuyện, chị làm giúp Ngoan bài Money Root Check (khoảng 4 phút). Trong 10 phút mentor, Ngoan sẽ đọc kết quả cùng chị và lên lộ trình cho nhà mình:")}
+<p style="margin:20px 0;text-align:center"><a href="https://moneyroot.binhantaichinh.com/06-money-root-check.html?utm_source=email&utm_campaign=khao-sat" style="display:inline-block;padding:12px 22px;border-radius:6px;background:#0F2A33;color:#ffffff;text-decoration:none;font-weight:600">Làm Money Root Check</a></p>
+${p("Cần đổi giờ hay hỏi gì, chị trả lời thư này hoặc nhắn Zalo 056 6503 999 nhé.")}
+${p("Hẹn sớm được trò chuyện cùng chị,<br>Thái Ngoan")}</div>`;
+  const f = new URLSearchParams();
+  f.append("action", "gui_email"); f.append("token", token); f.append("to", row.email);
+  f.append("subject", "Ngoan đã nhận phiếu của chị: hẹn chị buổi trò chuyện 1-1"); f.append("html", html); f.append("loai", "khao-sat-xac-nhan");
+  await post(f);
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ ok: false });
@@ -71,8 +112,10 @@ module.exports = async (req, res) => {
   const url = (process.env.SUPABASE_URL || "").replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
   const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
   if (!url || !key) return res.status(500).json({ ok: false, error: "Lưu chưa được, chị nhắn Zalo 056 6503 999 giúp Ngoan." });
+  const em = t(b.email, 160).toLowerCase();
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? em : null;
   const row = {
-    funnel: "khao-sat-12-2026", type: "lead", name, phone: zalo,
+    funnel: "khao-sat-12-2026", type: "lead", name, phone: zalo, email,
     source: t(b.source, 80) || null, campaign: t(b.campaign, 120) || null,
     extra: {
       nganh: t(b.nganh, 120), so_nam: t(b.so_nam, 40), gia_dinh: t(b.gia_dinh, 60), thanh_pho: t(b.thanh_pho, 80),
@@ -94,6 +137,6 @@ module.exports = async (req, res) => {
     console.error("[khao-sat]", e && e.message);
     return res.status(500).json({ ok: false, error: "Lưu chưa được, chị thử lại giúp Ngoan." });
   }
-  await baoChiNgoan(row);
+  await Promise.all([baoChiNgoan(row), ghiSheet(row), xacNhanKhach(row)]);
   return res.status(200).json({ ok: true });
 };
