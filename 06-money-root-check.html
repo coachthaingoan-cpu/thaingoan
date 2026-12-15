@@ -367,7 +367,7 @@ h2{font-size:28px;line-height:36px}
         <ul class="ticks">
           <li>Biết mình đang quyết tiền theo kiểu nào</li>
           <li>1 việc cụ thể làm trong 7 ngày</li>
-          <li>5 email gợi ý trong 5 ngày, hủy bất cứ lúc nào</li>
+          <li>Kết quả đầy đủ gửi về email của chị ngay sau khi làm xong</li>
         </ul>
         <button class="btn" type="button" data-start>Bắt đầu (4 phút)</button>
         <p class="small">Kết quả hiện ngay sau câu 8. Chị để lại email và Zalo để nhận kết quả đầy đủ.</p>
@@ -614,7 +614,7 @@ h2{font-size:28px;line-height:36px}
     <h2 id="t7">Câu hỏi thường gặp</h2>
     <details><summary>Bài kiểm tra có mất phí không?</summary><p>Không. Chị làm miễn phí, kết quả hiện ngay sau câu cuối.</p></details>
     <details><summary>Có phải nhập số tiền của nhà mình không?</summary><p>Không. Bài không hỏi số tiền cụ thể, chỉ hỏi cách tiền đi. Chị chọn đáp án giống nhà mình nhất trong 3 tháng gần đây. Con số cụ thể chị tự ghi lại, để mình chị xem.</p></details>
-    <details><summary>Email và Zalo dùng để làm gì?</summary><p>Để gửi kết quả đầy đủ và 5 email gợi ý trong 5 ngày. Thái Ngoan không gọi điện bán hàng, chị hủy nhận email bất cứ lúc nào.</p></details>
+    <details><summary>Email và Zalo dùng để làm gì?</summary><p>Để gửi kết quả đầy đủ về email của chị. Thái Ngoan không gọi điện bán hàng, chị hủy nhận email bất cứ lúc nào.</p></details>
     <details><summary>Kết quả có thay cho tư vấn tài chính không?</summary><p>Không. Bài kiểm tra cho chị thấy kiểu quyết tiền đang chiếm ưu thế trong nhà, để biết nên sửa từ đâu. Nội dung mang tính giáo dục.</p></details>
     <details><summary>Bận cả ngày thì có theo được không?</summary><p>Bài kiểm tra mất khoảng 4 phút. Buổi live sau đó là 90 phút lúc 20h00. Nếu chị đi tiếp chương trình 12 tuần, mỗi tuần là 1 buổi live 90 phút và 60 phút làm bài.</p></details>
     <details><summary>Có bị bán sản phẩm tài chính không?</summary><p>Không. Thái Ngoan không bán kèm bảo hiểm, quỹ, cổ phiếu hay sản phẩm tài chính nào.</p></details>
@@ -704,6 +704,11 @@ h2{font-size:28px;line-height:36px}
       fd.append('source', '06-money-root-check'); if (window.mrNguon) { var _n = window.mrNguon(); fd.append('nguon', _n.nguon); fd.append('chien_dich', _n.chien_dich); fd.append('mau_quang_cao', _n.mau_quang_cao); } 
       fetch(CONFIG.formEndpoint, { method: 'POST', body: new URLSearchParams(fd), mode: 'no-cors', keepalive: true });
     } catch (x) {}
+    try {
+      var o = {}; Object.keys(lead).forEach(function (k) { o[k] = lead[k]; }); Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
+      if (window.mrNguon) { var _m = window.mrNguon(); o.nguon = _m.nguon; o.chien_dich = _m.chien_dich; }
+      fetch('/api/money-root-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o), keepalive: true });
+    } catch (x) {}
   }
   /* Sau câu 8: để lại thông tin rồi mới hiện kết quả. */
   function renderGate() {
@@ -715,7 +720,7 @@ h2{font-size:28px;line-height:36px}
       '<div class="field"><label for="g-zalo">Số Zalo</label><input id="g-zalo" name="zalo" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx"><p class="err">Số Zalo cần 10 chữ số, bắt đầu bằng 0.</p></div>' +
       '<div class="field"><label for="g-rev">Doanh thu mỗi tháng khoảng <span class="opt-l">(không bắt buộc)</span></label><select id="g-rev" name="doanhthu"><option value="">Chọn khoảng</option><option>Dưới 300 triệu</option><option>300 triệu đến 1 tỷ</option><option>1 đến 3 tỷ</option><option>Trên 3 tỷ</option></select></div>' +
       '<button class="btn" type="submit">Xem kết quả của chị</button>' +
-      '<p class="small">Thái Ngoan không gọi điện bán hàng. Chị nhận 5 email trong 5 ngày, hủy bất cứ lúc nào.</p></form>';
+      '<p class="small">Thái Ngoan không gọi điện bán hàng. Kết quả đầy đủ gửi về email của chị ngay.</p></form>';
     var g = document.getElementById('gate');
     try { var s = JSON.parse(sessionStorage.getItem('mr_buyer') || 'null'); if (s) { g.fullname.value = s.fullname || ''; g.email.value = s.email || ''; g.zalo.value = s.zalo || ''; } } catch (x) {}
     g.addEventListener('submit', onGate);
@@ -735,7 +740,7 @@ h2{font-size:28px;line-height:36px}
     try { sessionStorage.setItem('mr_check', JSON.stringify({ type: RES[r.type].name, total: r.total })); } catch (x) {}
     track('Lead', { content_name: 'Money Root Check' });
     track('QuizComplete', { ketqua: RES[r.type].name }, true);
-    send({ ketqua: RES[r.type].name, diem: r.total + '/24', traloi: ans.map(function (k, i) { return (i + 1) + ':' + (k + 1); }).join(' ') });
+    send({ ketqua: RES[r.type].name, buoc_tiep: RES[r.type].next.replace('{next}', next.label), diem: r.total + '/24', traloi: ans.map(function (k, i) { return (i + 1) + ':' + (k + 1); }).join(' ') });
     renderRes(r);
   }
   function renderRes(r) {
