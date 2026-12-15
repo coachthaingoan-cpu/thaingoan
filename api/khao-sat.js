@@ -85,10 +85,15 @@ async function xacNhanKhach(row) {
   if (!token || !row.email) return;
   const p = (h) => `<p style="margin:0 0 14px">${h}</p>`;
   const ten = esc(String(row.name).trim().split(/\s+/).pop() || "chị");
+  const uuTien = danhGia(row.extra).muc !== "Chưa đúng chân dung";
+  const lich = `https://calendly.com/coachthaingoan/coachthaingoan?name=${encodeURIComponent(row.name)}&email=${encodeURIComponent(row.email)}`;
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#14262B;max-width:600px">
 ${p(`Chào chị ${ten},`)}
 ${p("Ngoan đã nhận phiếu đăng ký trò chuyện 1-1 của chị. Cảm ơn chị đã chia sẻ rất thật về chuyện tiền của nhà mình.")}
-${p("Trong 24 giờ, trợ lý của Ngoan sẽ nhắn Zalo cho chị từ số <b>056 6503 999</b> để chốt giờ trò chuyện (30 phút qua Zoom).")}
+${uuTien
+  ? p("Chị chọn giúp Ngoan một giờ trò chuyện (30 phút qua Zoom, chiều Thứ Tư, Thứ Năm hoặc Thứ Sáu, 15h–17h). Chọn xong, lịch và link Zoom gửi về email của chị:") +
+    `<p style="margin:20px 0;text-align:center"><a href="${lich}" style="display:inline-block;padding:12px 22px;border-radius:6px;background:#2F8F5B;color:#ffffff;text-decoration:none;font-weight:600">Chọn giờ trò chuyện với Ngoan</a></p>`
+  : p("Trong 24 giờ, trợ lý của Ngoan sẽ nhắn Zalo cho chị từ số <b>056 6503 999</b> để trao đổi tiếp.")}
 ${p("Trước buổi trò chuyện, chị làm giúp Ngoan bài Money Root Check (khoảng 4 phút). Trong 10 phút mentor, Ngoan sẽ đọc kết quả cùng chị và lên lộ trình cho nhà mình:")}
 <p style="margin:20px 0;text-align:center"><a href="https://moneyroot.binhantaichinh.com/06-money-root-check.html?utm_source=email&utm_campaign=khao-sat" style="display:inline-block;padding:12px 22px;border-radius:6px;background:#0F2A33;color:#ffffff;text-decoration:none;font-weight:600">Làm Money Root Check</a></p>
 ${p("Cần đổi giờ hay hỏi gì, chị trả lời thư này hoặc nhắn Zalo 056 6503 999 nhé.")}
@@ -138,5 +143,6 @@ module.exports = async (req, res) => {
     return res.status(500).json({ ok: false, error: "Lưu chưa được, chị thử lại giúp Ngoan." });
   }
   await Promise.all([baoChiNgoan(row), ghiSheet(row), xacNhanKhach(row)]);
-  return res.status(200).json({ ok: true });
+  const muc = danhGia(row.extra).muc;
+  return res.status(200).json({ ok: true, lich: muc !== "Chưa đúng chân dung" });
 };

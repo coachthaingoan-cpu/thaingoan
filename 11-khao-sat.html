@@ -85,13 +85,14 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
 <fieldset class="q"><legend>Trên thang 1–10, việc này quan trọng với chị ở mức nào?<small>1 là chưa quan trọng, 10 là quan trọng nhất.</small></legend><div class="scale"><label><input type="radio" name="diem_quan_trong" value="1">1</label><label><input type="radio" name="diem_quan_trong" value="2">2</label><label><input type="radio" name="diem_quan_trong" value="3">3</label><label><input type="radio" name="diem_quan_trong" value="4">4</label><label><input type="radio" name="diem_quan_trong" value="5">5</label><label><input type="radio" name="diem_quan_trong" value="6">6</label><label><input type="radio" name="diem_quan_trong" value="7">7</label><label><input type="radio" name="diem_quan_trong" value="8">8</label><label><input type="radio" name="diem_quan_trong" value="9">9</label><label><input type="radio" name="diem_quan_trong" value="10">10</label></div></fieldset>
 <fieldset class="q"><legend>Chị muốn thay đổi chuyện này khi nào?</legend><div class="opts"><label class="opt"><input type="radio" name="khi_nao" value="ngay-bay-gio">Ngay bây giờ</label><label class="opt"><input type="radio" name="khi_nao" value="trong-3-thang">Trong 3 tháng tới</label><label class="opt"><input type="radio" name="khi_nao" value="3-6-thang">Trong 3 đến 6 tháng</label><label class="opt"><input type="radio" name="khi_nao" value="chua-biet">Chưa biết</label></div></fieldset>
 <p class="sec">Hẹn giờ trò chuyện</p>
-<fieldset class="q"><legend>Chị tiện khung giờ nào? <span class="req">*</span><small>Từ 17/12 đến 23/12. Chọn bao nhiêu cũng được.</small></legend><div class="opts"><label class="opt"><input type="checkbox" name="khung_gio" value="sang-9-11">Sáng 9h–11h</label><label class="opt"><input type="checkbox" name="khung_gio" value="chieu-15-17">Chiều 15h–17h</label></div></fieldset>
+<fieldset class="q"><legend>Chị tiện khung giờ nào? <span class="req">*</span><small>Chiều 15h–17h, từ 16/12 đến 25/12. Chọn bao nhiêu cũng được.</small></legend><div class="opts"><label class="opt"><input type="checkbox" name="khung_gio" value="thu-4-chieu">Thứ Tư, 15h–17h</label><label class="opt"><input type="checkbox" name="khung_gio" value="thu-5-chieu">Thứ Năm, 15h–17h</label><label class="opt"><input type="checkbox" name="khung_gio" value="thu-6-chieu">Thứ Sáu, 15h–17h</label></div></fieldset>
       <button class="btn" type="submit">Gửi phiếu cho Ngoan</button>
       <p class="err" id="err" role="alert"></p>
     </form>
     <div class="done" id="done" role="status">
       <h2>Ngoan đã nhận phiếu của chị.</h2>
-      <p>Cảm ơn chị đã chia sẻ rất thật. Trong 24 giờ, trợ lý của Ngoan sẽ nhắn Zalo cho chị từ số 056 6503 999 để chốt giờ trò chuyện.</p>
+      <p id="msgZalo">Cảm ơn chị đã chia sẻ rất thật. Trong 24 giờ, trợ lý của Ngoan sẽ nhắn Zalo cho chị từ số 056 6503 999 để trao đổi tiếp.</p>
+      <div id="khoiLich" style="display:none"><p>Cảm ơn chị đã chia sẻ rất thật. Chị chọn luôn giúp Ngoan một giờ trò chuyện 30 phút qua Zoom nhé.</p><a id="linkLich" href="https://calendly.com/coachthaingoan/coachthaingoan" target="_blank" rel="noopener" style="background:#2F8F5B">Chọn giờ trò chuyện với Ngoan</a></div>
       <p style="margin-top:10px">Trước buổi trò chuyện, chị làm giúp Ngoan bài Money Root Check (khoảng 4 phút) để Ngoan đọc kết quả cùng chị.</p>
       <a href="/06-money-root-check.html" style="background:#0F2A33">Làm Money Root Check</a>
     </div>
@@ -129,8 +130,8 @@ footer{text-align:center;font-size:13px;line-height:20px;color:#4A5C61;padding:0
     };
     var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Đang gửi...';
     fetch('/api/khao-sat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) { throw new Error(j.error || 'loi'); } }); })
-      .then(function () { f.style.display = 'none'; document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) { throw new Error(j.error || 'loi'); } return j; }); })
+      .then(function (r) { if (r && r.lich) { document.getElementById('msgZalo').style.display = 'none'; document.getElementById('khoiLich').style.display = 'block'; document.getElementById('linkLich').href = 'https://calendly.com/coachthaingoan/coachthaingoan?name=' + encodeURIComponent(data.name || '') + (data.email ? '&email=' + encodeURIComponent(data.email) : ''); } f.style.display = 'none'; document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0); })
       .catch(function (x) { fail((x && x.message && x.message !== 'loi') ? x.message : 'Gửi chưa được, chị thử lại giúp Ngoan.'); btn.disabled = false; btn.textContent = 'Gửi phiếu cho Ngoan'; });
   });
 })();
