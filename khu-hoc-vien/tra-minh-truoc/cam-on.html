@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chào mừng chị · 7 Ngày Trả Mình Trước</title>
+<meta name="theme-color" content="#0F2A33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--navy);color:#EFE7D6;padding:40px 0 34px;text-align:center}
+.tick{width:74px;height:74px;margin:0 auto 14px}
+.tick circle{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .9s ease forwards}
+.tick path{fill:none;stroke:var(--gold-l);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.top h1{font-size:clamp(30px,7vw,42px);color:#FBF6EC}
+.code{display:inline-block;margin-top:10px;border:1px solid rgba(227,203,152,.4);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--gold-l)}
+.zbig{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#2F8F5B,#1E6544);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 14px 28px -14px rgba(30,101,68,.8);margin-bottom:14px}
+.zbig span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#CDEFD8;font-weight:700}
+.zbig b{font-size:19px}
+.spam{background:#FFF1B8;border:1px solid #E8C75A;border-left:5px solid #C0392B;border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.6;margin-bottom:26px}
+.spam b{color:#9A2B1B}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-l);display:grid;place-items:center;font:700 19px var(--serif)}
+.step h3{font-size:22px}
+.step p{font-size:15.5px;color:var(--ink2);margin-bottom:12px}
+.step .btn{min-height:52px;font-size:16px}
+.video{aspect-ratio:16/9;border-radius:16px;background:var(--navy) center/cover;display:grid;place-items:center;color:var(--gold-l);text-align:center;font-size:14px;padding:16px;margin-top:12px}
+.call{background:var(--sand);border-radius:16px;padding:20px;margin-top:22px}
+.ghost{display:block;text-align:center;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--gold);font-weight:700;text-decoration:none}
+footer{padding-bottom:40px}
+</style>
+<script src="chung.js"></script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <svg class="tick" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34"/><path d="M23 38l10 10 18-22"/></svg>
+  <h1><span class="k">Chào mừng chị</span> <span class="k">đến với</span> <span class="k g">7 Ngày Trả Mình Trước</span></h1>
+  <div class="code" id="code" hidden></div>
+</div></div>
+
+<main class="wrap sec" style="padding-top:26px">
+  <a class="zbig" id="zaloTop" href="#" target="_blank" rel="noopener"><span>Bước quan trọng nhất</span><b>Vào nhóm Zalo đồng hành 7 ngày</b></a>
+  <div class="spam"><b>Kiểm tra email ngay, kể cả mục Spam (Thư rác) và Quảng cáo.</b> Email chào mừng kèm link khu học viên đã gửi tới chị. Nếu thư nằm trong Spam, chị bấm "Không phải thư rác" và kéo sang Hộp thư chính để không lỡ bài các ngày sau.</div>
+  <span class="eyebrow">Làm ngay 3 việc, khoảng 5 phút</span>
+
+  <div class="step"><div class="n">1</div><div>
+    <h3><span class="k">Vào nhóm Zalo đồng hành</span> <span class="k">"Trả Mình Trước"</span></h3>
+    <p>Nơi hỏi khi kẹt, báo "Xong ngày X" và nhận voice gỡ kẹt mỗi Chủ nhật. Thông báo bài mới và buổi gỡ kẹt hằng tháng cũng gửi trong nhóm.</p>
+    <a class="btn" id="zaloBtn" href="#" target="_blank" rel="noopener">Vào nhóm Zalo</a>
+  </div></div>
+
+  <div class="step"><div class="n">2</div><div>
+    <h3>Vào khu học viên, xem bài Ngày 1</h3>
+    <p>Cả 7 bài nằm ở khu học viên. Chị nhập <b>đúng email đã dùng khi mua</b>, Ngoan gửi mã 6 số về email đó. Không thấy mã trong Hộp thư chính thì chị xem mục Spam (Thư rác) và Quảng cáo. Sau 10 phút vẫn chưa thấy, chị nhắn Zalo hỗ trợ kèm mã đơn.</p>
+    <a class="btn" href="https://hoc.binhantaichinh.com/" target="_blank" rel="noopener">Vào khu học viên</a>
+  </div></div>
+
+  <div class="step"><div class="n">3</div><div>
+    <h3>Làm Money Root Check trước Ngày 1</h3>
+    <p>Làm Money Root Check 8 câu (3 phút) và tìm sẵn sao kê tháng 11. Ngày 1 sẽ dùng cả hai.</p>
+    <a class="btn" href="https://moneyroot.binhantaichinh.com/06-money-root-check.html" target="_blank" rel="noopener">Làm Money Root Check</a>
+  </div></div>
+
+  <div class="call" id="oneOne" hidden>
+    <h3><span class="k">Chị đã chọn</span> <span class="k">60 phút soi tiền nhà 1-1</span></h3>
+    <p class="small">Chị đặt lịch ở đây. Trước buổi, chị làm xong Ngày 1 đến Ngày 4 để buổi 60 phút dùng con số thật.</p>
+    <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Đặt lịch 60 phút</a>
+  </div>
+
+  <h2 style="margin-top:40px">Lời chào từ <span class="g">Ngoan</span></h2>
+  <div class="video" id="video">Video 2 phút: 7 ngày tới sẽ đi thế nào, và sau 7 ngày bước tiếp theo là gì.<br><span class="todo">[Chị quay video, gửi link YouTube để em gắn vào]</span></div>
+  <p style="margin-top:16px">Sau 7 ngày, nếu chị muốn đi tiếp phần tài sản và kế hoạch 12 tháng, một mình trước hay cùng chồng đều được, Ngoan có cuộc gọi 30 phút dành cho người phù hợp.</p>
+  <a class="ghost" href="https://moneyroot.binhantaichinh.com/ung-tuyen" target="_blank" rel="noopener">Xem cuộc gọi 30 phút với Ngoan</a>
+
+  <p class="small muted" style="margin-top:28px">Cần hỗ trợ: <a href="https://zalo.me/0566503999" target="_blank" rel="noopener">Zalo Trợ lý Thái Ngoan, 056 6503 999</a>, kèm mã đơn của chị.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>7 Ngày Trả Mình Trước là sản phẩm thông tin điện tử chia sẻ cách tổ chức tiền gia đình, không phải tư vấn đầu tư, thuế hay pháp lý. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</p>
+    <p class="links"><a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a></p>
+  </div>
+</footer>
+<script>
+/* ===== CONFIG trang cảm ơn ===== */
+const TY = {
+  ZALO_GROUP: '',      // [CẦN BỔ SUNG] link nhóm Zalo "Trả Mình Trước"
+  BOOKING_1_1: '',     // [CẦN BỔ SUNG] link đặt lịch 60 phút soi tiền nhà
+  VIDEO_YT: ''         // [CẦN BỔ SUNG] mã video YouTube lời chào, ví dụ 'abc123XYZ'
+};
+/* ============================== */
+(function(){
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let o = {}; try { o = JSON.parse(localStorage.getItem('fs_order') || '{}'); } catch (e) {}
+  const code = q.get('order') || o.code;
+  if (code) { $('code').textContent = 'Mã đơn: ' + code; $('code').hidden = false; }
+  ['zaloBtn','zaloTop'].forEach(function(id){ if (TY.ZALO_GROUP) $(id).href = TY.ZALO_GROUP; });
+  if (!TY.ZALO_GROUP) $('zaloBtn').textContent = 'Vào nhóm Zalo [link chờ bổ sung]';
+  if ((o.bump_ids || []).includes('b2')) { $('oneOne').hidden = false; if (TY.BOOKING_1_1) $('bookBtn').href = TY.BOOKING_1_1; }
+  if (TY.VIDEO_YT) $('video').innerHTML = '<iframe style="width:100%;height:100%;border:0;border-radius:16px" src="https://www.youtube-nocookie.com/embed/' + TY.VIDEO_YT + '" allowfullscreen title="Lời chào từ Ngoan"></iframe>';
+})();
+</script>
+</body>
+</html>

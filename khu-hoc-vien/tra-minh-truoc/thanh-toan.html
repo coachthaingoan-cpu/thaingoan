@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Thanh toán · 7 Ngày Trả Mình Trước</title>
+<meta name="theme-color" content="#0F2A33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--navy);color:#EFE7D6;padding:22px 0 26px}
+.steps{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#A9B3B0}
+.steps b{color:var(--gold-l)}.steps i{width:22px;height:1px;background:rgba(227,203,152,.4)}
+.top h1{font-size:clamp(30px,7vw,40px);margin-top:12px;color:#FBF6EC}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item small{display:block;color:var(--muted);font-size:14px;font-weight:400}
+.item .pr{text-align:right;white-space:nowrap;font-weight:700}
+.item .pr s{display:block;color:var(--muted);font-weight:400;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 16px var(--sans);outline:none}
+input:focus{border-color:var(--gold)}
+.err{display:none;color:var(--err);font-size:14px;margin-top:10px}
+/* Món kèm kiểu Thygrows: viền nét đứt, thanh vàng có ô tích */
+.bump{margin-top:16px;border:2px dashed var(--gold);border-radius:14px;background:#FBF6EC;overflow:hidden;cursor:pointer;transition:box-shadow .25s,border-color .25s}
+.bump.on{border-style:solid;border-color:var(--ok);box-shadow:0 0 0 4px rgba(47,143,91,.15)}
+.bump .bar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#EBDDBF,#F4EAD3);padding:12px 14px;font-weight:800;font-size:15.5px;line-height:1.35;color:var(--navy);border-bottom:1px solid rgba(176,141,77,.35)}
+.bump.on .bar{background:#DCEBDF}
+.bump .arrow{color:var(--gold-d);font-size:20px;animation:nudge 1s ease-in-out infinite;flex:none}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.bump .cb{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--navy);background:#fff;display:grid;place-items:center}
+.bump.on .cb{background:var(--ok);border-color:var(--ok)}
+.bump.on .cb::after{content:"";width:10px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.bump .body{padding:12px 16px 16px;font-size:15.5px;line-height:1.55}
+.bump .body b{color:var(--gold-d)}
+.bump .tag{display:inline-block;background:var(--navy);color:var(--gold-l);font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:2px 10px;margin-top:8px}
+.bump .bp{font-weight:800}
+.bump .bp s{color:var(--muted);font-weight:400;margin-right:6px}
+.sum .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.sum .total{display:flex;justify-content:space-between;padding-top:14px;font-weight:800;font-size:18px}
+.sum .total span:last-child{font:700 30px/1 var(--serif);color:var(--navy)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--ink2);margin-top:12px}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+#payBox{display:none}#payBox.on{display:block}
+.qr{background:#fff;border-radius:14px;padding:12px;max-width:280px;margin:6px auto 14px;border:1px solid var(--line);min-height:120px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{text-align:right}
+.cp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font:600 12px var(--sans);margin-left:6px;cursor:pointer}
+.wait{display:flex;gap:10px;align-items:center;font-size:14.5px;margin:14px 0;color:var(--ink2)}
+.spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold-d);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.done{color:var(--ok);font-weight:700}
+.btn2{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--gold);background:transparent;font:700 15px var(--sans);color:var(--gold-d);cursor:pointer}
+.tt1{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:14px 14px 6px}
+.tt1 .h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:8px}
+.tq{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.tq:first-of-type{border-top:0}
+.tq img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.tq p{font-size:15px;line-height:1.55;margin:0 0 4px;color:var(--ink)}
+.tq span{font-size:13px;color:var(--muted)}
+.tq span b{color:var(--ink2)}
+.tnote{font-size:12.5px;color:var(--muted);font-style:italic;padding:8px 0 6px;border-top:1px solid var(--line)}
+.mockimg{width:100%;border-radius:12px;margin-bottom:12px}
+.recap.small2 li{font-size:15px;padding:4px 0 4px 30px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:400;line-height:1.5;margin:14px 0 0;color:var(--ink2)}
+.agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.bump .bimg{width:100%;border-radius:10px;margin:2px 0 10px;display:block}
+.bump .who{font-weight:700;color:var(--ink);margin-bottom:4px}
+.offs{display:inline-block;background:#C0392B;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px}
+.item .pr .offs{display:block;width:fit-content;margin:4px 0 0 auto}
+.backlink{display:inline-block;color:#D9D1BF;font-size:14px;margin-bottom:14px;text-decoration:none}.backlink:hover{color:var(--gold)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px;font-weight:600;color:#A9B3B0}
+.steps3 span{border-top:2px solid rgba(227,203,152,.3);padding-top:8px}
+.steps3 .ok{border-color:var(--gold);color:var(--gold)}
+.steps3 .now{border-color:#FBF6EC;color:#FBF6EC}
+.top .lead{color:#D9D1BF;font-size:16px;margin-top:10px}
+.inc{list-style:none;margin:6px 0 0}
+.inc li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
+.inc li::before{content:"✓";color:var(--ok);font-weight:800}
+.inc li small{display:block;color:var(--muted);font-size:13.5px}
+.inc li em{font-style:normal;font-weight:700;white-space:nowrap;font-size:14px;color:var(--ink2)}
+.after7{background:var(--blush);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;margin:14px 0 4px;font-size:15px}
+.vsum{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:8px;border-top:1px solid var(--line)}
+.vsum s{color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pgrid img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(11,33,40,.92);display:none;place-items:center;z-index:99;padding:18px}
+.lb.on{display:grid}.lb img{max-height:88vh;max-width:100%;border-radius:10px}
+.lb b{position:absolute;top:12px;right:18px;color:#fff;font-size:30px;cursor:pointer}
+.finish h2{font-size:28px;margin-bottom:6px}
+.basis{font-size:13px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.basis b{color:var(--gold-d)}
+footer{padding-bottom:40px}
+</style>
+<script src="chung.js"></script>
+</head>
+<body>
+<div class="promo xmas" data-sale-only><span class="ptag">Ưu đãi Giáng sinh và Năm mới</span><span class="pline">Giảm 80%, chỉ còn <b>299k</b> · Kết thúc sau ngày 31/12</span><span class="cd cd-big"></span></div>
+<div class="top"><div class="wrap">
+  <a class="backlink" id="backLink" href="index.html">← Xem lại trang bán</a>
+  <div class="steps3"><span class="ok">Đăng ký</span><span class="now">Thanh toán</span><span>Bắt đầu Ngày 1</span></div>
+  <h1><span class="k">Còn 1 bước để</span> <span class="k g">trả mình trước</span> <span class="k">từ tháng này</span></h1>
+  <p class="lead">Chị xem lại đơn và thanh toán. Link bài Ngày 1 và nhóm Zalo về email trong 5 phút.</p>
+</div></div>
+
+<main class="wrap" style="padding-bottom:40px">
+  <div id="orderBox">
+    <div class="box">
+      <div class="lbl">Đơn hàng của chị</div>
+      <img class="mockimg" src="bo-san-pham.jpg" alt="Bộ sản phẩm 7 Ngày Trả Mình Trước">
+      <div class="item"><div><b>7 Ngày Trả Mình Trước</b><small>7 ngày, mỗi ngày 10 phút</small></div><div class="pr" id="mainPrice"></div></div>
+      <div class="lbl" style="margin:14px 0 0">Trong đơn của chị có</div>
+      <ul class="inc">
+        <li><span>7 Ngày Trả Mình Trước<small>Video từng ngày, sổ tay điện tử, nhóm Zalo đồng hành</small></span><em>399.000đ</em></li>
+        <li><span>Money Date Kit<small>Khung họp tiền 30 phút và câu mời chồng</small></span><em>99.000đ</em></li>
+        <li><span>Workshop "Vợ hiểu tiền, gia đình bình yên"<small>Bản ghi xem lại</small></span><em>999.000đ</em></li>
+        <li><span>Sổ Tết Bình An 2027<small>Tách tiền Tết phần kinh doanh và phần nhà</small></span><em>Quà mùa Tết</em></li>
+        <li><span>Phiếu Money Root 5 bước và Money Root Check</span><em>Kèm theo</em></li>
+      </ul>
+      <div class="after7"><b>Sau 7 ngày,</b> chị có một mức lương chủ cố định, hai túi tiền tách khỏi việc kinh doanh, và lệnh tự chuyển phần trả mình trước ngay từ tháng này.</div>
+      <div class="vsum" data-sale-only><span>Tổng giá trị</span><s>1.497.000đ</s></div>
+    </div>
+
+    <div class="box">
+      <div class="lbl">Thông tin nhận bài</div>
+      <label for="name">Họ và tên</label><input id="name" autocomplete="name" placeholder="Nguyễn Thị Lan">
+      <label for="email">Email (nhận link bài)</label><input id="email" type="email" autocomplete="email" placeholder="chi@email.com">
+      <label for="phone">Số Zalo</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx">
+    </div>
+
+
+    <div class="box sum">
+      <div class="lbl">Tổng cộng</div>
+      <div id="lines"></div>
+      <div class="total"><span>Chị thanh toán</span><span id="total"></span></div>
+      <label class="agree"><input type="checkbox" id="agree"> <span>Tôi đồng ý với <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a> và <a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a>. Thông tin chỉ dùng để gửi link sản phẩm và được bảo mật.</span></label>
+      <div style="margin-top:14px"><button class="btn" id="payBtn" type="button">Thanh toán và bắt đầu</button></div>
+      <p class="err" id="err">Chị kiểm lại giúp: họ tên, email và số Zalo (10 số).</p>
+      <p class="err" id="err2">Chị tích vào ô đồng ý chính sách giúp Ngoan nhé.</p>
+      <div class="trust"><span>Chuyển khoản QR, xác nhận tự động</span><span>Hoàn tiền 100% trong 14 ngày nếu đã làm Ngày 1 đến 4 mà thấy không đáng</span></div>
+    </div>
+
+    <div class="lbl" style="margin:26px 0 0">Thêm vào đơn, nếu chị cần</div>
+    <div id="bumps"></div>
+
+    <div class="box" id="photos">
+      <div class="lbl">Tin nhắn thật của các chị</div>
+      <p class="small muted" style="margin:0">Bấm vào ảnh để xem rõ.</p>
+      <div class="pgrid">
+        <img src="loi-chung-5.jpg" alt="Tin nhắn: 2 lần lấy lương đều chuyển tiền sang tài khoản tiết kiệm" loading="lazy">
+        <img src="loi-chung-8.jpg" alt="Tin nhắn: năm 2023 tích lũy nhiều hơn tất cả các năm đi làm trước đó" loading="lazy">
+        <img src="loi-chung-6.jpg" alt="Tin nhắn: chồng tin tưởng khi thấy vợ tiết kiệm được 25 đến 30%" loading="lazy">
+        <img src="loi-chung-7.jpg" alt="Tin nhắn: chi tiêu tháng 4 đến ngày 27 mới 16,5 triệu" loading="lazy">
+        <img src="loi-chung-4.jpg" alt="Ghi chép: chồng có kế hoạch rút phần lợi nhuận, tách bạch với công ty" loading="lazy">
+        <img src="loi-chung-10.jpg" alt="Tin nhắn: chồng nhiệt tình ủng hộ việc quản lý tài chính" loading="lazy">
+      </div>
+      <p class="tnote" style="margin-top:10px">Ảnh chụp tin nhắn gốc, đã cắt bớt phần không liên quan và che tên chương trình. Kết quả cá nhân, kết quả của từng gia đình sẽ khác.</p>
+    </div>
+
+    <div class="tt1" id="tt1">
+      <div class="h">Các chị nói gì sau phiên 1-1 cùng Ngoan</div>
+      <div class="tq"><img src="kh-que-anh.jpg" alt="Chị Lâm Quế Anh"><div><p>"Cảm ơn chị vì đã giúp Quế Anh cảm thấy thật an tâm với kế hoạch tài chính gia đình mình chỉ trong 2,5h ngắn ngủi. An tâm vì những mục tiêu dài hạn, ngắn hạn... đều được chứng minh "oke" qua những con số cụ thể."</p><span><b>Lâm Quế Anh</b> · Coach Từ tâm</span></div></div>
+      <div class="tq"><img src="kh-duong-cao.jpg" alt="Chị Dương Cao"><div><p>"Lần đầu tiên mình thực sự ngồi xuống để viết ra kế hoạch tài chính cá nhân cụ thể, chi tiết cho cả 1 năm! ... Điều giá trị nhất sau phiên coach là mình cảm thấy bình an hơn rất nhiều."</p><span><b>Dương Cao</b> · Women Well-Being Coach</span></div></div>
+      <div class="tq"><img src="kh-lan-anh.jpg" alt="Chị Lan Anh"><div><p>"Có cái nhìn bao quát về tình hình tài chính của bản thân... Biết lập kế hoạch chi tiêu 1 cách bài bản, thay vì chỉ chi tiêu dựa vào cảm xúc."</p><span><b>Lan Anh</b> · Giám đốc nhân sự, công ty y tế STA</span></div></div>
+      <p class="tnote">Cảm nhận sau phiên coach 1-1 cùng Ngoan năm 2021, trích nguyên văn. Kết quả cá nhân, không đại diện cho kết quả của tất cả mọi người, và phụ thuộc lợi nhuận kinh doanh, kỷ luật của từng gia đình.</p>
+    </div>
+
+    <div class="box finish">
+      <h2>Hoàn tất đăng ký</h2>
+      <p style="margin:0">Sau 7 ngày, chị có lương chủ cố định, hai túi tiền riêng và phần trả mình trước tự chạy từ tháng này.</p>
+      <div class="sum"><div class="total"><span>Chị thanh toán</span><span id="total2"></span></div></div>
+      <div style="margin-top:14px"><button class="btn" id="payBtn2" type="button">Thanh toán và bắt đầu</button></div>
+      <p class="btn-note">Nhận link bài và nhóm Zalo qua email trong 5 phút.</p>
+      <p class="basis"><b>Cơ sở:</b> "Một phần mọi khoản bạn kiếm được là của bạn để giữ lại, không ít hơn một phần mười, dù bạn kiếm ít đến đâu. Hãy trả cho chính mình trước." (George S. Clason, The Richest Man in Babylon, 1926. Bản dịch của Ngoan.)</p>
+    </div>
+
+  </div>
+
+  <div id="payBox" class="box">
+    <div class="lbl">Quét mã để thanh toán</div>
+    <div class="qr"><img id="qrImg" alt="Mã QR chuyển khoản" onerror="this.replaceWith(document.createTextNode('Mã QR hiện khi trang chạy trên tên miền thật. Chị chuyển khoản theo thông tin bên dưới.'))"></div>
+    <div class="kv"><span>Ngân hàng</span><b id="kBank"></b></div>
+    <div class="kv"><span>Số tài khoản</span><b><span id="kAcc"></span><button class="cp" data-cp="kAcc">Chép</button></b></div>
+    <div class="kv"><span>Chủ tài khoản</span><b id="kName"></b></div>
+    <div class="kv"><span>Số tiền</span><b><span id="kAmt"></span><span id="kAmtRaw" hidden></span><button class="cp" data-cp="kAmtRaw">Chép</button></b></div>
+    <div class="kv"><span>Nội dung (bắt buộc)</span><b><span id="kDes"></span><button class="cp" data-cp="kDes">Chép</button></b></div>
+    <div class="wait" id="wait"><i class="spin"></i><span>Đang chờ ngân hàng báo về. Trang tự chuyển khi nhận được tiền.</span></div>
+    <button class="btn2" id="sentBtn" type="button">Tôi đã chuyển khoản</button>
+  </div>
+</main>
+<div class="lb" id="lb"><b aria-label="Đóng">×</b><img alt=""></div>
+
+<footer>
+  <div class="wrap">
+    <p>7 Ngày Trả Mình Trước là sản phẩm thông tin điện tử chia sẻ cách tổ chức tiền gia đình, không phải tư vấn đầu tư, thuế hay pháp lý. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</p>
+    <p class="links"><a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a><a href="https://zalo.me/0566503999" target="_blank" rel="noopener">Zalo hỗ trợ: 056 6503 999</a></p>
+  </div>
+</footer>
+
+<script>
+/* ======== CONFIG trang thanh toán ======== */
+const CONFIG = {
+  API_BASE: (location.hostname.endsWith('binhantaichinh.com') || location.hostname.endsWith('vercel.app')) ? '/api' : '',   // bản xem trước trên Claude: để trống
+  THANKYOU_URL: 'cam-on.html',
+  ORDER_PREFIX: 'TMT',
+  BUMPS: [
+    { id: 'b1', head: 'CÓ, tôi muốn có lương chủ trong 10 phút', name: 'Bộ tự động Trả Mình Trước', price: 199000, compare: 0,
+      img: 'bump-bo-tu-dong.jpg',
+      who: 'Dành cho chị ngại ngồi bấm máy tính, sợ đặt lương sai.',
+      desc: 'Nhập 3 con số, bảng tự ra <b>mức lương chủ và phần trả mình trước</b> của nhà chị. Kèm video Ngoan điền mẫu và checklist cài lệnh tự động trên app ngân hàng.' },
+    { id: 'b2', head: 'CÓ, tôi muốn Ngoan cùng xem con số nhà mình', name: '60 phút soi tiền nhà 1-1', price: 555000, compare: 5555000, tag: 'Chỉ có ở trang này',
+      img: 'bump-soi-1-1.jpg',
+      who: 'Dành cho chị muốn chắc con số của nhà mình đúng ngay từ đầu.',
+      desc: '60 phút để Ngoan cùng chị nhìn con số thật của nhà mình, <b>chốt mức lương chủ vừa sức việc kinh doanh</b> và chỉ ra 3 việc làm ngay. Đặt lịch sau khi thanh toán.' }
+  ],
+  BANK: { acc: '51449897', bank: 'ACB', name: 'HO KINH DOANH COACH THAI NGOAN BINH AN TAI CHINH' },   // tài khoản đã nối SePay
+  SUPPORT_ZALO: 'https://zalo.me/0566503999'
+};
+/* ======================================== */
+(function(){
+  const S = window.SITE, $ = id => document.getElementById(id), vnd = S.vnd;
+  const price = S.price();
+  $('mainPrice').innerHTML = (S.onSale() ? '<s>' + vnd(1497000) + '</s>' : '') + vnd(price) + (S.onSale() ? '<span class="offs">Giảm 80%</span>' : '');
+  const qs = new URLSearchParams(location.search);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('fs_buyer') || '{}'); } catch (e) {}
+  ['name','phone','email'].forEach(k => { $(k).value = qs.get(k) || saved[k] || ''; });
+  let utm = {}; try { utm = JSON.parse(localStorage.getItem('fs_utm') || '{}'); } catch (e) {}
+
+  const picked = new Set();
+  $('bumps').innerHTML = CONFIG.BUMPS.map(b =>
+    '<div class="bump" data-id="' + b.id + '" role="checkbox" aria-checked="false" tabindex="0">' +
+      '<div class="bar"><span class="arrow">➜</span><span class="cb"></span><span>' + b.head + '</span></div>' +
+      '<div class="body">' + (b.img ? '<img class="bimg" src="' + b.img + '" alt="' + b.name + '" loading="lazy">' : '') + (b.who ? '<div class="who">' + b.who + '</div>' : '') + b.desc + '<div style="margin-top:8px" class="bp">' + (b.compare ? '<s>' + vnd(b.compare) + '</s>' : '') + 'Thêm ' + vnd(b.price) + (b.compare ? ' <span class="offs">Giảm ' + Math.round(100 - b.price * 100 / b.compare) + '%</span>' : '') + '</div>' +
+      (b.tag ? '<span class="tag">' + b.tag + '</span>' : '') + '</div></div>').join('');
+  const total = () => price + CONFIG.BUMPS.filter(b => picked.has(b.id)).reduce((s, b) => s + b.price, 0);
+  const render = () => {
+    $('lines').innerHTML = '<div class="row"><span>7 Ngày Trả Mình Trước</span><span>' + vnd(price) + '</span></div>' +
+      CONFIG.BUMPS.filter(b => picked.has(b.id)).map(b => '<div class="row"><span>' + b.name + '</span><span>' + vnd(b.price) + '</span></div>').join('');
+    $('total').textContent = vnd(total()); $('total2').textContent = vnd(total());
+  };
+  let orderCode = '', timer = null, t0 = 0, paidAmt = 0;
+  document.querySelectorAll('.bump').forEach(el => {
+    const tog = () => { if (orderCode) return; const id = el.dataset.id; picked.has(id) ? picked.delete(id) : picked.add(id);
+      el.classList.toggle('on', picked.has(id)); el.setAttribute('aria-checked', picked.has(id)); render(); };
+    el.addEventListener('click', tog);
+    el.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tog(); } });
+  });
+  render();
+  S.track('InitiateCheckout', { value: price, currency: 'VND', content_name: S.PRODUCT });
+
+  const okPhone = p => /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(p.replace(/[\s.]/g, ''));
+  const okEmail = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  $('payBtn').addEventListener('click', async () => {
+    const d = { name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim() };
+    if (d.name.length < 2 || !okPhone(d.phone) || !okEmail(d.email)) { $('err').textContent = 'Chị kiểm lại giúp: họ tên, email và số Zalo (10 số).'; $('err').style.display = 'block'; return; }
+    $('err').style.display = 'none';
+    if (!$('agree').checked) { $('err2').style.display = 'block'; return; }
+    $('err2').style.display = 'none';
+    try { localStorage.setItem('fs_buyer', JSON.stringify(d)); } catch (e) {}
+    const sel = CONFIG.BUMPS.filter(b => picked.has(b.id));
+    let amt = total();
+    if (!orderCode) {
+      if (CONFIG.API_BASE) {
+        $('payBtn').disabled = true;
+        try {
+          const r = await fetch(CONFIG.API_BASE + '/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ bump_ids: sel.map(b => b.id), utm: utm }, d)) });
+          const j = await r.json();
+          if (!j.ok) throw new Error('order');
+          orderCode = j.code; amt = j.amount;
+        } catch (e) {
+          $('payBtn').disabled = false;
+          $('err').textContent = 'Chưa tạo được đơn. Chị thử lại sau vài giây, hoặc nhắn Zalo hỗ trợ.'; $('err').style.display = 'block'; return;
+        }
+      } else {
+        orderCode = CONFIG.ORDER_PREFIX + Date.now().toString().slice(-6) + Math.floor(Math.random() * 10);
+      }
+    }
+    const order = Object.assign({ type: 'order', code: orderCode, total: amt, price: price, bumps: sel.map(b => b.name), bump_ids: sel.map(b => b.id), page: location.href.split('?')[0] }, d, utm);
+    try { localStorage.setItem('fs_order', JSON.stringify(order)); } catch (e) {}
+    const B = CONFIG.BANK;
+    $('qrImg').src = 'https://qr.sepay.vn/img?acc=' + encodeURIComponent(B.acc) + '&bank=' + encodeURIComponent(B.bank) + '&amount=' + amt + '&des=' + encodeURIComponent(orderCode);
+    $('kBank').textContent = B.bank || '[CẦN BỔ SUNG]'; $('kAcc').textContent = B.acc || '[CẦN BỔ SUNG]'; $('kName').textContent = B.name || '[CẦN BỔ SUNG]';
+    paidAmt = amt; $('kAmt').textContent = vnd(amt); $('kAmtRaw').textContent = String(amt); $('kDes').textContent = orderCode;
+    $('orderBox').style.display = 'none'; $('payBox').classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    S.track('AddPaymentInfo', { value: amt, currency: 'VND' });
+    if (CONFIG.API_BASE && !timer) { t0 = Date.now(); timer = setInterval(check, 6000); }
+  });
+  async function check(){
+    if (Date.now() - t0 > 30 * 60 * 1000) { clearInterval(timer); return; }
+    try {
+      const r = await fetch(CONFIG.API_BASE + '/check?code=' + encodeURIComponent(orderCode), { cache: 'no-store' });
+      const j = await r.json();
+      if (j.status === 'paid') {
+        clearInterval(timer);
+        try { localStorage.setItem('fs_paid', JSON.stringify({ code: orderCode, links: j.links || [] })); } catch (e) {}
+        $('wait').innerHTML = '<span class="done">Đã nhận thanh toán. Đang chuyển trang...</span>';
+        S.track('Purchase', { value: paidAmt || total(), currency: 'VND', content_name: S.PRODUCT }, { eventID: orderCode });
+        setTimeout(() => { location.href = CONFIG.THANKYOU_URL + '?order=' + encodeURIComponent(orderCode); }, 900);
+      } else if (j.status === 'partial') {
+        $('wait').innerHTML = '<i class="spin"></i><span>Đã nhận ' + vnd(j.got) + ', còn thiếu ' + vnd(j.need - j.got) + '. Chị chuyển thêm phần còn thiếu với cùng nội dung ' + orderCode + '.</span>';
+      }
+    } catch (e) {}
+  }
+  $('sentBtn').addEventListener('click', () => {
+    $('wait').innerHTML = '<i class="spin"></i><span>Ngân hàng thường báo về trong 1 đến 3 phút. Quá 15 phút chưa thấy, chị nhắn <a href="' + CONFIG.SUPPORT_ZALO + '" target="_blank" rel="noopener">Zalo hỗ trợ</a> kèm mã đơn ' + orderCode + '.</span>';
+    if (CONFIG.API_BASE) check();
+  });
+  $('payBtn2').addEventListener('click', () => { $('payBtn').click();
+    if (!orderCode || $('err').style.display === 'block' || $('err2').style.display === 'block') document.querySelector('.box.sum').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  $('backLink').href = 'index.html' + location.search;
+  const lb = $('lb');
+  document.querySelectorAll('.pgrid img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.classList.add('on'); }));
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => { try { navigator.clipboard.writeText($(b.dataset.cp).textContent); b.textContent = 'Đã chép'; setTimeout(() => b.textContent = 'Chép', 1400); } catch (e) {} }));
+})();
+</script>
+</body>
+</html>

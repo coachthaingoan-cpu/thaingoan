@@ -3,16 +3,18 @@
 import { lc, pathFor, readAt, writeAt, listKind } from '../lib/store.js';
 import { sendEmail } from '../lib/email.js';
 
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 export default async function handler(req, res){
   res.setHeader('Cache-Control', 'no-store');
   if(req.method !== 'POST') return res.status(405).json({ success:false });
 
   // SePay sends:  Authorization: Apikey <SEPAY_WEBHOOK_KEY>
+  // Bắt buộc có khoá: không có khoá thì ai cũng giả được "tiền về".
   const expected = (process.env.SEPAY_WEBHOOK_KEY || '').trim();
-  if(expected){
-    const auth = String(req.headers['authorization'] || '');
-    if(auth !== 'Apikey ' + expected) return res.status(401).json({ success:false });
-  }
+  if(!expected) return res.status(503).json({ success:false, error:'SEPAY_WEBHOOK_KEY chưa cài' });
+  const auth = String(req.headers['authorization'] || '').replace(/^\s*apikey\s+/i, '').trim();
+  if(auth !== expected) return res.status(401).json({ success:false });
 
   let body = req.body; if(typeof body === 'string'){ try{ body = JSON.parse(body); }catch(e){ body = {}; } } body = body || {};
   // only incoming transfers
@@ -25,10 +27,20 @@ export default async function handler(req, res){
   const order = orders.find(o => o.status === 'pending' && content.includes(String(o.code).toUpperCase()));
   if(!order) return res.status(200).json({ success:true, note:'no matching order' });
 
-  // chỉ mở khoá khi số tiền chuyển đủ giá trị đơn
-  if(order.amount && amount < order.amount) return res.status(200).json({ success:true, note:'amount too low' });
+  // chống SePay gửi trùng một giao dịch
+  const txId = String(body.id || body.referenceCode || '');
+  order.txIds = order.txIds || [];
+  if(txId && order.txIds.includes(txId)) return res.status(200).json({ success:true, note:'duplicate' });
+  if(txId) order.txIds.push(txId);
 
-  order.status = 'paid'; order.paidAt = Date.now(); order.paidAmount = amount;
+  // cộng dồn: khách có thể chuyển thiếu rồi chuyển thêm cùng nội dung
+  order.got = (Number(order.got) || 0) + amount;
+  if(order.amount && order.got < order.amount){
+    await writeAt(pathFor('orders', order.code), order);
+    return res.status(200).json({ success:true, note:'partial' });
+  }
+
+  order.status = 'paid'; order.paidAt = Date.now(); order.paidAmount = order.got;
   await writeAt(pathFor('orders', order.code), order);
 
   const email = lc(order.email);
@@ -38,8 +50,9 @@ export default async function handler(req, res){
   await writeAt(pathFor('users', email), user);
 
   await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
-    `<p>Chào chị ${user.name || ''},</p>
-     <p>Ngoan đã nhận được thanh toán. Tài khoản khu học viên của chị đã mở.</p>
+    `<p>Chào chị ${esc(user.name || '')},</p>
+     <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Tài khoản khu học viên của chị đã mở.</p>
+     ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút soi tiền nhà 1-1</b>. Ngoan sẽ nhắn Zalo để hẹn lịch với chị.</p>' : ''}
      <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào khu học viên</a></p><p>Chị vào khu học viên tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
   return res.status(200).json({ success:true });

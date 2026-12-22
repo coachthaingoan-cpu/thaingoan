@@ -1,26 +1,38 @@
-// Called by the sales page to register a pending order before payment.
-// Returns an order code to embed in the VietQR transfer memo. CORS-enabled (sales page is another origin).
+// Trang thanh toán gọi vào đây để tạo đơn chờ thanh toán.
+// Giá được tính ở máy chủ (không tin số tiền từ trình duyệt), trả về mã đơn để ghi vào nội dung chuyển khoản.
 import crypto from 'crypto';
 import { lc, pathFor, writeAt } from '../lib/store.js';
 
+const COURSE_ID = 'tra-minh-truoc';
+const PRICE_SALE = 299000, PRICE_REGULAR = 399000;
+const SALE_END = new Date('2026-12-31T23:59:59+07:00').getTime();
+const BUMPS = {
+  b1: { name: 'Bộ tự động Trả Mình Trước', price: 199000 },
+  b2: { name: '60 phút soi tiền nhà 1-1', price: 555000 }
+};
+
 export default async function handler(req, res){
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
-  if(req.method === 'OPTIONS') return res.status(200).end();
   if(req.method !== 'POST') return res.status(405).json({ ok:false });
 
   let body = req.body; if(typeof body === 'string'){ try{ body = JSON.parse(body); }catch(e){ body = {}; } } body = body || {};
   const email = lc(body.email);
   if(!email || email.indexOf('@') < 0) return res.status(400).json({ ok:false, error:'email' });
 
-  const code = 'DH' + crypto.randomInt(100000, 1000000);
+  const price = Date.now() < SALE_END ? PRICE_SALE : PRICE_REGULAR;
+  const bumpIds = (Array.isArray(body.bump_ids) ? body.bump_ids : []).filter(id => BUMPS[id]);
+  const amount = price + bumpIds.reduce((s, id) => s + BUMPS[id].price, 0);
+
+  const code = 'TMT' + crypto.randomInt(1000000, 10000000);
   const order = {
-    code, email, name: body.name || '', phone: body.phone || '',
-    courseId: body.courseId || '', amount: Number(body.amount) || 0,
-    status: 'pending', createdAt: Date.now()
+    code, email,
+    name: String(body.name || '').slice(0, 80),
+    phone: String(body.phone || '').slice(0, 20),
+    courseId: COURSE_ID, price, amount,
+    bump_ids: bumpIds, bumps: bumpIds.map(id => BUMPS[id].name),
+    utm: (body.utm && typeof body.utm === 'object') ? body.utm : {},
+    status: 'pending', got: 0, createdAt: Date.now()
   };
   await writeAt(pathFor('orders', code), order);
-  return res.status(200).json({ ok:true, code, memo: code });
+  return res.status(200).json({ ok:true, code, amount, price });
 }
