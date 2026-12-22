@@ -40,7 +40,7 @@ export default async function handler(req, res){
   await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${user.name || ''},</p>
      <p>Ngoan đã nhận được thanh toán. Tài khoản khu học viên của chị đã mở.</p>
-     <p>Chị vào khu học viên, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
+     <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào khu học viên</a></p><p>Chị vào khu học viên tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
   return res.status(200).json({ success:true });
 }
