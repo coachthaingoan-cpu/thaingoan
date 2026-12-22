@@ -22,7 +22,7 @@ export default async function handler(req, res){
     const mail = await sendEmail(email, 'Mã đăng nhập khu học viên Bình An Tài Chính',
       `<p>Chào chị ${user.name || ''},</p><p>Mã đăng nhập của chị là:</p>
        <p style="font-size:30px;font-weight:800;letter-spacing:6px;color:#7A5C24">${code}</p>
-       <p>Mã có hiệu lực trong 10 phút. Nếu chị không yêu cầu mã này, chị bỏ qua email nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
+       <p>Mã có hiệu lực trong 10 phút. Chị quay lại trang đăng nhập và gõ mã này:</p><p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào khu học viên</a></p><p style="font-size:13px;color:#666">Hoặc mở link: <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a></p><p>Nếu chị không yêu cầu mã này, chị bỏ qua email nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
     const resp = { ok:true };
     if(!mail.sent){ resp.emailNotConfigured = true; resp.devCode = code; } // setup/test mode
     return res.status(200).json(resp);
