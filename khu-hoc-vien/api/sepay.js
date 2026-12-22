@@ -55,5 +55,24 @@ export default async function handler(req, res){
      ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút soi tiền nhà 1-1</b>. Ngoan sẽ nhắn Zalo để hẹn lịch với chị.</p>' : ''}
      <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào khu học viên</a></p><p>Chị vào khu học viên tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
+  // báo cho chủ: có đơn mới đã thanh toán
+  const owner = (process.env.OWNER_EMAIL || process.env.REPLY_TO || 'coachthaingoan@gmail.com').trim();
+  const vnd = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+  try{
+    await sendEmail(owner, `Đơn mới ${vnd(order.paidAmount)} · ${order.name || email} · 7 Ngày Trả Mình Trước`,
+      `<p><b>Có khách vừa thanh toán xong.</b></p>
+       <table cellpadding="6" style="border-collapse:collapse;font-size:15px">
+       <tr><td>Mã đơn</td><td><b>${order.code}</b></td></tr>
+       <tr><td>Khách</td><td>${esc(order.name || '')}</td></tr>
+       <tr><td>Email</td><td>${esc(email)}</td></tr>
+       <tr><td>Zalo</td><td>${esc(order.phone || '')}</td></tr>
+       <tr><td>Số tiền</td><td><b>${vnd(order.paidAmount)}</b></td></tr>
+       <tr><td>Món kèm</td><td>${esc((order.bumps || []).join(', ') || 'Không')}</td></tr>
+       <tr><td>Nguồn</td><td>${esc([order.utm && order.utm.utm_source, order.utm && order.utm.utm_campaign].filter(Boolean).join(' / ') || 'không rõ')}</td></tr>
+       </table>
+       ${(order.bump_ids || []).includes('b2') ? '<p><b>Khách chọn 60 phút soi tiền nhà 1-1: nhắn Zalo hẹn lịch.</b></p>' : ''}
+       <p>Khách đã được mở khoá và nhận email vào học. Xem tất cả đơn ở <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a> → Đăng nhập quản trị → Đơn hàng.</p>`);
+  }catch(e){}
+
   return res.status(200).json({ success:true });
 }
