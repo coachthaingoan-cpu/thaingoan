@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Khu học viên · Bình An Tài Chính</title>
+<title>Góc Trả Mình Trước · Bình An Tài Chính</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -149,12 +149,12 @@
   <input id="adminPass" class="input" type="password" placeholder="Mật khẩu quản trị" autocomplete="off" />
   <div class="err" id="adminErr"></div>
   <button class="btn primary" id="adminBtn" style="width:100%;margin-top:14px" onclick="tryAdmin()"><span>Đăng nhập</span></button>
-  <div class="alt"><a onclick="backToLogin()">← Quay lại khu học viên</a></div>
+  <div class="alt"><a onclick="backToLogin()">← Quay lại trang đăng nhập</a></div>
 </div></div>
 
 <div id="app" class="hidden">
   <div class="topbar"><div class="topbar-inner">
-    <div class="brand" onclick="goHome()"><div class="logo" id="brandIcon">▶</div><div><span class="bn" id="brandName">Bình An Tài Chính</span><span class="bt" id="brandTag">KHU HỌC VIÊN</span></div></div>
+    <div class="brand" onclick="goHome()"><div class="logo" id="brandIcon">▶</div><div><span class="bn" id="brandName">Bình An Tài Chính</span><span class="bt" id="brandTag">GÓC TRẢ MÌNH TRƯỚC</span></div></div>
     <div class="spacer"></div><div class="top-actions" id="topActions"></div>
   </div></div>
   <div id="view"></div>
@@ -166,7 +166,7 @@
 <script>
 const LS_TOKEN='cp_token', LS_PROG='coursePortal_progress', LS_ADMIN='cp_admin', LS_ADMINPW='cp_adminpw';
 const uid=()=>'id'+Math.abs(Date.now()%1e9).toString(36)+Math.floor(performance.now()*1000%1e6).toString(36);
-const DEFAULT_SETTINGS={ siteName:'Bình An Tài Chính', siteTag:'KHU HỌC VIÊN', icon:'✦', welcome:'Nhập email chị đã dùng khi mua. Ngoan gửi mã 6 số về email đó.', buyUrl:'https://moneyroot.binhantaichinh.com/' };
+const DEFAULT_SETTINGS={ siteName:'Bình An Tài Chính', siteTag:'GÓC TRẢ MÌNH TRƯỚC', icon:'✦', welcome:'Nhập email chị đã dùng khi mua. Ngoan gửi mã 6 số về email đó.', buyUrl:'https://moneyroot.binhantaichinh.com/' };
 
 let state={ settings:DEFAULT_SETTINGS, apiMode:false, token:null, user:null, courses:[], adminPw:null, adminData:{settings:DEFAULT_SETTINGS,courses:[]}, users:[], orders:[], view:'home', courseId:null, lessonId:null, loginStep:'email', loginEmail:'', adminTab:'courses' };
 let activeCourses=[];
@@ -198,13 +198,13 @@ function parseVideo(url){
 function courseStats(c){ let t=0,d=0; (c.modules||[]).forEach(m=>(m.lessons||[]).forEach(l=>{t++; if(isDone(l.id))d++;})); return {total:t,done:d,pct:t?Math.round(d/t*100):0}; }
 function allLessons(c){ const o=[]; (c.modules||[]).forEach(m=>(m.lessons||[]).forEach(l=>o.push({l,m}))); return o; }
 function findCourse(id){ return activeCourses.find(c=>c.id===id); }
-function applyBrand(){ const s=state.settings||DEFAULT_SETTINGS; const i=document.getElementById('brandIcon'); if(i){i.textContent=s.icon||'▶'; document.getElementById('brandName').textContent=s.siteName||'Bình An Tài Chính'; document.getElementById('brandTag').textContent=isAdmin()?'CHẾ ĐỘ QUẢN TRỊ':(s.siteTag||'KHU HỌC VIÊN');} }
+function applyBrand(){ const s=state.settings||DEFAULT_SETTINGS; if(s && /KHU HỌC VIÊN/i.test(s.siteTag||'')) s.siteTag='GÓC TRẢ MÌNH TRƯỚC'; const i=document.getElementById('brandIcon'); if(i){i.textContent=s.icon||'▶'; document.getElementById('brandName').textContent=s.siteName||'Bình An Tài Chính'; document.getElementById('brandTag').textContent=isAdmin()?'CHẾ ĐỘ QUẢN TRỊ':(s.siteTag||'KHU HỌC VIÊN');} }
 
 /* ============ LOGIN (student OTP) ============ */
 function showLogin(){ document.getElementById('login').classList.remove('hidden'); document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('app').classList.add('hidden'); state.loginStep='email'; renderLogin(); }
 function renderLogin(){
   const s=state.settings||DEFAULT_SETTINGS;
-  let h=`<div class="logo">${esc(s.icon||'▶')}</div><h1>${esc(s.siteName||'Khu học viên')}</h1>`;
+  let h=`<div class="logo">${esc(s.icon||'▶')}</div><h1>${esc(s.siteName||'Góc Trả Mình Trước')}</h1>`;
   if(state.loginStep==='email'){
     h+=`<p>${esc(s.welcome||'Nhập email bạn đã dùng khi mua khóa để nhận mã đăng nhập.')}</p>
       <input id="liEmail" class="input" type="email" placeholder="Email của bạn" autocomplete="email" value="${esc(state.loginEmail)}">
@@ -315,7 +315,7 @@ function renderCatalog(courses,adminPreview){
   }).join('');
   const empty=`<div class="empty"><div class="big">📚</div><h3>${adminPreview?'Chưa có khóa học':'Bạn chưa có khóa học nào'}</h3><p style="margin-top:8px">${adminPreview?'Vào Quản trị để tạo khóa.':'Nếu vừa thanh toán, vui lòng đợi vài phút rồi tải lại.'}</p></div>`;
   const back=adminPreview?`<a class="back" onclick="enterAdmin()">← Về quản trị</a>`:'';
-  view().innerHTML=`<div class="page"><div class="wrap">${back}<div class="hero"><span class="sec-label">${esc(s.siteTag||'Khu học viên')}</span><h1>${esc(adminPreview?(s.siteName||'Khóa học'):('Xin chào'+(state.user&&state.user.name?', '+esc(state.user.name):'')))}</h1><div class="divider"></div><p>${courses.length?'Chọn khóa học để tiếp tục.':''}</p></div>${courses.length?`<div class="grid">${cards}</div>`:empty}</div></div>`;
+  view().innerHTML=`<div class="page"><div class="wrap">${back}<div class="hero"><span class="sec-label">${esc(s.siteTag||'Góc Trả Mình Trước')}</span><h1>${esc(adminPreview?(s.siteName||'Khóa học'):('Xin chào'+(state.user&&state.user.name?', '+esc(state.user.name):'')))}</h1><div class="divider"></div><p>${courses.length?'Chọn khóa học để tiếp tục.':''}</p></div>${courses.length?`<div class="grid">${cards}</div>`:empty}</div></div>`;
 }
 function goCourse(id){ state.view='course'; state.courseId=id; renderCourse(); window.scrollTo(0,0); }
 function renderCourse(){

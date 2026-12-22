@@ -51,9 +51,9 @@ export default async function handler(req, res){
 
   await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${esc(user.name || '')},</p>
-     <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Tài khoản khu học viên của chị đã mở.</p>
+     <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Góc Trả Mình Trước của chị đã mở, cả 7 bài đang chờ chị.</p>
      ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút soi tiền nhà 1-1</b>. Ngoan sẽ nhắn Zalo để hẹn lịch với chị.</p>' : ''}
-     <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào khu học viên</a></p><p>Chị vào khu học viên tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
+     <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào Góc Trả Mình Trước</a></p><p>Chị vào Góc Trả Mình Trước tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
   // báo cho chủ: có đơn mới đã thanh toán
   const owner = (process.env.OWNER_EMAIL || process.env.REPLY_TO || 'coachthaingoan@gmail.com').trim();
