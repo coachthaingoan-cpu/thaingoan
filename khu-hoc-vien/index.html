@@ -412,9 +412,14 @@ function avg(a){ const v=a.filter(isNum).map(n); return v.length?fmtN(v.reduce((
 function mul(a,pct){ return isNum(a)&&isNum(pct)?fmtN(n(a)*n(pct)/100):''; }
 function add(a,b){ return isNum(a)||isNum(b)?fmtN((isNum(a)?n(a):0)+(isNum(b)?n(b):0)):''; }
 function sub(a,b){ return isNum(a)&&isNum(b)?fmtN(n(a)-n(b)):''; }
-function hwData(lid){ const h=state.hw[lid]; return (h&&h.data)||{}; }
+function fkey(lid){
+  if(FORMS[lid]) return lid;
+  for(const c of (state.courses||[])){ for(const m of (c.modules||[])){ for(const l of (m.lessons||[])){ if(l.id===lid){ const t=String(l.title||'').match(/Ng[àa]y\s*([1-7])(?!\d)/i); return t?('tmt-d'+t[1]):lid; } } } }
+  return lid;
+}
+function hwData(key){ let h=state.hw[key]; if(!h){ for(const k in state.hw){ if(fkey(k)===key){ h=state.hw[k]; break; } } } return (h&&h.data)||{}; }
 function formVals(F){ const d={}; F.fields.forEach(f=>{ if(f.t==='calc') return; const el=document.getElementById('f_'+f.k); if(el) d[f.k]=el.value.trim(); }); F.fields.forEach(f=>{ if(f.t==='calc') d[f.k]=f.f(d)||''; }); return d; }
-function recalc(lid){ const F=FORMS[lid]; if(!F) return; const d=formVals(F); F.fields.forEach(f=>{ if(f.t==='calc'){ const el=document.getElementById('f_'+f.k); if(el) el.textContent=d[f.k]?(d[f.k]+(f.k==='du'?'':' triệu')):'…'; } }); if(F.map) renderMap(d); }
+function recalc(lid){ const F=FORMS[fkey(lid)]; if(!F) return; const d=formVals(F); F.fields.forEach(f=>{ if(f.t==='calc'){ const el=document.getElementById('f_'+f.k); if(el) el.textContent=d[f.k]?(d[f.k]+(f.k==='du'?'':' triệu')):'…'; } }); if(F.map) renderMap(d); }
 function mapRows(cur){
   const d1=hwData('tmt-d1'), d2=hwData('tmt-d2'), d3=hwData('tmt-d3'), d4=hwData('tmt-d4'), d5=hwData('tmt-d5'), d6=hwData('tmt-d6');
   const chenh=(isNum(d5.tmt)&&isNum(d1.A))?fmtN((n(d5.tmt)-n(d1.A))*12)+' triệu':'';
@@ -440,12 +445,12 @@ const RWP_LINE={
  'tmt-d7':'Chị đã có bản đồ tiền nhà mình trên một trang.'};
 function rwpBox(c,l){
   if(!c||c.id!=='tra-minh-truoc') return '';
-  const lead=RWP_LINE[l.id]||'';
+  const lead=RWP_LINE[fkey(l.id)]||'';
   return `<div class="rwp"><b class="t">Đi tiếp cùng Ngoan · 12 tuần</b><p>${esc(lead)} Nếu sau bài này chị muốn Ngoan <b>đồng hành trực tiếp trong 12 tuần</b> để tiền kinh doanh tách khỏi tiền nhà, ít nhất 20% tiền về tay mỗi tháng tự chuyển vào tài sản, và có một kế hoạch tài sản 12 tháng cả nhà cùng thống nhất, chị tìm hiểu <b>Rooted Wealth Program</b> và đặt cuộc gọi 30 phút tại đây:</p><a class="btn primary" href="${RWP_URL}" target="_blank" rel="noopener"><span>Đặt cuộc gọi 30 phút với Ngoan</span></a><small>Nhóm nhỏ 6 đến 12 người. Không cần học đầu tư, không cam kết lợi suất. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</small></div>`;
 }
 function hwBox(l){
   if(!state.token||isAdmin()) return `<div class="hw card"><h4>Phiếu bài hôm nay</h4><div class="hwp">Phiếu và ô nộp bài hiện ở đây khi khách đăng nhập.</div></div>`;
-  const h=state.hw[l.id], F=FORMS[l.id], saved=(h&&h.data)||{};
+  const h=state.hw[l.id], F=FORMS[fkey(l.id)], saved=(h&&h.data)||{};
   const fb=h&&h.feedback?`<div class="hwfb"><b>Ngoan chữa bài · ${fmtDate(h.feedbackAt)}</b><div>${esc(h.feedback)}</div></div>`:'';
   const st=h?`Đã nộp lúc ${fmtDate(h.submittedAt)}${h.feedback?'':' · Ngoan sẽ xem và chữa ngay trong ô này'}`:'Chưa nộp';
   let body='';
@@ -468,7 +473,7 @@ async function shrinkImg(file){
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.82);
 }
 async function submitHw(lid){
-  const F=FORMS[lid]; let data={}, lines=[];
+  const F=FORMS[fkey(lid)]; let data={}, lines=[];
   if(F){ data=formVals(F); F.fields.forEach(f=>{ if(data[f.k]) lines.push(f.l+': '+data[f.k]+(f.t==='calc'&&f.k!=='du'?' triệu':'')); }); }
   const note=(document.getElementById('hwText').value||'').trim();
   if(F&&note){ data._note=note; lines.push('Ghi chú: '+note); }
