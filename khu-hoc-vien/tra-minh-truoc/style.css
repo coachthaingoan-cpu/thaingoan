@@ -268,3 +268,14 @@ h1,h2,h3{text-wrap:wrap}
 .why h3 .k{white-space:normal}
 .day7{background:var(--blush);border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:15.5px;margin-top:16px}
 .hero-photo.portrait{aspect-ratio:1/1;max-width:400px;margin-left:auto;margin-right:auto;background:#EDEDEF}.hero-photo.portrait img{object-position:50% 15%;transform:none;animation:none}.day7 a{color:var(--gold-d);font-weight:700}
+
+/* Form đăng ký ngay màn hình đầu và cuối trang */
+.lead{display:grid;gap:10px;margin:18px 0 6px;max-width:520px}
+.lead input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(176,141,77,.55);background:#fff;color:#1B2B2F;font:500 16px var(--sans);outline:none;box-sizing:border-box}
+.lead input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,106,.25)}
+.lead input.bad{border-color:#C0392B}
+.lead .btn{width:100%;margin-top:2px}
+.lead .lead-err{color:#F2B8A8;font-size:14px;margin:0}
+.offer .lead .lead-err,.sec .lead .lead-err{color:#C0392B}
+.lead .consent{font-size:12.5px;line-height:1.5;margin:2px 0 0;opacity:.85}
+.lead .consent a{color:inherit;text-decoration:underline}

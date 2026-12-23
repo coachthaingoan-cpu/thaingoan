@@ -7,7 +7,7 @@ const COURSE_ID = 'tra-minh-truoc';
 const PRICE_SALE = 299000, PRICE_REGULAR = 399000;
 const SALE_END = new Date('2026-12-31T23:59:59+07:00').getTime();
 const BUMPS = {
-  b1: { name: 'Bộ tự động Trả Mình Trước', price: 199000 },
+  b1: { name: 'Bộ Giữ Lương Chủ 2027', price: 159000 },
   b2: { name: '60 phút soi tiền nhà 1-1', price: 555000 }
 };
 

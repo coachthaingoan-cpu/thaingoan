@@ -94,6 +94,41 @@ input:focus{border-color:var(--gold)}
 .basis{font-size:13px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .basis b{color:var(--gold-d)}
 footer{padding-bottom:40px}
+/* Món kèm kiểu mới: dành cho ai ở trên, ô tích ở dưới, giá gạch, xem chi tiết */
+.bump .for{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A63D2A;padding:14px 16px 0;line-height:1.4}
+.bump .bar{background:none;border:0;padding:10px 16px 4px;font-size:18px;align-items:flex-start}
+.bump .bar .arrow{margin-top:2px}.bump .bar .cb{margin-top:2px}
+.bump.on .bar{background:none}
+.bump .bp{font-size:17px;margin:4px 0 8px}
+.bump .bp s{font-size:15px}
+.bump .body{padding:8px 16px 14px}
+.bump details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.bump details summary{cursor:pointer;font-weight:700;color:#A63D2A;font-size:15px;list-style:none}
+.bump details summary::-webkit-details-marker{display:none}
+.bump details ul{margin:8px 0 0;padding-left:20px}
+.bump details li{margin:4px 0;font-size:14.5px;line-height:1.5}
+.bump details p{margin:8px 0 0;font-size:14.5px}
+/* Tóm tắt lợi ích + xem chi tiết */
+.gain{list-style:none;margin:10px 0 0;padding:0}
+.gain li{position:relative;padding:6px 0 6px 28px;font-size:15.5px;line-height:1.5}
+.gain li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+.more{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.more summary{cursor:pointer;font-weight:700;color:var(--gold-d);font-size:15px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more ol{margin:8px 0 0;padding-left:20px}.more ol li{margin:5px 0;font-size:14.5px;line-height:1.5}
+/* Thông tin đã điền sẵn */
+.me{display:none}.me.on{display:block}
+.me .kv{font-size:15px}
+.me a{font-size:14px;color:var(--gold-d)}
+/* 2 cột trên máy tính */
+main.wrap{width:min(1080px,100% - 36px)}
+.cols{display:block}
+@media(min-width:960px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start}
+    .finish{display:none}
+  .top .wrap{width:min(1080px,100% - 36px)}
+}
+@media(max-width:959px){ main.wrap{width:min(640px,100% - 36px)} }
 </style>
 <script src="chung.js"></script>
 </head>
@@ -108,6 +143,8 @@ footer{padding-bottom:40px}
 
 <main class="wrap" style="padding-bottom:40px">
   <div id="orderBox">
+   <div class="cols">
+    <div class="colL">
     <div class="box">
       <div class="lbl">Đơn hàng của chị</div>
       <img class="mockimg" src="bo-san-pham.jpg" alt="Bộ sản phẩm 7 Ngày Trả Mình Trước">
@@ -120,16 +157,38 @@ footer{padding-bottom:40px}
         <li><span>Sổ Tết Bình An 2027<small>Tách tiền Tết phần kinh doanh và phần nhà</small></span><em>Quà mùa Tết</em></li>
         <li><span>Phiếu Money Root 5 bước và Money Root Check</span><em>Kèm theo</em></li>
       </ul>
-      <div class="after7"><b>Sau 7 ngày,</b> chị có một mức lương chủ cố định, hai túi tiền tách khỏi việc kinh doanh, và lệnh tự chuyển phần trả mình trước ngay từ tháng này.</div>
+      <div class="lbl" style="margin:16px 0 0">Sau 7 ngày, chị có</div>
+      <ul class="gain">
+        <li>Một mức lương chủ cố định và ngày nhận lương, kể cả khi tháng thu nhiều, tháng thu ít</li>
+        <li>Tiền nhà tách khỏi tiền kinh doanh, mỗi túi tiền có tên riêng</li>
+        <li>Lệnh tự chuyển phần trả mình trước vào tài sản, không cần nhớ, không cần cố</li>
+        <li>Con số một năm của nhà mình: nếu cứ giữ nhịp này, mỗi năm chuyển thêm bao nhiêu vào tài sản</li>
+      </ul>
+      <details class="more"><summary>Xem chi tiết từng ngày</summary><ol start="0">
+        <li><b>Chào mừng:</b> làm Money Root Check 8 câu, biết nhà mình đang quyết tiền theo kiểu nào.</li>
+        <li><b>Người đứng cuối hàng:</b> nhìn lại tháng 11 tiền đã trả cho ai trước, ghi con số A.</li>
+        <li><b>Giọng nói cũ về tiền:</b> gọi tên câu nói đang quyết tiền thay chị, tải thẻ 72 giờ làm màn hình khoá.</li>
+        <li><b>Hai túi tiền:</b> mở tài khoản Tiền nhà, tách khỏi tài khoản kinh doanh.</li>
+        <li><b>Lương chủ:</b> phiếu tự tính lương chủ theo lãi bình quân, cài lệnh 1. Ngoan xem con số của chị.</li>
+        <li><b>Trả mình trước:</b> ra con số B, mở tài khoản Tài sản, cài lệnh 2.</li>
+        <li><b>Họp tiền 30 phút:</b> lên lịch, mời anh bằng câu mẫu, ghi lại kết quả.</li>
+        <li><b>Bản đồ tiền:</b> phiếu tự gom số cả 7 ngày, ra con số một năm, làm lại Money Root Check để so.</li>
+      </ol><p class="small muted" style="margin:8px 0 0">Mỗi ngày khoảng 10 phút. Phiếu làm ngay trong trang học, có hướng dẫn dưới từng ô.</p></details>
       <div class="vsum" data-sale-only><span>Tổng giá trị</span><s>1.497.000đ</s></div>
     </div>
 
     <div class="box">
       <div class="lbl">Thông tin nhận bài</div>
+      <div class="me" id="me"><div class="kv"><span>Họ tên</span><b id="meName"></b></div><div class="kv"><span>Email</span><b id="meEmail"></b></div><div class="kv"><span>Số Zalo</span><b id="mePhone"></b></div><a href="#" id="meEdit">Sửa thông tin</a></div>
+      <div id="fields">
       <label for="name">Họ và tên</label><input id="name" autocomplete="name" placeholder="Nguyễn Thị Lan">
       <label for="email">Email (nhận link bài)</label><input id="email" type="email" autocomplete="email" placeholder="chi@email.com">
       <label for="phone">Số Zalo</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx">
+      </div>
     </div>
+
+    <div class="lbl" style="margin:26px 0 0">Thêm vào đơn, nếu chị cần</div>
+    <div id="bumps"></div>
 
 
     <div class="box sum">
@@ -143,9 +202,8 @@ footer{padding-bottom:40px}
       <div class="trust"><span>Chuyển khoản QR, xác nhận tự động</span><span>Hoàn tiền 100% trong 14 ngày nếu đã làm Ngày 1 đến 4 mà thấy không đáng</span></div>
     </div>
 
-    <div class="lbl" style="margin:26px 0 0">Thêm vào đơn, nếu chị cần</div>
-    <div id="bumps"></div>
-
+    </div>
+    <div class="colR">
     <div class="box" id="photos">
       <div class="lbl">Tin nhắn thật của các chị</div>
       <p class="small muted" style="margin:0">Bấm vào ảnh để xem rõ.</p>
@@ -166,6 +224,8 @@ footer{padding-bottom:40px}
       <div class="tq"><img src="kh-duong-cao.jpg" alt="Chị Dương Cao"><div><p>"Lần đầu tiên mình thực sự ngồi xuống để viết ra kế hoạch tài chính cá nhân cụ thể, chi tiết cho cả 1 năm! ... Điều giá trị nhất sau phiên coach là mình cảm thấy bình an hơn rất nhiều."</p><span><b>Dương Cao</b> · Women Well-Being Coach</span></div></div>
       <div class="tq"><img src="kh-lan-anh.jpg" alt="Chị Lan Anh"><div><p>"Có cái nhìn bao quát về tình hình tài chính của bản thân... Biết lập kế hoạch chi tiêu 1 cách bài bản, thay vì chỉ chi tiêu dựa vào cảm xúc."</p><span><b>Lan Anh</b> · Giám đốc nhân sự, công ty y tế STA</span></div></div>
       <p class="tnote">Cảm nhận sau phiên coach 1-1 cùng Ngoan năm 2021, trích nguyên văn. Kết quả cá nhân, không đại diện cho kết quả của tất cả mọi người, và phụ thuộc lợi nhuận kinh doanh, kỷ luật của từng gia đình.</p>
+    </div>
+    </div>
     </div>
 
     <div class="box finish">
@@ -207,14 +267,14 @@ const CONFIG = {
   THANKYOU_URL: 'cam-on.html',
   ORDER_PREFIX: 'TMT',
   BUMPS: [
-    { id: 'b1', head: 'CÓ, tôi muốn có lương chủ trong 10 phút', name: 'Bộ tự động Trả Mình Trước', price: 199000, compare: 0,
-      img: 'bump-bo-tu-dong.jpg',
-      who: 'Dành cho chị ngại ngồi bấm máy tính, sợ đặt lương sai.',
-      desc: 'Nhập 3 con số, bảng tự ra <b>mức lương chủ và phần trả mình trước</b> của nhà chị. Kèm video Ngoan điền mẫu và checklist cài lệnh tự động trên app ngân hàng.' },
-    { id: 'b2', head: 'CÓ, tôi muốn Ngoan cùng xem con số nhà mình', name: '60 phút soi tiền nhà 1-1', price: 555000, compare: 5555000, tag: 'Chỉ có ở trang này',
+    { id: 'b1', forWho: 'Dành cho chị buôn bán lúc nhiều lúc ít', head: 'Có, tôi muốn giữ được lương chủ cả năm 2027, kể cả tháng khó', name: 'Bộ Giữ Lương Chủ 2027', price: 159000, compare: 795000,
+      img: 'bump-giu-luong-chu.jpg',
+      desc: 'Tháng nhập hàng lớn, tháng Tết, khách nợ chưa trả: đó là lúc lương chủ hay bị rút lại đầu tiên. <b>Bộ này cho chị cách xử lý từng tình huống trong 5 phút, và một bảng báo ngay tháng nào lệnh chưa chạy.</b>',
+      more: '<p><b>Sổ tay "Tháng khó vẫn giữ lương chủ"</b> (PDF, in ra được). 12 tình huống người kinh doanh hay vỡ lương chủ, mỗi tình huống 1 trang làm theo:</p><ul><li>Tháng nhập hàng lớn, tiền dồn vào lô hàng</li><li>Tháng Tết: thưởng nhân viên, trả nhà cung cấp, về quê</li><li>Khách nợ chưa trả, tiền về chậm</li><li>Tháng lãi ít</li><li>Người quen hỏi vay, ngại từ chối</li><li>Chồng cần tiền gấp, bố mẹ hai bên có việc</li><li>Lệnh không chạy vì tài khoản không đủ tiền</li><li>Tháng được nhiều: có nên tăng lương chủ không</li><li>…và 4 tình huống nữa</li></ul><p><b>Bảng "Giữ nhịp 12 tháng 2027"</b> (Google Sheet). Mỗi tháng chị ghi lương chủ, số B. Bảng tự cộng tài sản dồn lại, tháng nào lệnh chưa chạy thì tô đỏ.</p>' },
+    { id: 'b2', forWho: 'Dành cho chị muốn chắc con số nhà mình đúng ngay từ đầu', head: 'Có, tôi muốn Ngoan cùng xem con số nhà mình', name: '60 phút soi tiền nhà 1-1', price: 555000, compare: 5555000, tag: 'Chỉ có ở trang này',
       img: 'bump-soi-1-1.jpg',
-      who: 'Dành cho chị muốn chắc con số của nhà mình đúng ngay từ đầu.',
-      desc: '60 phút để Ngoan cùng chị nhìn con số thật của nhà mình, <b>chốt mức lương chủ vừa sức việc kinh doanh</b> và chỉ ra 3 việc làm ngay. Đặt lịch sau khi thanh toán.' }
+      desc: 'Tự làm thì hay băn khoăn: lương chủ đặt vậy có cao quá không, số B có vừa sức không. <b>60 phút để Ngoan cùng chị nhìn con số thật của nhà mình, chốt mức lương chủ vừa sức việc kinh doanh và chỉ ra 3 việc làm ngay.</b>',
+      more: '<ul><li>Trước buổi: chị gửi phiếu 7 ngày, Ngoan đọc trước.</li><li>Trong buổi: soi con số thật, chốt lương chủ chạy được qua cả tháng thấp điểm, chốt số B.</li><li>Sau buổi: 3 việc làm ngay, ghi lại cho chị.</li><li>Đặt lịch qua Zalo sau khi thanh toán. Gọi online.</li></ul>' }
   ],
   BANK: { acc: '51449897', bank: 'ACB', name: 'HO KINH DOANH COACH THAI NGOAN BINH AN TAI CHINH' },   // tài khoản đã nối SePay
   SUPPORT_ZALO: 'https://zalo.me/0566503999'
@@ -227,14 +287,24 @@ const CONFIG = {
   const qs = new URLSearchParams(location.search);
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('fs_buyer') || '{}'); } catch (e) {}
   ['name','phone','email'].forEach(k => { $(k).value = qs.get(k) || saved[k] || ''; });
+  const okP = p => /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(p.replace(/[\s.]/g, '')), okM = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  if ($('name').value.trim().length > 1 && okM($('email').value.trim()) && okP($('phone').value.trim())) {
+    $('meName').textContent = $('name').value; $('meEmail').textContent = $('email').value; $('mePhone').textContent = $('phone').value;
+    $('me').classList.add('on'); $('fields').style.display = 'none';
+  }
+  $('meEdit').addEventListener('click', e => { e.preventDefault(); $('me').classList.remove('on'); $('fields').style.display = ''; $('name').focus(); });
   let utm = {}; try { utm = JSON.parse(localStorage.getItem('fs_utm') || '{}'); } catch (e) {}
 
   const picked = new Set();
   $('bumps').innerHTML = CONFIG.BUMPS.map(b =>
     '<div class="bump" data-id="' + b.id + '" role="checkbox" aria-checked="false" tabindex="0">' +
+      (b.forWho ? '<div class="for">' + b.forWho + '</div>' : '') +
       '<div class="bar"><span class="arrow">➜</span><span class="cb"></span><span>' + b.head + '</span></div>' +
-      '<div class="body">' + (b.img ? '<img class="bimg" src="' + b.img + '" alt="' + b.name + '" loading="lazy">' : '') + (b.who ? '<div class="who">' + b.who + '</div>' : '') + b.desc + '<div style="margin-top:8px" class="bp">' + (b.compare ? '<s>' + vnd(b.compare) + '</s>' : '') + 'Thêm ' + vnd(b.price) + (b.compare ? ' <span class="offs">Giảm ' + Math.round(100 - b.price * 100 / b.compare) + '%</span>' : '') + '</div>' +
-      (b.tag ? '<span class="tag">' + b.tag + '</span>' : '') + '</div></div>').join('');
+      '<div class="body"><div class="bp">' + (b.compare ? '<s>' + vnd(b.compare) + '</s>' : '') + '+' + vnd(b.price) + (b.compare ? ' <span class="offs">Giảm ' + Math.round(100 - b.price * 100 / b.compare) + '%</span>' : '') + '</div>' +
+      (b.img ? '<img class="bimg" src="' + b.img + '" alt="' + b.name + '" loading="lazy">' : '') + b.desc +
+      (b.tag ? '<div><span class="tag">' + b.tag + '</span></div>' : '') +
+      (b.more ? '<details><summary>Xem chi tiết ' + b.name + '</summary>' + b.more + '</details>' : '') + '</div></div>').join('');
+  document.querySelectorAll('.bump details').forEach(d => d.addEventListener('click', e => e.stopPropagation()));
   const total = () => price + CONFIG.BUMPS.filter(b => picked.has(b.id)).reduce((s, b) => s + b.price, 0);
   const render = () => {
     $('lines').innerHTML = '<div class="row"><span>7 Ngày Trả Mình Trước</span><span>' + vnd(price) + '</span></div>' +

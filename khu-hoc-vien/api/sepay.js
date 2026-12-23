@@ -52,6 +52,7 @@ export default async function handler(req, res){
   await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${esc(user.name || '')},</p>
      <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Góc Trả Mình Trước của chị đã mở, cả 7 bài đang chờ chị.</p>
+     ${(order.bump_ids || []).includes('b1') ? '<p>Chị đã chọn thêm <b>Bộ Giữ Lương Chủ 2027</b> (sổ tay 12 tình huống và bảng Giữ nhịp 12 tháng). Ngoan gửi bộ này qua một email riêng.</p>' : ''}
      ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút soi tiền nhà 1-1</b>. Ngoan sẽ nhắn Zalo để hẹn lịch với chị.</p>' : ''}
      <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào Góc Trả Mình Trước</a></p><p>Chị vào Góc Trả Mình Trước tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
@@ -70,6 +71,7 @@ export default async function handler(req, res){
        <tr><td>Món kèm</td><td>${esc((order.bumps || []).join(', ') || 'Không')}</td></tr>
        <tr><td>Nguồn</td><td>${esc([order.utm && order.utm.utm_source, order.utm && order.utm.utm_campaign].filter(Boolean).join(' / ') || 'không rõ')}</td></tr>
        </table>
+       ${(order.bump_ids || []).includes('b1') ? '<p><b>Khách chọn Bộ Giữ Lương Chủ 2027: gửi email riêng kèm sổ tay và bảng.</b></p>' : ''}
        ${(order.bump_ids || []).includes('b2') ? '<p><b>Khách chọn 60 phút soi tiền nhà 1-1: nhắn Zalo hẹn lịch.</b></p>' : ''}
        <p>Khách đã được mở khoá và nhận email vào học. Xem tất cả đơn ở <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a> → Đăng nhập quản trị → Đơn hàng.</p>`);
   }catch(e){}

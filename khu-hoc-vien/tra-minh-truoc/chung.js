@@ -37,13 +37,39 @@ document.documentElement.classList.add('js');
     document.querySelectorAll('[data-sale-only]').forEach(function (el) { el.hidden = !S.onSale(); });
     document.querySelectorAll('[data-after-sale]').forEach(function (el) { el.hidden = S.onSale(); });
 
-    // Nút mua: chờ 300ms để Pixel kịp bắn rồi mới chuyển trang
+    // Form đăng ký: lưu thông tin để trang thanh toán tự điền, rồi chuyển trang
+    var okPhone = function (p) { return /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(String(p || '').replace(/[\s.]/g, '')); };
+    var okEmail = function (m) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(m || '').trim()); };
+    var buyer = {}; try { buyer = JSON.parse(localStorage.getItem('fs_buyer') || '{}'); } catch (e) {}
+    var goCheckout = function () {
+      S.track('InitiateCheckout', { value: S.price(), currency: 'VND', content_name: S.PRODUCT });
+      var url = S.CHECKOUT + S.utmQuery();
+      setTimeout(function () { location.href = url; }, 300);
+    };
+    document.querySelectorAll('form[data-lead]').forEach(function (f) {
+      ['name', 'email', 'phone'].forEach(function (k) { if (buyer[k]) f.elements[k].value = buyer[k]; });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = { name: f.elements.name.value.trim(), email: f.elements.email.value.trim(), phone: f.elements.phone.value.trim() };
+        var bad = { name: d.name.length < 2, email: !okEmail(d.email), phone: !okPhone(d.phone) };
+        Object.keys(bad).forEach(function (k) { f.elements[k].classList.toggle('bad', bad[k]); });
+        var err = f.querySelector('.lead-err');
+        if (bad.name || bad.email || bad.phone) { err.hidden = false; return; }
+        err.hidden = true;
+        try { localStorage.setItem('fs_buyer', JSON.stringify(d)); } catch (e2) {}
+        S.track('Lead', { content_name: S.PRODUCT });
+        goCheckout();
+      });
+    });
+    // Nút mua khác: đã điền form thì sang thanh toán, chưa thì kéo lên form đầu trang
     document.querySelectorAll('[data-buy]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        S.track('InitiateCheckout', { value: S.price(), currency: 'VND', content_name: S.PRODUCT });
-        var url = S.CHECKOUT + S.utmQuery();
-        setTimeout(function () { location.href = url; }, 300);
+        var b = {}; try { b = JSON.parse(localStorage.getItem('fs_buyer') || '{}'); } catch (e3) {}
+        var f = document.querySelector('form[data-lead]');
+        if ((b.name && okEmail(b.email) && okPhone(b.phone)) || !f) return goCheckout();
+        f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { f.elements.name.focus({ preventScroll: true }); }, 500);
       });
     });
 
