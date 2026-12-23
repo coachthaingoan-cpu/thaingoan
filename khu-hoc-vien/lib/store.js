@@ -77,7 +77,7 @@ export function normalizeContent(c){
     if(c){ c.settings = c.settings || {};
       if(!c.settings.siteName || /bình an tài chính/i.test(c.settings.siteName)) c.settings.siteName = 'Coach Thái Ngoan';
       if(!c.settings.siteTag || /khu học viên|góc trả mình trước/i.test(c.settings.siteTag)) c.settings.siteTag = 'Tài chính cá nhân cho nữ chủ kinh doanh'; }
-    const course = c && (c.courses || []).find(x => x.id === 'tra-minh-truoc');
+    const course = c && ((c.courses || []).find(x => x.id === 'tra-minh-truoc') || (c.courses || []).find(x => /trả mình trước/i.test(x.title || '')));
     if(!course) return c;
     course.modules = course.modules || [];
     if(!course.modules.length) course.modules.push({ id:'m1', title:'7 ngày', lessons:[] });

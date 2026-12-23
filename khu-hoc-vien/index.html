@@ -350,7 +350,7 @@ function renderCourse(){
   const s=state.settings, st=courseStats(c);
   const art=c.thumb?`<img src="${esc(c.thumb)}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.innerHTML='<div style=display:grid;place-items:center;height:100%;font-size:46px;opacity:.35>${esc(s.icon||'🎬')}</div>'">`:`<div style="display:grid;place-items:center;height:100%;font-size:46px;opacity:.35">${esc(s.icon||'🎬')}</div>`;
   const modules=(c.modules||[]).map((m,mi)=>{
-    const lessons=(m.lessons||[]).map((l,li)=>{ const d=isDone(l.id); return `<div class="lesson-row" onclick="goLesson('${c.id}','${l.id}')"><div class="lesson-ic ${d?'done':''}">${d?'✓':'▸'}</div><div class="lt">${esc(l.title)}</div><div class="ld">${esc(l.duration||'')}</div></div>`; }).join('');
+    const lessons=(m.lessons||[]).map((l,li)=>{ const d=isDone(l.id); return `<div class="lesson-row" onclick="goLesson('${c.id}','${l.id}')"><div class="lesson-ic ${d?'done':''}">${d?'✓':((String(l.title||'').match(/Ng[àa]y\s*(\d+)/i)||[])[1]??(li+1))}</div><div class="lt">${esc(l.title)}</div><div class="ld">${esc(l.duration||'')}</div></div>`; }).join('');
     return `<div class="module card"><div class="module-head"><div class="lesson-ic">✦</div><div class="mt">${esc(m.title)}</div><div class="mc">${(m.lessons||[]).length} bài</div></div>${lessons||'<div class="lesson-row" style="color:var(--w30)">Chưa có bài học</div>'}</div>`;
   }).join('');
   const first=allLessons(c)[0];
@@ -490,7 +490,7 @@ const RWP_LINE={
  'tmt-d6':'Hôm nay tiền đã thành việc của cả nhà, có lịch hẳn hoi.',
  'tmt-d7':'Chị đã có bản đồ tiền nhà mình trên một trang.'};
 function rwpBox(c,l){
-  if(!c||c.id!=='tra-minh-truoc') return '';
+  if(!c||!(c.id==='tra-minh-truoc'||/trả mình trước/i.test(c.title||''))) return '';
   const lead=RWP_LINE[fkey(l.id)]||'';
   return `<div class="rwp"><b class="t">Đi tiếp cùng Ngoan · 12 tuần</b><p>${esc(lead)} Nếu sau bài này chị muốn Ngoan <b>đồng hành trực tiếp trong 12 tuần</b> để tiền kinh doanh tách khỏi tiền nhà, ít nhất 20% tiền về tay mỗi tháng tự chuyển vào tài sản, và có một kế hoạch tài sản 12 tháng cả nhà cùng thống nhất, chị tìm hiểu <b>Rooted Wealth Program</b> và đặt cuộc gọi 30 phút tại đây:</p><a class="btn primary" href="${RWP_URL}" target="_blank" rel="noopener"><span>Đặt cuộc gọi 30 phút với Ngoan</span></a><small>Nhóm nhỏ 6 đến 12 người. Không cần học đầu tư, không cam kết lợi suất. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</small></div>`;
 }
