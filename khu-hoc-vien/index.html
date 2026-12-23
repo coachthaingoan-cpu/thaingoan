@@ -409,11 +409,13 @@ const FORMS={
   {k:'du',l:'Đủ chi thiết yếu?',t:'calc',f:d=>(isNum(d.conlai)&&isNum(d.ty))?(n(d.conlai)>=n(d.ty)?'Đủ':'Thiếu '+fmtN(n(d.ty)-n(d.conlai))+' triệu, ghi lại, đừng sửa số'):''},
   {k:'tkts',l:'Tài khoản Tài sản vừa mở (ngân hàng, 4 số cuối)',t:'text',ph:'Chỉ ghi 4 số cuối'},
   {k:'lenh2',l:'Lệnh 2 (Tiền nhà → Tài sản) đã cài',t:'select',o:YN}]},
- 'tmt-d6':{guide:['Chọn <b>ngày họp tiền</b> đầu tiên, 30 phút. Ghi vào lịch điện thoại, đặt nhắc lặp lại mỗi tháng.','Gửi <b>câu mời</b> cho anh. Nói ngắn, có con số, không trách. Câu mẫu ở ngay dưới, chị bấm để chép rồi sửa theo giọng mình. Ngại nói thẳng thì nhắn tin cũng được.','Buổi họp chỉ 3 câu: <b>1.</b> Tháng qua tiền nhà mình đi đâu? (mở phiếu Ngày 1) <b>2.</b> Từ tháng này nhà mình làm gì? (lương chủ, số trả mình trước, ngày lệnh chạy) <b>3.</b> Khoản lớn thì quyết sao? (trên 50 triệu chờ 72 giờ, rồi đưa vào buổi họp). Cuối buổi chốt ngày họp tháng sau.','Anh chưa sẵn sàng? Chọn "Một mình trước". Chị họp một mình theo đúng 3 câu, ghi lại kết quả, tháng sau mời lại.','Họp xong ghi vài dòng, rồi bấm <b>Nộp bài</b>.'],copy:'Anh ơi, em vừa đặt lương cho em và để riêng một phần cho tài sản nhà mình. Tối Chủ nhật mình ngồi 30 phút xem con số cùng em nhé?',fields:[
-  {k:'ngayhop',l:'Ngày họp tiền đầu tiên',t:'date'},
-  {k:'cung',l:'Họp cùng chồng hay một mình',t:'select',o:['Cùng chồng','Một mình trước']},
-  {k:'loimoi',l:'Đã gửi câu mời cho anh',t:'select',o:YN},
-  {k:'ghichu',l:'Ghi lại sau buổi họp: đã thống nhất gì, ngày họp tháng sau',t:'area'}]},
+ 'tmt-d6':{guide:['<b>Lên lịch</b>: chọn ngày giờ họp tiền đầu tiên với anh, 30 phút. Ghi vào lịch điện thoại, đặt nhắc lặp lại mỗi tháng.','<b>Viết câu mời</b> vào ô bên dưới. Đã có sẵn câu mẫu, chị sửa theo giọng mình. Nói ngắn, có con số, không trách.','<b>Mời anh</b> ngay hôm nay: nói trực tiếp, hoặc nhắn tin nếu ngại nói thẳng.','Nếu họp được, buổi họp chỉ 3 câu: <b>1.</b> Tháng qua tiền nhà mình đi đâu? (mở phiếu Ngày 1) <b>2.</b> Từ tháng này nhà mình làm gì? (lương chủ, số trả mình trước, ngày lệnh chạy) <b>3.</b> Khoản lớn thì quyết sao? (trên 50 triệu chờ 72 giờ, rồi đưa vào buổi họp). Cuối buổi chốt ngày họp tháng sau.','<b>Cuối ngày ghi kết quả</b>: mời được chưa, anh trả lời sao, đã họp chưa, họp xong thống nhất gì. Chưa thành công thì ghi lại để làm sau: vì sao, và khi nào chị mời lại. Không sao hết, nhiều anh ngồi vào ở lần mời thứ hai, thứ ba.','Bấm <b>Nộp bài</b>. Ngoan đọc và gợi ý cách mời lại nếu cần.'],fields:[
+  {k:'ngayhop',l:'Ngày giờ họp tiền chị chọn',t:'text',ph:'VD: 20h Chủ nhật 27/12'},
+  {k:'loimoi',l:'Câu mời của chị (sửa theo giọng mình)',t:'area',def:'Anh ơi, em vừa đặt lương cho em và để riêng một phần cho tài sản nhà mình. Tối Chủ nhật mình ngồi 30 phút xem con số cùng em nhé?'},
+  {k:'damoi',l:'Chị đã mời anh chưa?',t:'select',o:['Đã mời','Chưa mời được']},
+  {k:'ketqua',l:'Anh trả lời thế nào?',t:'select',o:['Đồng ý, đã họp xong','Đồng ý, đã hẹn ngày họp','Chưa sẵn sàng, để lần sau','Chưa mời được']},
+  {k:'hop',l:'Nếu đã họp: hai vợ chồng thống nhất gì? Ngày họp tháng sau?',t:'area',ph:'VD: anh đồng ý lương chủ 56, trả mình trước 14. Họp lại Chủ nhật đầu tháng 2.'},
+  {k:'lamsau',l:'Nếu chưa thành công: ghi lại để làm sau (vì sao, khi nào mời lại)',t:'area',ph:'VD: anh bận cuối năm. Mời lại sau Tết, nhắn tin trước 1 ngày.'}]},
  'tmt-d7':{map:true,guide:['Bản đồ bên dưới <b>tự gom số</b> từ phiếu các ngày trước. Ô nào "chưa có" thì mở lại ngày đó và nộp phiếu.','Phiếu tự tính <b>chênh lệch một năm</b> = (số trả mình trước − con số A) × 12. Đây là số chuyển thêm vào tài sản mỗi năm, chưa tính lãi hay lợi suất.','Làm lại <b>Money Root Check</b> 8 câu ngay dưới đây để thấy kiểu tiền nhà mình hôm nay.','Ghi <b>ngày kỳ lương đầu tiên</b> tự chạy, rồi bấm <b>Nộp bài</b>. Sau kỳ lương đầu tiên, chị làm lại Check thêm một lần nữa.'],fields:[
   {k:'kieumoi',l:'Làm lại Money Root Check · 8 câu',t:'quiz'},
   {k:'kyluong',l:'Kỳ lương đầu tiên tự chạy vào ngày',t:'date'}]}
@@ -437,7 +439,7 @@ function recalc(lid){ const F=FORMS[fkey(lid)]; if(!F) return; const d=formVals(
 function mapRows(cur){
   const d0=hwData('tmt-d0'), d1=hwData('tmt-d1'), d2=hwData('tmt-d2'), d3=hwData('tmt-d3'), d4=hwData('tmt-d4'), d5=hwData('tmt-d5'), d6=hwData('tmt-d6');
   const chenh=(isNum(d5.tmt)&&isNum(d1.A))?fmtN((n(d5.tmt)-n(d1.A))*12)+' triệu':'';
-  return [['Kiểu ban đầu','Ngày 0',d0.kieu||d1.kieu],['Tài sản đứng thứ mấy','Ngày 1',d1.vitri],['A, tháng 11 vào tài sản','Ngày 1',isNum(d1.A)?d1.A+' triệu':''],['Câu nói mới','Ngày 2',d2.moi],['3 tài khoản: Kinh doanh, Tiền nhà, Tài sản','Ngày 3, 5',[d3.tkkd,d3.tknha,d5.tkts||d3.tkts].filter(Boolean).join(' · ')],['Lương chủ, ngày lương về','Ngày 4',d4.luong?(d4.luong+' triệu'+(d4.ngay?', ngày '+d4.ngay:'')):''],['Số trả mình trước','Ngày 5',d5.tmt?d5.tmt+' triệu':''],['Ngày họp tiền','Ngày 6',d6.ngayhop],['Chênh lệch một năm = (số trả mình trước − A) × 12','Tự tính',chenh],['Kiểu mới','Hôm nay',cur.kieumoi],['Kỳ lương đầu tiên tự chạy vào ngày','Hôm nay',cur.kyluong]];
+  return [['Kiểu ban đầu','Ngày 0',d0.kieu||d1.kieu],['Tài sản đứng thứ mấy','Ngày 1',d1.vitri],['A, tháng 11 vào tài sản','Ngày 1',isNum(d1.A)?d1.A+' triệu':''],['Câu nói mới','Ngày 2',d2.moi],['3 tài khoản: Kinh doanh, Tiền nhà, Tài sản','Ngày 3, 5',[d3.tkkd,d3.tknha,d5.tkts||d3.tkts].filter(Boolean).join(' · ')],['Lương chủ, ngày lương về','Ngày 4',d4.luong?(d4.luong+' triệu'+(d4.ngay?', ngày '+d4.ngay:'')):''],['Số trả mình trước','Ngày 5',d5.tmt?d5.tmt+' triệu':''],['Họp tiền với anh','Ngày 6',[d6.ngayhop,d6.ketqua].filter(Boolean).join(' · ')],['Chênh lệch một năm = (số trả mình trước − A) × 12','Tự tính',chenh],['Kiểu mới','Hôm nay',cur.kieumoi],['Kỳ lương đầu tiên tự chạy vào ngày','Hôm nay',cur.kyluong]];
 }
 function renderMap(cur){ const el=document.getElementById('hwMap'); if(!el) return; el.innerHTML=mapRows(cur||{}).map(r=>`<tr><td>${esc(r[0])}</td><td class="src">${esc(r[1])}</td><td>${r[2]?esc(r[2]):'<span class="miss">chưa có</span>'}</td></tr>`).join(''); }
 function chipAdd(k,i,num){ const el=document.getElementById('f_'+k); const F=FORMS[fkey(state.lessonId)]; const f=F.fields.find(x=>x.k===k); const t=f.chips[i]; if(el.tagName==='TEXTAREA'&&num){ const lines=el.value.split('\n').map(x=>x.trim()).filter(Boolean); if(lines.some(x=>x.replace(/^\d+\.\s*/,'')===t)) return; lines.push((lines.length+1)+'. '+t); el.value=lines.join('\n'); } else el.value=t; recalc(state.lessonId); }
@@ -463,7 +465,7 @@ function fieldHtml(f,lid,val){
   const chips=f.chips?`<div class="chips">${f.chips.map((c,i)=>`<button type="button" class="hchip" onclick="chipAdd('${f.k}',${i},${f.num?1:0})">${esc(c)}</button>`).join('')}</div>`:'';
   if(f.t==='calc') return `<div class="hwf"><label>${esc(f.l)}</label><div class="calc" id="${id}">…</div></div>`;
   if(f.t==='select') return `<div class="hwf"><label for="${id}">${esc(f.l)}</label><select id="${id}" onchange="recalc('${lid}')"><option value="">Chọn</option>${f.o.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
-  if(f.t==='area') return `<div class="hwf"><label for="${id}">${esc(f.l)}</label>${chips}<textarea id="${id}" placeholder="${esc(f.ph||'')}" oninput="recalc('${lid}')">${esc(val)}</textarea></div>`;
+  if(f.t==='area') return `<div class="hwf"><label for="${id}">${esc(f.l)}</label>${chips}<textarea id="${id}" placeholder="${esc(f.ph||'')}" oninput="recalc('${lid}')">${esc(val)}</textarea>${f.def?`<button type="button" class="btn sm" style="margin-top:8px" onclick="copyText(document.getElementById('${id}').value)"><span>Chép câu mời để gửi anh</span></button>`:''}</div>`;
   const type=f.t==='date'?'date':'text', im=f.t==='num'?' inputmode="decimal"':'';
   return `<div class="hwf"><label for="${id}">${esc(f.l)}</label>${chips}<input id="${id}" type="${type}"${im} value="${esc(val)}" placeholder="${esc(f.ph||'')}" oninput="recalc('${lid}')"></div>`;
 }
@@ -492,7 +494,7 @@ function hwBox(l){
     if(F.guide) body+=`<div class="hwguide"><div class="gh">Làm thế nào · không cần mở lại video</div><ol>${F.guide.map(g=>`<li>${g}</li>`).join('')}</ol></div>`;
     if(F.copy) body+=`<div class="hwcopy"><div class="gh">Câu mời mẫu · bấm để chép</div><p onclick="copyText(this.textContent)">${esc(F.copy)}</p></div>`;
     if(F.note) body+=`<div class="hwnote">${esc(F.note)}</div>`;
-    body+=F.fields.map(f=>{ let v=saved[f.k]; if((v==null||v==='')&&f.from){ v=hwData(f.from[0])[f.from[1]]||''; } return fieldHtml(f,l.id,v||''); }).join('');
+    body+=F.fields.map(f=>{ let v=saved[f.k]; if((v==null||v==='')&&f.from){ v=hwData(f.from[0])[f.from[1]]||''; } if((v==null||v==='')&&f.def) v=f.def; return fieldHtml(f,l.id,v||''); }).join('');
     body+=`<div class="hwf"><label for="hwText">Câu hỏi hoặc ghi chú cho Ngoan (không bắt buộc)</label><textarea id="hwText" maxlength="6000">${esc(saved._note||'')}</textarea></div>`;
   } else {
     body+=`<div class="hwf"><textarea id="hwText" maxlength="6000" placeholder="Bài làm của chị…">${esc(h?h.text:'')}</textarea></div>`;
