@@ -74,6 +74,9 @@ const D3_DESC = 'Mở tài khoản Tiền nhà và đặt tên rõ ràng, để 
 const D1_DESC = 'Nhìn lại tháng 11: tiền nhà mình đã trả cho ai trước, ai sau, và tài sản đứng thứ mấy. Rồi ghi con số A: tháng 11 cả nhà chủ động để dành được bao nhiêu.';
 export function normalizeContent(c){
   try{
+    if(c){ c.settings = c.settings || {};
+      if(!c.settings.siteName || /bình an tài chính/i.test(c.settings.siteName)) c.settings.siteName = 'Coach Thái Ngoan';
+      if(!c.settings.siteTag || /khu học viên|góc trả mình trước/i.test(c.settings.siteTag)) c.settings.siteTag = 'Tài chính cá nhân cho nữ chủ kinh doanh'; }
     const course = c && (c.courses || []).find(x => x.id === 'tra-minh-truoc');
     if(!course) return c;
     course.modules = course.modules || [];
