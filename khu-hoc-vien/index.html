@@ -135,6 +135,13 @@
   .b-lessons{padding-left:8px;border-left:1px solid var(--border);margin-left:11px;margin-top:2px}
   .vid-preview{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--border)}
   .vid-preview iframe,.vid-preview video{width:100%;height:100%;border:0} .vid-preview .pe{display:grid;place-items:center;height:100%;color:var(--w30);font-size:13px}
+  .hw{margin-top:24px;padding:18px} .hw h4{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--or);margin-bottom:8px;font-weight:700}
+  .hw .hwp{font-size:13.5px;color:var(--w55);margin-bottom:10px;line-height:1.55}
+  .hw textarea,.hwa textarea{width:100%;min-height:150px;resize:vertical;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--w);font:inherit;font-size:14.5px;line-height:1.55}
+  .hw textarea:focus,.hwa textarea:focus{outline:none;border-color:var(--or)}
+  .hw .hwrow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap} .hw .hws{font-size:12.5px;color:var(--w30);font-weight:600}
+  .hwfb{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(87,201,139,0.08);border:1px solid rgba(87,201,139,0.3)} .hwfb b{color:var(--green);font-size:12px;letter-spacing:.1em;text-transform:uppercase} .hwfb div{color:var(--w80);white-space:pre-wrap;margin-top:6px;font-size:14.5px}
+  .hwa{padding:18px;margin-bottom:14px} .hwa .hh{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .hwa .hh h3{font-size:15px;font-weight:700;color:var(--w);flex:1} .hwa .ans{white-space:pre-wrap;color:var(--w80);font-size:14px;margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--w06)}
   @media(max-width:820px){.detail-head{grid-template-columns:1fr}.player-layout{grid-template-columns:1fr}.side-nav{position:relative;top:0;max-height:none;order:2}.top-actions .label{display:none}.tbl thead{display:none}.tbl td{display:block;border:none;padding:4px 0}.tbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--border)}.builder{grid-template-columns:1fr}.b-side{max-height:none;border-right:none;border-bottom:1px solid var(--border)}.b-main{max-height:none}}
 </style>
 </head>
@@ -168,7 +175,7 @@ const LS_TOKEN='cp_token', LS_PROG='coursePortal_progress', LS_ADMIN='cp_admin',
 const uid=()=>'id'+Math.abs(Date.now()%1e9).toString(36)+Math.floor(performance.now()*1000%1e6).toString(36);
 const DEFAULT_SETTINGS={ siteName:'Bình An Tài Chính', siteTag:'GÓC TRẢ MÌNH TRƯỚC', icon:'✦', welcome:'Nhập email chị đã dùng khi mua. Ngoan gửi mã 6 số về email đó.', buyUrl:'https://moneyroot.binhantaichinh.com/' };
 
-let state={ settings:DEFAULT_SETTINGS, apiMode:false, token:null, user:null, courses:[], adminPw:null, adminData:{settings:DEFAULT_SETTINGS,courses:[]}, users:[], orders:[], view:'home', courseId:null, lessonId:null, loginStep:'email', loginEmail:'', adminTab:'courses' };
+let state={ settings:DEFAULT_SETTINGS, apiMode:false, token:null, user:null, courses:[], adminPw:null, adminData:{settings:DEFAULT_SETTINGS,courses:[]}, users:[], orders:[], view:'home', courseId:null, lessonId:null, loginStep:'email', loginEmail:'', adminTab:'courses', hw:{}, hwList:[] };
 let activeCourses=[];
 
 /* progress (local per student) */
@@ -269,9 +276,10 @@ async function loadSettings(){
 }
 async function loadMe(){
   const r=await apiPost('/api/auth',{action:'me',token:state.token});
-  if(r.ok){ state.user=r.user; state.courses=r.courses||[]; return true; }
+  if(r.ok){ state.user=r.user; state.courses=r.courses||[]; await loadMyHw(); return true; }
   localStorage.removeItem(LS_TOKEN); state.token=null; return false;
 }
+async function loadMyHw(){ try{ const r=await apiPost('/api/homework',{action:'mine',token:state.token}); state.hw={}; ((r.ok&&r.items)||[]).forEach(h=>state.hw[h.lessonId]=h); }catch(e){} }
 async function loadAdminData(){
   const c=await apiPost('/api/content',{action:'get',password:state.adminPw});
   state.adminData = (c.ok&&c.data)? c.data : {settings:DEFAULT_SETTINGS,courses:[]};
@@ -296,7 +304,7 @@ function enterStudent(){
 function enterAdmin(){
   document.getElementById('login').classList.add('hidden'); document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('app').classList.remove('hidden');
   applyBrand(); document.getElementById('topActions').innerHTML=`<button class="btn sm ghost" onclick="previewAsStudent()">👁 <span class="label">Xem như học viên</span></button><button class="btn sm ghost" onclick="logout()"><span class="label">Đăng xuất</span> ⎋</button>`;
-  renderAdmin();
+  if(!state._hwLoaded){ state._hwLoaded=true; state.adminTab='hw'; refreshHw().then(renderAdmin); } renderAdmin();
 }
 function previewAsStudent(){ activeCourses=state.adminData.courses; state.view='home'; renderCatalog(state.adminData.courses,true); window.scrollTo(0,0); }
 
@@ -342,18 +350,33 @@ function renderLesson(){
   else player=`<div class="video-empty"><div><div style="font-size:32px;opacity:.5">🎬</div><div style="margin-top:8px">Bài học chưa gắn video.</div></div></div>`;
   const mats=(l.materials||[]).filter(m=>m.name||m.url).map(m=>{ const href=(m.url&&m.url!=='#')?`href="${esc(m.url)}" target="_blank" rel="noopener"`:''; return `<a class="mat-row card" ${href}><span class="mi">📎</span><span class="mn">${esc(m.name||'Tài liệu')}</span><span class="btn sm">Tải về</span></a>`; }).join('');
   let sn=''; (c.modules||[]).forEach(m=>{ sn+=`<div class="sn-mod">${esc(m.title)}</div>`; (m.lessons||[]).forEach(ls=>{ const d=isDone(ls.id); sn+=`<div class="sn-lesson ${ls.id===l.id?'active':''}" onclick="goLesson('${c.id}','${ls.id}')"><span class="dot ${d?'done':''}">${d?'✓':'▸'}</span><span>${esc(ls.title)}</span></div>`; }); });
-  view().innerHTML=`<div class="page"><div class="wrap"><a class="back" onclick="goCourse('${c.id}')">← ${esc(c.title)}</a><div class="player-layout"><div><div class="video-frame">${player}</div><div class="lesson-title">${esc(l.title)}</div>${l.description?`<div class="lesson-desc">${esc(l.description)}</div>`:''}${mats?`<div class="materials"><h4>Tài liệu đính kèm</h4>${mats}</div>`:''}<div class="player-nav">${prev?`<button class="btn ghost" onclick="goLesson('${c.id}','${prev.l.id}')">← Bài trước</button>`:'<span></span>'}<button class="btn ${done?'ghost':'primary'}" onclick="toggleDone('${l.id}')"><span>${done?'✓ Đã hoàn thành':'Đánh dấu hoàn thành'}</span></button>${next?`<button class="btn" onclick="goLesson('${c.id}','${next.l.id}')">Bài sau →</button>`:'<span></span>'}</div></div><div class="side-nav card">${sn}</div></div></div></div>`;
+  view().innerHTML=`<div class="page"><div class="wrap"><a class="back" onclick="goCourse('${c.id}')">← ${esc(c.title)}</a><div class="player-layout"><div><div class="video-frame">${player}</div><div class="lesson-title">${esc(l.title)}</div>${l.description?`<div class="lesson-desc">${esc(l.description)}</div>`:''}${mats?`<div class="materials"><h4>Tài liệu đính kèm</h4>${mats}</div>`:''}${hwBox(l)}<div class="player-nav">${prev?`<button class="btn ghost" onclick="goLesson('${c.id}','${prev.l.id}')">← Bài trước</button>`:'<span></span>'}<button class="btn ${done?'ghost':'primary'}" onclick="toggleDone('${l.id}')"><span>${done?'✓ Đã hoàn thành':'Đánh dấu hoàn thành'}</span></button>${next?`<button class="btn" onclick="goLesson('${c.id}','${next.l.id}')">Bài sau →</button>`:'<span></span>'}</div></div><div class="side-nav card">${sn}</div></div></div></div>`;
 }
 function toggleDone(id){ setLessonDone(id,!isDone(id)); renderLesson(); }
+function hwBox(l){
+  if(!state.token||isAdmin()) return `<div class="hw card"><h4>Nộp bài cho Ngoan</h4><div class="hwp">Ô nộp bài hiện ở đây khi học viên đăng nhập.</div></div>`;
+  const h=state.hw[l.id];
+  const fb=h&&h.feedback?`<div class="hwfb"><b>Ngoan chữa bài · ${fmtDate(h.feedbackAt)}</b><div>${esc(h.feedback)}</div></div>`:'';
+  const st=h?`Đã nộp lúc ${fmtDate(h.submittedAt)}${h.feedback?'':' · Ngoan sẽ xem và chữa trong ô này'}`:'Chưa nộp';
+  return `<div class="hw card"><h4>Nộp bài cho Ngoan</h4><div class="hwp">Chị ghi câu trả lời và con số của phiếu hôm nay vào ô dưới rồi bấm Nộp bài. Số tròn là được. Không ghi số tài khoản đầy đủ.</div><textarea id="hwText" maxlength="6000" placeholder="Bài làm của chị…">${esc(h?h.text:'')}</textarea><div class="hwrow"><button class="btn primary" id="hwBtn" onclick="submitHw('${l.id}')"><span>${h?'Nộp lại':'Nộp bài'}</span></button><span class="hws">${st}</span></div>${fb}</div>`;
+}
+async function submitHw(lid){
+  const t=(document.getElementById('hwText').value||'').trim(); if(!t){ toast('Chị ghi bài làm trước nhé','err'); return; }
+  btnLoad('hwBtn',true);
+  const r=await apiPost('/api/homework',{action:'submit',token:state.token,lessonId:lid,text:t});
+  if(r.ok){ const old=state.hw[lid]||{}; state.hw[lid]={lessonId:lid,text:t,submittedAt:r.submittedAt,feedback:old.feedback||'',feedbackAt:old.feedbackAt||0}; setLessonDone(lid,true); renderLesson(); toast('Đã nộp bài. Ngoan sẽ xem và chữa.','ok'); }
+  else { btnLoad('hwBtn',false,'Nộp bài'); toast('Chưa nộp được, chị thử lại nhé','err'); }
+}
 
 /* ============ ADMIN ============ */
-function adminTab(t){ state.adminTab=t; if(t==='users'&&!state.users.length) refreshUsers().then(renderAdmin); else if(t==='orders'&&!state.orders.length) refreshOrders().then(renderAdmin); else renderAdmin(); }
+function adminTab(t){ state.adminTab=t; if(t==='hw') refreshHw().then(renderAdmin); else if(t==='users'&&!state.users.length) refreshUsers().then(renderAdmin); else if(t==='orders'&&!state.orders.length) refreshOrders().then(renderAdmin); else renderAdmin(); }
 function renderAdmin(){
   if(state.builder){ renderBuilder(); return; }
-  const tabs=['courses','users','orders','settings'], names={courses:'Khóa học',users:'Học viên',orders:'Đơn hàng',settings:'Cài đặt'};
+  const nNew=state.hwList.filter(h=>h.status!=='done').length; const tabs=['hw','courses','users','orders','settings'], names={hw:'Bài nộp'+(nNew?` (${nNew})`:''),courses:'Khóa học',users:'Học viên',orders:'Đơn hàng',settings:'Cài đặt'};
   const tabBar=`<div class="tabs">${tabs.map(t=>`<div class="tab ${state.adminTab===t?'active':''}" onclick="adminTab('${t}')">${names[t]}</div>`).join('')}</div>`;
   let body='';
-  if(state.adminTab==='courses') body=adminCourses();
+  if(state.adminTab==='hw') body=adminHw();
+  else if(state.adminTab==='courses') body=adminCourses();
   else if(state.adminTab==='users') body=adminUsers();
   else if(state.adminTab==='orders') body=adminOrders();
   else body=adminSettings();
@@ -378,6 +401,19 @@ function adminUsers(){
       <button class="btn primary" onclick="enrollUser()"><span>Cấp quyền</span></button></div>
     <div class="hint">Khi đã bật webhook SePay, việc này tự động sau mỗi thanh toán. Đây là cách cấp tay khi cần.</div></div>
     <div class="card" style="padding:6px 4px;overflow:auto"><table class="tbl"><thead><tr><th>Email</th><th>Tên</th><th>Khóa</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="5" style="text-align:center;color:var(--w30);padding:30px">Chưa có học viên</td></tr>'}</tbody></table></div>`;
+}
+async function refreshHw(){ const r=await apiPost('/api/homework',{action:'list',password:state.adminPw}); state.hwList=(r.ok&&r.items)||[]; }
+function adminHw(){
+  const items=state.hwList;
+  if(!items.length) return `<div class="empty"><div class="big">📝</div><h3>Chưa có bài nộp</h3><div class="hint">Khi học viên nộp bài dưới video, bài hiện ở đây và chị nhận email báo.</div></div>`;
+  return items.map((h,i)=>`<div class="hwa card"><div class="hh"><h3>${esc(h.name||h.email)} · ${esc(h.lessonTitle)}</h3><span class="badge ${h.status==='done'?'paid':'pending'}">${h.status==='done'?'Đã chữa':(h.resubmitted?'Nộp lại':'Mới')}</span></div><div class="hint">${esc(h.email)} · nộp lúc ${fmtDate(h.submittedAt)}</div><div class="ans">${esc(h.text)}</div><textarea id="fb${i}" placeholder="Lời chữa của chị…">${esc(h.feedback||'')}</textarea><div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn primary" id="fbBtn${i}" onclick="sendFeedback(${i})"><span>${h.feedback?'Cập nhật lời chữa':'Gửi lời chữa'}</span></button>${h.feedbackAt?`<span class="hint" style="margin:0">Đã chữa lúc ${fmtDate(h.feedbackAt)}</span>`:''}</div></div>`).join('')+`<div class="hint">Gửi lời chữa thì học viên thấy ngay dưới video bài đó và nhận email báo.</div>`;
+}
+async function sendFeedback(i){
+  const h=state.hwList[i], fb=(document.getElementById('fb'+i).value||'').trim(); if(!fb){ toast('Chị ghi lời chữa trước nhé','err'); return; }
+  btnLoad('fbBtn'+i,true);
+  const r=await apiPost('/api/homework',{action:'feedback',password:state.adminPw,email:h.email,lessonId:h.lessonId,feedback:fb});
+  if(r.ok){ await refreshHw(); renderAdmin(); toast(r.mailed?'Đã gửi lời chữa, học viên nhận email':'Đã lưu lời chữa','ok'); }
+  else { btnLoad('fbBtn'+i,false,'Gửi lời chữa'); toast('Chưa gửi được','err'); }
 }
 function adminOrders(){
   const rows=state.orders.map(o=>{ const c=state.adminData.courses.find(x=>x.id===o.courseId); return `<tr><td><code style="color:var(--or-soft)">${esc(o.code)}</code></td><td>${esc(o.email)}</td><td>${esc(c?c.title:(o.courseId||'-'))}</td><td>${fmtVnd(o.amount)}</td><td><span class="badge ${o.status==='paid'?'paid':'pending'}">${o.status==='paid'?'Đã thanh toán':'Chờ'}</span></td><td>${fmtDate(o.createdAt)}</td><td style="text-align:right"><button class="icon-btn danger" onclick="removeOrder('${esc(o.code)}')" title="Xóa đơn">✕</button></td></tr>`; }).join('');
