@@ -19,7 +19,7 @@ export async function readAt(path){
     if(!blobs.length) return null;
     const r = await fetch(blobs[0].url, { cache: 'no-store' });
     if(!r.ok) return null;
-    return normalizeContent(await r.json());
+    return await r.json();
   }catch(e){ return null; }
 }
 export async function writeAt(path, data){
@@ -46,7 +46,7 @@ export async function readContent(){
     blobs.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
     const r = await fetch(blobs[0].url, { cache:'no-store' });
     if(!r.ok) return null;
-    return await r.json();
+    return normalizeContent(await r.json());
   }catch(e){ return null; }
 }
 export async function writeContent(data){
