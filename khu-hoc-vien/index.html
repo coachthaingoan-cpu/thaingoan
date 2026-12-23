@@ -82,7 +82,7 @@
   .lesson-row:hover{background:rgba(201,169,106,0.05)}
   .lesson-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;background:var(--w06);font-size:13px;font-weight:700;color:var(--w55)}
   .lesson-ic.done{background:rgba(87,201,139,0.16);color:var(--green)} .lesson-row .lt{flex:1;font-size:14px;font-weight:500;color:var(--w80)} .lesson-row .ld{font-size:12px;color:var(--w30);font-weight:600}
-  .player-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+  .player-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start} .player-layout>*{min-width:0}
   .video-frame{aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;border:1px solid var(--border)}
   .video-frame iframe,.video-frame video{width:100%;height:100%;border:0;display:block} .video-empty{width:100%;height:100%;display:grid;place-items:center;color:var(--w30);text-align:center;padding:20px}
   .lesson-title{font-family:var(--serif);font-size:24px;font-weight:800;color:var(--w);margin-top:20px} .lesson-desc{color:var(--w55);margin-top:12px;white-space:pre-wrap;font-size:14.5px}
@@ -140,6 +140,7 @@
   .hw textarea,.hwa textarea{width:100%;min-height:150px;resize:vertical;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--w);font:inherit;font-size:14.5px;line-height:1.55}
   .hw textarea:focus,.hwa textarea:focus{outline:none;border-color:var(--or)}
   .hw .hwrow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap} .hw .hws{font-size:12.5px;color:var(--w30);font-weight:600}
+  .rwp{margin-top:18px;padding:18px 20px;border-radius:12px;background:rgba(217,178,106,0.08);border:1px solid rgba(217,178,106,0.35)} .rwp b.t{display:block;color:var(--gold,#D9B26A);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px} .rwp p{color:var(--w80);font-size:14.5px;line-height:1.6;margin:0 0 10px} .rwp .btn{display:inline-flex;text-decoration:none} .rwp small{display:block;color:var(--w60,#9aa);font-size:12px;margin-top:10px}
   .hwfb{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(87,201,139,0.08);border:1px solid rgba(87,201,139,0.3)} .hwfb b{color:var(--green);font-size:12px;letter-spacing:.1em;text-transform:uppercase} .hwfb div{color:var(--w80);white-space:pre-wrap;margin-top:6px;font-size:14.5px}
   .hwf{margin-top:14px} .hwf label{display:block;font-size:13px;font-weight:700;color:var(--w80);margin-bottom:6px}
   .hwf input[type=text],.hwf input[type=date],.hwf select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--w);font:inherit;font-size:14.5px}
@@ -150,7 +151,7 @@
   .hwmap{margin-top:8px;padding:14px;border-radius:12px;border:1px solid var(--border-h);background:rgba(0,0,0,.25)} .hwmap .mh{font-family:var(--serif);font-weight:800;font-size:18px;color:var(--w);margin-bottom:8px}
   .hwmap table{width:100%;border-collapse:collapse;font-size:13.5px} .hwmap td{padding:8px 6px;border-top:1px solid var(--border);color:var(--w80);vertical-align:top} .hwmap td.src{color:var(--w30);font-size:12px;white-space:nowrap} .hwmap .miss{color:var(--w30);font-style:italic}
   .hwa{padding:18px;margin-bottom:14px} .hwa .hh{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .hwa .hh h3{font-size:15px;font-weight:700;color:var(--w);flex:1} .hwa .ans{white-space:pre-wrap;color:var(--w80);font-size:14px;margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--w06)}
-  @media(max-width:820px){.detail-head{grid-template-columns:1fr}.player-layout{grid-template-columns:1fr}.side-nav{position:relative;top:0;max-height:none;order:2}.top-actions .label{display:none}.tbl thead{display:none}.tbl td{display:block;border:none;padding:4px 0}.tbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--border)}.builder{grid-template-columns:1fr}.b-side{max-height:none;border-right:none;border-bottom:1px solid var(--border)}.b-main{max-height:none}}
+  @media(max-width:820px){.detail-head{grid-template-columns:1fr}.player-layout{grid-template-columns:minmax(0,1fr)}.side-nav{position:relative;top:0;max-height:none;order:2}.top-actions .label{display:none}.tbl thead{display:none}.tbl td{display:block;border:none;padding:4px 0}.tbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--border)}.builder{grid-template-columns:1fr}.b-side{max-height:none;border-right:none;border-bottom:1px solid var(--border)}.b-main{max-height:none}}
 </style>
 </head>
 <body>
@@ -358,7 +359,7 @@ function renderLesson(){
   else player=`<div class="video-empty"><div><div style="font-size:32px;opacity:.5">🎬</div><div style="margin-top:8px">Bài học chưa gắn video.</div></div></div>`;
   const mats=(l.materials||[]).filter(m=>m.name||m.url).map(m=>{ const href=(m.url&&m.url!=='#')?`href="${esc(m.url)}" target="_blank" rel="noopener"`:''; return `<a class="mat-row card" ${href}><span class="mi">📎</span><span class="mn">${esc(m.name||'Tài liệu')}</span><span class="btn sm">Tải về</span></a>`; }).join('');
   let sn=''; (c.modules||[]).forEach(m=>{ sn+=`<div class="sn-mod">${esc(m.title)}</div>`; (m.lessons||[]).forEach(ls=>{ const d=isDone(ls.id); sn+=`<div class="sn-lesson ${ls.id===l.id?'active':''}" onclick="goLesson('${c.id}','${ls.id}')"><span class="dot ${d?'done':''}">${d?'✓':'▸'}</span><span>${esc(ls.title)}</span></div>`; }); });
-  view().innerHTML=`<div class="page"><div class="wrap"><a class="back" onclick="goCourse('${c.id}')">← ${esc(c.title)}</a><div class="player-layout"><div><div class="video-frame">${player}</div><div class="lesson-title">${esc(l.title)}</div>${l.description?`<div class="lesson-desc">${esc(l.description)}</div>`:''}${mats?`<div class="materials"><h4>Tài liệu đính kèm</h4>${mats}</div>`:''}${hwBox(l)}<div class="player-nav">${prev?`<button class="btn ghost" onclick="goLesson('${c.id}','${prev.l.id}')">← Bài trước</button>`:'<span></span>'}<button class="btn ${done?'ghost':'primary'}" onclick="toggleDone('${l.id}')"><span>${done?'✓ Đã hoàn thành':'Đánh dấu hoàn thành'}</span></button>${next?`<button class="btn" onclick="goLesson('${c.id}','${next.l.id}')">Bài sau →</button>`:'<span></span>'}</div></div><div class="side-nav card">${sn}</div></div></div></div>`;
+  view().innerHTML=`<div class="page"><div class="wrap"><a class="back" onclick="goCourse('${c.id}')">← ${esc(c.title)}</a><div class="player-layout"><div><div class="video-frame">${player}</div><div class="lesson-title">${esc(l.title)}</div>${l.description?`<div class="lesson-desc">${esc(l.description)}</div>`:''}${mats?`<div class="materials"><h4>Tài liệu đính kèm</h4>${mats}</div>`:''}${hwBox(l)}${rwpBox(c,l)}<div class="player-nav">${prev?`<button class="btn ghost" onclick="goLesson('${c.id}','${prev.l.id}')">← Bài trước</button>`:'<span></span>'}<button class="btn ${done?'ghost':'primary'}" onclick="toggleDone('${l.id}')"><span>${done?'✓ Đã hoàn thành':'Đánh dấu hoàn thành'}</span></button>${next?`<button class="btn" onclick="goLesson('${c.id}','${next.l.id}')">Bài sau →</button>`:'<span></span>'}</div></div><div class="side-nav card">${sn}</div></div></div></div>`;
 }
 function toggleDone(id){ setLessonDone(id,!isDone(id)); renderLesson(); }
 const YN=['Có','Chưa'], KIEU=['Reactive','Tangled','Rooted'];
@@ -427,6 +428,20 @@ function fieldHtml(f,lid,val){
   if(f.t==='area') return `<div class="hwf"><label for="${id}">${esc(f.l)}</label><textarea id="${id}" placeholder="${esc(f.ph||'')}" oninput="recalc('${lid}')">${esc(val)}</textarea></div>`;
   const type=f.t==='date'?'date':'text', im=f.t==='num'?' inputmode="decimal"':'';
   return `<div class="hwf"><label for="${id}">${esc(f.l)}</label><input id="${id}" type="${type}"${im} value="${esc(val)}" placeholder="${esc(f.ph||'')}" oninput="recalc('${lid}')"></div>`;
+}
+const RWP_URL='https://moneyroot.binhantaichinh.com/ung-tuyen?utm_source=goc-tra-minh-truoc';
+const RWP_LINE={
+ 'tmt-d1':'Hôm nay chị đã thấy tài sản nhà mình đứng thứ mấy trong hàng.',
+ 'tmt-d2':'Hôm nay chị đã gọi tên được câu nói cũ đang quyết tiền thay mình.',
+ 'tmt-d3':'Hôm nay tiền nhà mình đã có túi riêng, có tên.',
+ 'tmt-d4':'Hôm nay người làm 12 tiếng mỗi ngày đã có lương.',
+ 'tmt-d5':'Hôm nay tài sản nhà mình được trả đầu tiên.',
+ 'tmt-d6':'Hôm nay tiền đã thành việc của cả nhà, có lịch hẳn hoi.',
+ 'tmt-d7':'Chị đã có bản đồ tiền nhà mình trên một trang.'};
+function rwpBox(c,l){
+  if(!c||c.id!=='tra-minh-truoc') return '';
+  const lead=RWP_LINE[l.id]||'';
+  return `<div class="rwp"><b class="t">Đi tiếp cùng Ngoan · 12 tuần</b><p>${esc(lead)} Nếu sau bài này chị muốn Ngoan <b>đồng hành trực tiếp trong 12 tuần</b> để tiền kinh doanh tách khỏi tiền nhà, ít nhất 20% tiền về tay mỗi tháng tự chuyển vào tài sản, và có một kế hoạch tài sản 12 tháng cả nhà cùng thống nhất, chị tìm hiểu <b>Rooted Wealth Program</b> và đặt cuộc gọi 30 phút tại đây:</p><a class="btn primary" href="${RWP_URL}" target="_blank" rel="noopener"><span>Đặt cuộc gọi 30 phút với Ngoan</span></a><small>Nhóm nhỏ 6 đến 12 người. Không cần học đầu tư, không cam kết lợi suất. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</small></div>`;
 }
 function hwBox(l){
   if(!state.token||isAdmin()) return `<div class="hw card"><h4>Phiếu bài hôm nay</h4><div class="hwp">Phiếu và ô nộp bài hiện ở đây khi khách đăng nhập.</div></div>`;
