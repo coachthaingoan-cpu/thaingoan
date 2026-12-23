@@ -456,15 +456,38 @@ function renderMap(cur){ renderBig(); const el=document.getElementById('hwMap');
 function chipAdd(k,i,num){ const el=document.getElementById('f_'+k); const F=FORMS[fkey(state.lessonId)]; const f=F.fields.find(x=>x.k===k); const t=f.chips[i]; if(el.tagName==='TEXTAREA'&&num){ const lines=el.value.split('\n').map(x=>x.trim()).filter(Boolean); if(lines.some(x=>x.replace(/^\d+\.\s*/,'')===t)) return; lines.push((lines.length+1)+'. '+t); el.value=lines.join('\n'); } else el.value=t; recalc(state.lessonId); }
 function copyText(t){ try{ navigator.clipboard.writeText(t); toast('Đã chép câu mời','ok'); }catch(e){ toast('Chị nhấn giữ để chép nhé','err'); } }
 function card72(){
+  if(document.fonts&&!card72._ok){ card72._ok=1; Promise.all([document.fonts.load("italic 600 60px 'Cormorant Garamond'"),document.fonts.load("500 40px 'Be Vietnam Pro'")]).catch(()=>{}).then(()=>card72()); return; }
   const moi=((document.getElementById('f_moi')||{}).value||'').trim();
   const W=1080,H=2340,cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d');
-  x.fillStyle='#1F2E27'; x.fillRect(0,0,W,H);
-  x.textAlign='center'; x.fillStyle='#D9B26A'; x.font='600 44px system-ui,sans-serif'; x.fillText('LUẬT 72 GIỜ',W/2,980);
-  const wrap=(t,y,size,col,w)=>{ x.fillStyle=col; x.font=w+' '+size+'px system-ui,sans-serif'; const words=t.split(' '); let line='', yy=y; words.forEach(wd=>{ const tt=line?line+' '+wd:wd; if(x.measureText(tt).width>W-200){ x.fillText(line,W/2,yy); line=wd; yy+=size*1.3; } else line=tt; }); if(line) x.fillText(line,W/2,yy); return yy+size*1.3; };
-  let y=wrap('Khoản trên 50 triệu: chờ 72 giờ rồi mới quyết.',1100,76,'#F7F2E8','700');
-  y=wrap('Mình đang quyết, hay đang phản ứng?',y+50,60,'#D9B26A','600');
-  if(moi){ x.strokeStyle='rgba(217,178,106,.5)'; x.lineWidth=3; x.beginPath(); x.moveTo(340,y+40); x.lineTo(W-340,y+40); x.stroke(); wrap('“'+moi+'”',y+140,52,'#EFE6D5','400'); }
-  x.fillStyle='rgba(247,242,232,.55)'; x.font='400 36px system-ui,sans-serif'; x.fillText('7 Ngày Trả Mình Trước · Thái Ngoan',W/2,H-180);
+  const SER="'Cormorant Garamond',Georgia,serif", SAN="'Be Vietnam Pro',system-ui,sans-serif";
+  // nền: đêm xanh chuyển sang bình minh ấm
+  let g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#14241F'); g.addColorStop(.55,'#22362D'); g.addColorStop(.82,'#5A4526'); g.addColorStop(1,'#C9973F'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  // mặt trời đang lên
+  let s=x.createRadialGradient(W/2,2010,20,W/2,2010,620); s.addColorStop(0,'rgba(255,214,140,.75)'); s.addColorStop(.35,'rgba(232,170,80,.28)'); s.addColorStop(1,'rgba(232,170,80,0)'); x.fillStyle=s; x.fillRect(0,1300,W,H-1300);
+  // vài đốm sáng
+  x.fillStyle='rgba(247,226,180,.35)'; [[140,420,3],[930,380,4],[820,620,2.5],[220,760,2],[980,900,3],[90,1150,2.5],[700,250,2]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill();});
+  x.textAlign='center';
+  const wrap=(t,y,size,col,font,maxW,lh)=>{ x.fillStyle=col; x.font=font.replace('{s}',size); const words=t.split(' '); let line='', yy=y; words.forEach(wd=>{ const tt=line?line+' '+wd:wd; if(x.measureText(tt).width>(maxW||W-220)){ x.fillText(line,W/2,yy); line=wd; yy+=size*(lh||1.28); } else line=tt; }); if(line) x.fillText(line,W/2,yy); return yy+size*(lh||1.28); };
+  x.fillStyle='#D9B26A'; x.font="600 38px "+SAN; x.letterSpacing='8px'; x.fillText('LUẬT 72 GIỜ',W/2,800); x.letterSpacing='0px';
+  let y=wrap('Khoan đã, chị ơi.',930,104,'#F7EEDC',"italic 600 {s}px "+SER);
+  y=wrap('Khoản trên 50 triệu, mình chờ 72 giờ rồi mới quyết.',y+20,54,'#EFE4CF',"500 {s}px "+SAN,W-240,1.35);
+  y=wrap('Ba ngày nữa vẫn muốn, thì quyết bằng cái đầu bình tĩnh.',y+10,40,'rgba(239,228,207,.72)',"400 {s}px "+SAN,W-260,1.4);
+  if(moi){
+    const lines=[]; x.font="italic 600 58px "+SER; let line=''; ('“'+moi+'”').split(' ').forEach(wd=>{const tt=line?line+' '+wd:wd; if(x.measureText(tt).width>W-320){lines.push(line); line=wd;} else line=tt;}); if(line) lines.push(line);
+    const bh=110+lines.length*72, by=y+40;
+    x.fillStyle='rgba(247,238,220,.08)'; x.strokeStyle='rgba(217,178,106,.55)'; x.lineWidth=2; x.beginPath(); x.roundRect(110,by,W-220,bh,36); x.fill(); x.stroke();
+    x.fillStyle='#D9B26A'; x.font="600 30px "+SAN; x.fillText('CÂU CỦA CHỊ',W/2,by+62);
+    x.fillStyle='#FBF3E2'; x.font="italic 600 58px "+SER; lines.forEach((l,k)=>x.fillText(l,W/2,by+128+k*72));
+    y=by+bh;
+  }
+  wrap('Mình đang quyết, hay đang phản ứng?',y+100,60,'#E9C77F',"italic 600 {s}px "+SER,W-300);
+  // cây nhỏ có rễ, đứng trên đường chân trời
+  const cx=W/2, gy=2110; x.strokeStyle='rgba(251,243,226,.5)'; x.lineWidth=2; x.beginPath(); x.moveTo(170,gy); x.lineTo(W-170,gy); x.stroke();
+  x.strokeStyle='#F3E6CA'; x.lineCap='round'; x.lineWidth=7; x.beginPath(); x.moveTo(cx,gy); x.lineTo(cx,gy-120); x.stroke();
+  x.lineWidth=4; [[-60,-75],[55,-95],[-30,-110]].forEach(b=>{x.beginPath();x.moveTo(cx,gy-60+b[1]/3);x.quadraticCurveTo(cx+b[0]*.5,gy+b[1]*.9,cx+b[0],gy+b[1]-30);x.stroke();});
+  x.fillStyle='rgba(243,230,202,.9)'; [[0,-168,34],[-44,-138,26],[44,-142,27],[-20,-196,22],[24,-194,21],[-62,-170,16],[62,-175,15]].forEach(c=>{x.beginPath();x.arc(cx+c[0],gy+c[1],c[2],0,7);x.fill();});
+  x.strokeStyle='rgba(243,230,202,.55)'; x.lineWidth=3; [[-60,50],[0,66],[56,52],[-30,40],[32,36]].forEach(r=>{x.beginPath();x.moveTo(cx,gy);x.quadraticCurveTo(cx+r[0]*.3,gy+r[1]*.6,cx+r[0],gy+r[1]);x.stroke();});
+  x.fillStyle='rgba(30,26,18,.75)'; x.font="500 32px "+SAN; x.fillText('Ngoan ở đây cùng chị · 7 Ngày Trả Mình Trước',W/2,H-110);
   const url=cv.toDataURL('image/png');
   const a=document.createElement('a'); a.href=url; a.download='the-72-gio.png'; document.body.appendChild(a); a.click(); a.remove();
   const ov=document.createElement('div'); ov.className='c72ov'; ov.innerHTML=`<div class="c72box"><img src="${url}" alt="Thẻ 72 giờ"><p>Ảnh đã tải về. Nếu chưa thấy, chị <b>nhấn giữ vào ảnh</b> rồi chọn <b>Lưu ảnh</b>.</p><button class="btn primary" onclick="this.closest('.c72ov').remove()"><span>Xong</span></button></div>`; document.body.appendChild(ov);
