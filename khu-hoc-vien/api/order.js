@@ -8,7 +8,7 @@ const PRICE_SALE = 299000, PRICE_REGULAR = 399000;
 const SALE_END = new Date('2026-12-31T23:59:59+07:00').getTime();
 const BUMPS = {
   b1: { name: 'Bộ Giữ Lương Chủ 2027', price: 159000 },
-  b2: { name: 'Phiên 1-1 lập kế hoạch tài chính gia đình 2027', price: 999000 }
+  b2: { name: '60 phút 1-1 lập kế hoạch tài chính gia đình 2027', price: 999000 }
 };
 
 export default async function handler(req, res){
