@@ -19,7 +19,7 @@ export async function readAt(path){
     if(!blobs.length) return null;
     const r = await fetch(blobs[0].url, { cache: 'no-store' });
     if(!r.ok) return null;
-    return await r.json();
+    return normalizeContent(await r.json());
   }catch(e){ return null; }
 }
 export async function writeAt(path, data){
@@ -66,4 +66,27 @@ export function verify(token){
   const exp = crypto.createHmac('sha256', SECRET).update(b).digest('base64url');
   if(exp !== sig) return null;
   try{ const p = JSON.parse(Buffer.from(b, 'base64url').toString()); if(p.exp && Date.now() > p.exp) return null; return p; }catch(e){ return null; }
+}
+
+// 7 Ngày Trả Mình Trước: luôn có bài Ngày 0 (chào mừng + Money Root Check) đứng đầu; Ngày 1 không còn làm Money Root Check.
+const D0 = { id:'tmt-d0', title:'Ngày 0 · Chào mừng và chuẩn bị', videoUrl:'', duration:'', description:'Xem video chào mừng, rồi làm Money Root Check 8 câu ngay bên dưới. Làm xong biết ngay kiểu tiền của nhà mình.', materials:[] };
+const D3_DESC = 'Mở tài khoản Tiền nhà và đặt tên rõ ràng, để tiền kinh doanh không còn lẫn với tiền nhà. Tài khoản Tài sản mở ở Ngày 5.';
+const D1_DESC = 'Nhìn lại tháng 11: tiền nhà mình đã trả cho ai trước, ai sau, và tài sản đứng thứ mấy. Rồi ghi con số A: tháng 11 cả nhà chủ động để dành được bao nhiêu.';
+export function normalizeContent(c){
+  try{
+    const course = c && (c.courses || []).find(x => x.id === 'tra-minh-truoc');
+    if(!course) return c;
+    course.modules = course.modules || [];
+    if(!course.modules.length) course.modules.push({ id:'m1', title:'7 ngày', lessons:[] });
+    const all = course.modules.flatMap(m => m.lessons || []);
+    if(!all.some(l => l.id === 'tmt-d0' || /ng[àa]y\s*0(?!\d)|chào mừng/i.test(l.title || ''))){
+      const m0 = course.modules[0]; m0.lessons = [Object.assign({}, D0)].concat(m0.lessons || []);
+    }
+    all.forEach(l => {
+      const t = l.title || '', d = l.description || '';
+      if(/ng[àa]y\s*1(?!\d)/i.test(t) && /money root check/i.test(d)) l.description = D1_DESC;
+      if(/ng[àa]y\s*3(?!\d)/i.test(t) && /tài sản/i.test(d) && !/ngày 5/i.test(d)) l.description = D3_DESC;
+    });
+  }catch(e){}
+  return c;
 }
