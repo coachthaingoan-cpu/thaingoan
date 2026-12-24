@@ -3,6 +3,7 @@
 import { lc, pathFor, readAt, writeAt, listKind } from '../lib/store.js';
 import { sendEmail } from '../lib/email.js';
 import { sendPurchase } from '../lib/meta-capi.js';
+import { sheetRow } from '../lib/sheet.js';
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -60,6 +61,8 @@ export default async function handler(req, res){
      <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào Góc Trả Mình Trước</a></p><p>Chị vào Góc Trả Mình Trước tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
   try{ const c = await sendPurchase(order); order.capi = c.ok ? 'ok' : (c.skipped || c.error); await writeAt(pathFor('orders', order.code), order); }catch(e){}
+
+  try{ await sheetRow('7-ngay-da-thanh-toan', order, { trang_thai: 'Đã thanh toán', so_tien_nhan: (Number(order.paidAmount) || 0).toLocaleString('vi-VN'), mon_kem: (order.bumps || []).join(', ') }); }catch(e){}
 
   // báo cho chủ: có đơn mới đã thanh toán
   const owner = (process.env.OWNER_EMAIL || process.env.REPLY_TO || 'coachthaingoan@gmail.com').trim();
