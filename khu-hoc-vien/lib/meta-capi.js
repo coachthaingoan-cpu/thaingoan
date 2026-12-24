@@ -8,7 +8,7 @@ function normPhone(p){ let d = String(p || '').replace(/\D/g, ''); if(!d) return
 export async function sendPurchase(o){
   const token = (process.env.META_CAPI_TOKEN || '').trim();
   if(!token) return { skipped: 'no-token' };
-  const pixel = (process.env.META_PIXEL_ID || '1873158107039231').trim();
+  const pixel = (process.env.META_PIXEL_ID || '2207963839391469').trim();
   const ud = {};
   const email = String(o.email || '').trim().toLowerCase();
   if(email) ud.em = [sha(email)];

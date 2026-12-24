@@ -1,6 +1,6 @@
 /* ===== CẤU HÌNH CHUNG: chỉ sửa ở đây ===== */
 window.SITE = {
-  PIXEL_ID: '1873158107039231',                                   // Meta Pixel ID, điền khi chạy quảng cáo
+  PIXEL_ID: '2207963839391469',                                   // Meta Pixel ID, điền khi chạy quảng cáo
   PRODUCT: 'Bộ 7 Ngày Trả Mình Trước',
   PRICE_SALE: 299000,                              // giá ưu đãi
   PRICE_REGULAR: 399000,                           // giá thường, tự áp từ sau hạn
