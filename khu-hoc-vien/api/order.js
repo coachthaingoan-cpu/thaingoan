@@ -31,6 +31,9 @@ export default async function handler(req, res){
     courseId: COURSE_ID, price, amount,
     bump_ids: bumpIds, bumps: bumpIds.map(id => BUMPS[id].name),
     utm: (body.utm && typeof body.utm === 'object') ? body.utm : {},
+    fbp: String(body.fbp || '').slice(0, 120), fbc: String(body.fbc || '').slice(0, 200),
+    ip: String((req.headers['x-forwarded-for'] || '').split(',')[0] || '').trim().slice(0, 60),
+    ua: String(req.headers['user-agent'] || '').slice(0, 300),
     status: 'pending', got: 0, createdAt: Date.now()
   };
   await writeAt(pathFor('orders', code), order);

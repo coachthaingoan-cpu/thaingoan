@@ -52,7 +52,7 @@ const EMAILS = {
     'Cảm ơn chị đã đi cùng Ngoan trọn 7 ngày.' ] },
 };
 
-const SIGN = ['Thân mến,', 'Thái Ngoan - Coach tài chính gia đình cho nữ chủ doanh'];
+const SIGN = ['Thân mến,', 'Thái Ngoan - Coach tài chính gia đình cho nữ chủ kinh doanh'];
 const FOOT = [
   'Những con số và câu chuyện trong thư là trải nghiệm của riêng Ngoan hoặc của từng người tham gia, không phải lời hứa chị sẽ có kết quả giống vậy.',
   'Nội dung trong thư là chia sẻ cá nhân, không phải tư vấn tài chính, pháp lý hay tâm lý. Ngoan không giới thiệu sản phẩm đầu tư và không hứa lợi suất.',
