@@ -12,7 +12,7 @@ const BASE = 'https://hoc.binhantaichinh.com';
 
 const EMAILS = {
   1: { subject: 'Ngày 1: tài sản nhà mình đang đứng thứ mấy?', preview: 'Tiền về, ai được trả trước, và ai luôn đứng cuối hàng.', body: [
-    'Tháng 11 vừa rồi, tiền về, ai được trả trước?',
+    'Tháng vừa qua, tiền về, ai được trả trước?',
     'Nhà cung cấp, nhân viên, mặt bằng, tiền chợ, học phí của con, biếu bố mẹ. Ai cũng có phần. Còn phần để dành cho nhà mình, nếu có, thường đứng ở cuối hàng.',
     'Không phải vì chị không muốn để dành. Mà vì chưa ai xếp lại hàng người nhận tiền đó. Hai nhà cùng có một số tiền về như nhau, chỉ khác nhau ở thứ tự trả, một năm sau đã chênh nhau rất xa.',
     'Bài hôm nay giúp chị nhìn thấy hàng người nhận tiền đó của nhà mình. Mọi thứ của 6 ngày sau đều bắt đầu từ đây.',

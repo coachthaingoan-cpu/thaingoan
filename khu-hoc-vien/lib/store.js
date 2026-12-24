@@ -71,7 +71,12 @@ export function verify(token){
 // 7 Ngày Trả Mình Trước: luôn có bài Ngày 0 (chào mừng + Money Root Check) đứng đầu; Ngày 1 không còn làm Money Root Check.
 const D0 = { id:'tmt-d0', title:'Ngày 0 · Chào mừng và chuẩn bị', videoUrl:'', duration:'', description:'Xem video chào mừng, rồi làm Money Root Check 8 câu ngay bên dưới. Làm xong biết ngay kiểu tiền của nhà mình.', materials:[] };
 const D3_DESC = 'Mở tài khoản Tiền nhà và đặt tên rõ ràng, để tiền kinh doanh không còn lẫn với tiền nhà. Tài khoản Tài sản mở ở Ngày 5.';
-const D1_DESC = 'Nhìn lại tháng 11: tiền nhà mình đã trả cho ai trước, ai sau, và tài sản đứng thứ mấy. Rồi ghi con số A: tháng 11 cả nhà chủ động để dành được bao nhiêu.';
+const D1_DESC = 'Nhìn lại tháng vừa qua: tiền nhà mình đã trả cho ai trước, ai sau, và tài sản đứng thứ mấy. Rồi ghi tiền để dành tháng vừa qua (A): cả nhà chủ động để dành được bao nhiêu.';
+// Bỏ tên tháng cố định và cách gọi trơn "số A, số B" trong mọi chữ của khoá 7 ngày.
+function fixWords(x){ if(typeof x !== 'string') return x; return x
+  .replace(/[Tt]háng 11 vừa rồi/g, m => m[0] + 'háng vừa qua').replace(/tháng 11/g, 'tháng vừa qua').replace(/Tháng 11/g, 'Tháng vừa qua')
+  .replace(/[Cc]on số A(?![\w(])/g, 'tiền để dành tháng vừa qua (A)').replace(/[Cc]on số B(?![\w(])/g, 'tiền trả mình trước (B)')
+  .replace(/\b[Ss]ố A(?![\w(])/g, 'tiền để dành tháng vừa qua (A)').replace(/\b[Ss]ố B(?![\w(])/g, 'tiền trả mình trước (B)'); }
 export function normalizeContent(c){
   try{
     if(c){ c.settings = c.settings || {};
@@ -92,6 +97,7 @@ export function normalizeContent(c){
       if(!l.videoUrl && /ng[àa]y\s*1(?!\d)/i.test(t)) l.videoUrl = VID.d1;
       for(let n = 2; n <= 7; n++){ if(!l.videoUrl && new RegExp('ng[àa]y\\s*' + n + '(?!\\d)', 'i').test(t)) l.videoUrl = VID['d' + n]; }
     });
+    all.forEach(l => { l.description = fixWords(l.description); l.title = fixWords(l.title); (l.materials || []).forEach(m => { if(m) { m.title = fixWords(m.title); m.label = fixWords(m.label); } }); });
     all.forEach(l => {
       const t = l.title || '', d = l.description || '';
       if(/ng[àa]y\s*1(?!\d)/i.test(t) && /money root check/i.test(d)) l.description = D1_DESC;

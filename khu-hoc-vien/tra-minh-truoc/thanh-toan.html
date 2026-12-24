@@ -166,11 +166,11 @@ main.wrap{width:min(1080px,100% - 36px)}
       </ul>
       <details class="more"><summary>Xem chi tiết từng ngày</summary><ol start="0">
         <li><b>Chào mừng:</b> làm Money Root Check 8 câu, biết nhà mình đang quyết tiền theo kiểu nào.</li>
-        <li><b>Người đứng cuối hàng:</b> nhìn lại tháng 11 tiền đã trả cho ai trước, ghi con số A.</li>
+        <li><b>Người đứng cuối hàng:</b> nhìn lại tháng vừa qua tiền đã trả cho ai trước, ghi tiền để dành tháng vừa qua (A).</li>
         <li><b>Giọng nói cũ về tiền:</b> gọi tên câu nói đang quyết tiền thay chị, tải thẻ 72 giờ làm màn hình khoá.</li>
         <li><b>Hai túi tiền:</b> mở tài khoản Tiền nhà, tách khỏi tài khoản kinh doanh.</li>
         <li><b>Lương chủ:</b> phiếu tự tính lương chủ theo lãi bình quân, cài lệnh 1. Ngoan xem con số của chị.</li>
-        <li><b>Trả mình trước:</b> ra con số B, mở tài khoản Tài sản, cài lệnh 2.</li>
+        <li><b>Trả mình trước:</b> tính tiền trả mình trước mỗi tháng (B), mở tài khoản Tài sản, cài lệnh 2.</li>
         <li><b>Họp tiền 30 phút:</b> lên lịch, mời anh bằng câu mẫu, ghi lại kết quả.</li>
         <li><b>Bản đồ tiền:</b> phiếu tự gom số cả 7 ngày, ra con số một năm, làm lại Money Root Check để so.</li>
       </ol><p class="small muted" style="margin:8px 0 0">Mỗi ngày khoảng 10 phút. Phiếu làm ngay trong trang học, có hướng dẫn dưới từng ô.</p></details>
@@ -281,7 +281,7 @@ const CONFIG = {
     { id: 'b1', forWho: 'Dành cho chị buôn bán lúc nhiều lúc ít', head: 'Có, tôi muốn giữ được lương chủ cả năm 2027, kể cả tháng khó', name: 'Bộ Giữ Lương Chủ 2027', price: 159000, compare: 795000,
       img: 'bump-giu-luong-chu.jpg',
       desc: 'Những tháng khó là lúc lương chủ hay bị rút lại đầu tiên. <b>Bộ này cho chị cách xử lý từng tình huống trong 5 phút, và một bảng báo ngay tháng nào lệnh chưa chạy.</b>',
-      more: '<p><b>Sổ tay "Tháng khó vẫn giữ lương chủ"</b> (PDF, in ra được). 12 tình huống người kinh doanh hay vỡ lương chủ, mỗi tình huống 1 trang làm theo:</p><ul><li>Tháng nhập hàng lớn, tiền dồn vào lô hàng</li><li>Tháng Tết: thưởng nhân viên, trả nhà cung cấp, về quê</li><li>Khách nợ chưa trả, tiền về chậm</li><li>Tháng lãi ít</li><li>Người quen hỏi vay, ngại từ chối</li><li>Chồng cần tiền gấp, bố mẹ hai bên có việc</li><li>Lệnh không chạy vì tài khoản không đủ tiền</li><li>Tháng được nhiều: có nên tăng lương chủ không</li><li>…và 4 tình huống nữa</li></ul><p><b>Bảng "Giữ nhịp 12 tháng 2027"</b> (bảng tính, mở bằng Google Sheets hoặc Excel). Mỗi tháng chị ghi lương chủ, số B. Bảng tự cộng tài sản dồn lại, tháng nào lệnh chưa chạy thì tô đỏ.</p>' },
+      more: '<p><b>Sổ tay "Tháng khó vẫn giữ lương chủ"</b> (PDF, in ra được). 12 tình huống người kinh doanh hay vỡ lương chủ, mỗi tình huống 1 trang làm theo:</p><ul><li>Tháng nhập hàng lớn, tiền dồn vào lô hàng</li><li>Tháng Tết: thưởng nhân viên, trả nhà cung cấp, về quê</li><li>Khách nợ chưa trả, tiền về chậm</li><li>Tháng lãi ít</li><li>Người quen hỏi vay, ngại từ chối</li><li>Chồng cần tiền gấp, bố mẹ hai bên có việc</li><li>Lệnh không chạy vì tài khoản không đủ tiền</li><li>Tháng được nhiều: có nên tăng lương chủ không</li><li>…và 4 tình huống nữa</li></ul><p><b>Bảng "Giữ nhịp 12 tháng 2027"</b> (bảng tính, mở bằng Google Sheets hoặc Excel). Mỗi tháng chị ghi lương chủ và tiền trả mình trước (B). Bảng tự cộng tài sản dồn lại, tháng nào lệnh chưa chạy thì tô đỏ.</p>' },
     { id: 'b2', forWho: 'Dành cho chị đã có lương chủ, muốn biết lương chủ sẽ được dùng thế nào cho bình an và hiệu quả trong gia đình mình', head: 'Có, tôi muốn cùng Ngoan lập kế hoạch tài chính gia đình năm 2027', name: '60 phút 1-1 lập kế hoạch tài chính gia đình 2027', price: 999000, compare: 5555000, tag: 'Chỉ có ở trang này',
       img: 'bump-ke-hoach-2027.jpg',
       desc: 'Có lương chủ rồi, bước tiếp theo là cho số tiền đó một kế hoạch cả năm. <b>60 phút riêng với Ngoan, trên con số thật của nhà mình. Sau buổi, chị có:</b><ul style="margin:8px 0 0;padding-left:20px"><li><b>Ngân sách 2027</b> cho cả nhà: thu, chi thiết yếu, chi cho bản thân, các khoản lớn như Tết, học phí.</li><li><b>Mục tiêu tài chính 2027</b> rõ ràng: mỗi mục tiêu có số tiền, có hạn, có thứ tự.</li><li><b>Kế hoạch phân bổ thu nhập và tài sản</b> từng tháng để đạt mục tiêu.</li><li><b>Cách tự lập kế hoạch</b> cho những năm sau.</li></ul>',

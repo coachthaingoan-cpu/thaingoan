@@ -142,7 +142,7 @@
   .hw .hwrow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap} .hw .hws{font-size:12.5px;color:var(--w30);font-weight:600}
   .rwp{margin-top:18px;padding:18px 20px;border-radius:12px;background:rgba(217,178,106,0.08);border:1px solid rgba(217,178,106,0.35)} .rwp b.t{display:block;color:var(--gold,#D9B26A);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px} .rwp p{color:var(--w80);font-size:14.5px;line-height:1.6;margin:0 0 10px} .rwp .btn{display:inline-flex;text-decoration:none} .rwp small{display:block;color:var(--w60,#9aa);font-size:12px;margin-top:10px}
   .hwfb{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(87,201,139,0.08);border:1px solid rgba(87,201,139,0.3)} .hwfb b{color:var(--green);font-size:12px;letter-spacing:.1em;text-transform:uppercase} .hwfb div{color:var(--w80);white-space:pre-wrap;margin-top:6px;font-size:14.5px}
-  .hwf{margin-top:14px} .hwf label{display:block;font-size:13px;font-weight:700;color:var(--w80);margin-bottom:6px}
+  .hwf{margin-top:14px} .hwf.miss input,.hwf.miss select,.hwf.miss textarea,.hwf.miss .mrq{border-color:#e5484d!important;box-shadow:0 0 0 1px #e5484d} .hwf.miss>label{color:#ff8a8d} .hwf label{display:block;font-size:13px;font-weight:700;color:var(--w80);margin-bottom:6px}
   .hwf input[type=text],.hwf input[type=date],.hwf select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--w);font:inherit;font-size:14.5px}
   .hwf input:focus,.hwf select:focus{outline:none;border-color:var(--or)} .hwf textarea{min-height:90px}
   .hwf .calc{padding:11px 13px;border-radius:10px;background:var(--or-dim);color:var(--or-soft);font-weight:700;font-size:15px}
@@ -378,14 +378,14 @@ const MRRES={"Reactive": {"plain": "Tiền đang quyết thay chị", "who": "Ti
 const HANG_CHIPS=['Nhà cung cấp, nhập hàng','Lương nhân viên','Tiền mặt bằng','Điện nước, phần mềm, quảng cáo','Trả nợ, trả góp','Chi nhà, đi chợ','Học phí, học thêm của con','Biếu bố mẹ hai bên','Đám cưới, đám giỗ, quà cáp','Người quen hỏi vay','Mua sắm, du lịch','Tài sản (để dành có chủ đích)'];
 const CU_CHIPS=['Lời bao nhiêu phải quay lại nhập hàng chứ.','Phải lo cho bố mẹ, con cái trước đã.','Có tiền mà không mua thì phí.','Người ta hỏi vay, không cho thì mất lòng.','Chưa đủ đâu, phải làm thêm nữa.'];
 const FORMS={
- 'tmt-d0':{guide:['Xem video chào mừng ở trên (khoảng 6 phút). Không xem kịp cũng không sao, làm theo hướng dẫn dưới từng ô là đủ.'],after:'Chuẩn bị cho Ngày 1: nhớ lại tháng 11, tiền về rồi đã đi đâu. Có sao kê thì tốt, không có thì nhớ đại khái là được.',fields:[
+ 'tmt-d0':{guide:['Xem video chào mừng ở trên (khoảng 6 phút). Không xem kịp cũng không sao, làm theo hướng dẫn dưới từng ô là đủ.'],after:'Chuẩn bị cho Ngày 1: nhớ lại tháng vừa qua, tiền về rồi đã đi đâu. Có sao kê thì tốt, không có thì nhớ đại khái là được.',fields:[
   {k:'kieu',l:'Money Root Check · 8 câu',t:'quiz',h:'Chọn câu <b>đúng với nhà mình hôm nay</b>, không chọn câu mình muốn. Trả lời đủ 8 câu là kết quả hiện ngay: <b>Reactive</b>, <b>Tangled</b> hay <b>Rooted</b>. Ngày 7 chị làm lại 8 câu này để so.'}]},
  'tmt-d1':{fields:[
-  {k:'hang',l:'Tháng 11, ai được trả trước? (bấm gợi ý theo thứ tự)',t:'area',chips:HANG_CHIPS,num:true,ph:'1. Nhà cung cấp, nhập hàng\n2. Lương nhân viên\n3. …',h:'Nhớ lại tháng 11: mỗi lần tiền về, chị đã trả cho ai trước, ai sau. Có sao kê thì mở ra, không có thì nhớ đại khái. Bấm các ô gợi ý <b>theo đúng thứ tự chị đã trả</b>, ô nào bấm trước sẽ đứng trước. Thiếu thì gõ thêm, bấm nhầm thì xoá trong ô.'},
+  {k:'hang',l:'Tháng vừa qua, ai được trả trước? (bấm gợi ý theo thứ tự)',t:'area',chips:HANG_CHIPS,num:true,ph:'1. Nhà cung cấp, nhập hàng\n2. Lương nhân viên\n3. …',h:'Nhớ lại tháng vừa qua: mỗi lần tiền về, chị đã trả cho ai trước, ai sau. Có sao kê thì mở ra, không có thì nhớ đại khái. Bấm các ô gợi ý <b>theo đúng thứ tự chị đã trả</b>, ô nào bấm trước sẽ đứng trước. Thiếu thì gõ thêm, bấm nhầm thì xoá trong ô.'},
   {k:'vitri',l:'Tài sản đứng thứ mấy trong hàng?',t:'text',ph:'VD: thứ 12, cuối cùng / không có trong hàng',h:'Nhìn lại danh sách vừa bấm: <b>Tài sản</b> (tiền để dành có chủ đích) đứng thứ mấy? Không có trong hàng thì ghi "không có".'},
-  {k:'A',l:'Con số A: tháng 11 cả nhà chủ động để dành (triệu)',t:'num',ph:'Không có thì ghi 0',h:'Chỉ tính tiền đã chuyển đi để dành có chủ đích: sổ tiết kiệm, tài khoản riêng, vàng mua theo kế hoạch. Không tính tiền còn dư trong tài khoản. Không có thì ghi 0.'}]},
+  {k:'A',l:'Tiền để dành tháng vừa qua (A): cả nhà chủ động để dành bao nhiêu (triệu)',t:'num',ph:'Không có thì ghi 0',h:'Chỉ tính tiền đã chuyển đi để dành có chủ đích: sổ tiết kiệm, tài khoản riêng, vàng mua theo kế hoạch. Không tính tiền còn dư trong tài khoản. Không có thì ghi 0.'}]},
  'tmt-d2':{fields:[
-  {k:'cu',l:'Câu nói cũ về tiền của chị (bấm gợi ý hoặc tự gõ)',t:'text',chips:CU_CHIPS,ph:'VD: Lời bao nhiêu phải quay lại nhập hàng chứ',h:'Đọc 5 câu bên dưới, bấm câu nghe <b>rõ nhất trong đầu chị</b>, hoặc tự gõ câu của chị. Thấy câu nào cũng đúng thì chọn câu làm chị tốn tiền nhất trong tháng 11.'},
+  {k:'cu',l:'Câu nói cũ về tiền của chị (bấm gợi ý hoặc tự gõ)',t:'text',chips:CU_CHIPS,ph:'VD: Lời bao nhiêu phải quay lại nhập hàng chứ',h:'Đọc 5 câu bên dưới, bấm câu nghe <b>rõ nhất trong đầu chị</b>, hoặc tự gõ câu của chị. Thấy câu nào cũng đúng thì chọn câu làm chị tốn tiền nhất trong tháng vừa qua.'},
   {k:'moi',l:'Câu mới chị chọn thay vào',t:'text',ph:'Viết bằng lời của chị',h:'Viết bằng lời của chị. Ví dụ câu cũ "Lời bao nhiêu phải quay lại nhập hàng chứ", câu mới "Giữ lại có tỷ lệ, phần còn lại trả cho nhà mình trước".'},
   {k:'card',t:'card72'},
   {k:'the',l:'Đã cài thẻ 72 giờ làm màn hình khoá',t:'select',o:YN,h:'Bấm nút <b>Tải thẻ 72 giờ</b> ở trên, thẻ có sẵn câu mới của chị. <b>iPhone</b>: mở Ảnh, chọn thẻ, bấm Chia sẻ, chọn Dùng làm hình nền. <b>Android</b>: mở Ảnh, chọn thẻ, bấm ⋮, chọn Đặt làm hình nền, Màn hình khoá. Để thẻ trong 7 ngày. Luật: khoản nào trên 50 triệu, chờ 72 giờ rồi mới quyết.'}]},
@@ -393,9 +393,9 @@ const FORMS={
   {k:'tkkd',l:'Tài khoản Kinh doanh (ngân hàng, 4 số cuối)',t:'text',ph:'VD: Ngân hàng A ···1234',h:'Là tài khoản chị đang dùng chung lâu nay. Từ giờ gọi là <b>Kinh doanh</b>: tiền bán hàng về đây, tiền hàng và lương nhân viên đi từ đây.'},
   {k:'tknha',l:'Tài khoản Tiền nhà vừa mở (ngân hàng, 4 số cuối)',t:'text',ph:'VD: Ngân hàng A ···5678',h:'Mở app ngân hàng, tìm mục mở thêm tài khoản (tài khoản phụ, tài khoản số, tài khoản thanh toán thứ hai, hay "túi"). Tạo <b>một</b> tài khoản, đặt tên hiển thị là <b>Tiền nhà</b>: chỗ nhận lương chủ từ Ngày 4. App không tạo được thì lấy một tài khoản cũ ít dùng ở ngân hàng khác. Hôm nay chưa kịp thì mở trước Ngày 4 là được.'}]},
  'tmt-d4':{after:'Trước khi nộp, kiểm 3 lỗi hay gặp: đặt lương bằng tháng tốt nhất, giữ lại 0%, chọn ngày lương trước ngày tiền về. Nộp xong Ngoan xem con số lương chủ và chữa ngay dưới bài.',fields:[
-  {k:'ln1',l:'Lợi nhuận (hoặc tiền về tay) tháng 9 (triệu)',t:'num',h:'Lợi nhuận của việc kinh doanh. Chưa biết lợi nhuận thì ghi số tiền đã về tay chị tháng đó. Số tròn, đơn vị triệu.'},
-  {k:'ln2',l:'Tháng 10 (triệu)',t:'num'},
-  {k:'ln3',l:'Tháng 11 (triệu)',t:'num'},
+  {k:'ln1',l:'Lợi nhuận (hoặc tiền về tay) tháng vừa qua (triệu)',t:'num',h:'Lợi nhuận của việc kinh doanh. Chưa biết lợi nhuận thì ghi số tiền đã về tay chị tháng đó. Số tròn, đơn vị triệu.'},
+  {k:'ln2',l:'Tháng trước đó (triệu)',t:'num'},
+  {k:'ln3',l:'Tháng trước nữa (triệu)',t:'num'},
   {k:'bq',l:'Bình quân 3 tháng',t:'calc',f:d=>avg([d.ln1,d.ln2,d.ln3]),h:'Phiếu tự tính. Ví dụ 90, 60, 90 thì bình quân 80.'},
   {k:'tl',l:'Tỷ lệ giữ lại cho dự phòng và tái đầu tư (%)',t:'num',ph:'Chưa biết thì ghi 30',h:'Chưa biết thì ghi 30. Chưa có quỹ dự phòng thì giữ lại nhiều hơn một chút, 2 đến 3 tháng sau nâng lương dần.'},
   {k:'giu',l:'Phần giữ lại',t:'calc',f:d=>mul(d.bq,d.tl)},
@@ -404,23 +404,24 @@ const FORMS={
   {k:'lenh1',l:'Lệnh 1 (Kinh doanh → Tiền nhà) đã cài',t:'select',o:YN,h:'Trên app, tìm mục chuyển tiền định kỳ (lệnh tự động, hẹn giờ chuyển). Từ <b>Kinh doanh</b> sang <b>Tiền nhà</b>, số tiền bằng lương chủ, lặp lại hằng tháng vào ngày lương về.'}]},
  'tmt-d5':{fields:[
   {k:'luong',l:'Lương chủ (từ Ngày 4, triệu)',t:'num',from:['tmt-d4','luong'],h:'Phiếu tự lấy từ Ngày 4. Chưa nộp Ngày 4 thì gõ vào.'},
-  {k:'khac',l:'Các khoản đã chắc chắn: chồng góp đều, nguồn thu khác (triệu)',t:'num',ph:'Khoản chưa chắc thì đừng ghi',h:'Chỉ cộng khoản về túi Tiền nhà đều đặn mỗi tháng: phần chồng góp đều, nguồn thu khác có định kỳ. Khoản nào chưa chắc thì đừng ghi.'},
+  {k:'khac',l:'Các khoản đã chắc chắn: chồng góp đều, nguồn thu khác (triệu)',t:'num',ph:'Không có thì ghi 0',h:'Chỉ cộng khoản về túi Tiền nhà đều đặn mỗi tháng: phần chồng góp đều, nguồn thu khác có định kỳ. Khoản nào chưa chắc thì không cộng. Không có khoản nào thì ghi 0.'},
   {k:'thu',l:'Nguồn thu',t:'calc',f:d=>add(d.luong,d.khac)},
   {k:'tl',l:'Tỷ lệ trả mình trước (%)',t:'num',ph:'Mốc 20%. Bắt đầu 5 hoặc 10% cũng được',h:'Mốc là 20%. Thấy nhiều thì bắt đầu 5 hoặc 10%. Quan trọng là lệnh chạy đều, không phải con số to. 20% là tỷ lệ chuyển vào tài sản, không phải lợi suất.'},
-  {k:'tmt',l:'Số B: trả mình trước mỗi tháng',t:'calc',f:d=>mul(d.thu,d.tl),h:'Phiếu tự tính: số tiền tự chuyển vào tài sản mỗi tháng. Ngày 7 mình so B với A.'},
+  {k:'tmt',l:'Tiền trả mình trước mỗi tháng (B)',t:'calc',f:d=>mul(d.thu,d.tl),h:'Phiếu tự tính: số tiền tự chuyển vào tài sản mỗi tháng. Ngày 7 mình so tiền trả mình trước (B) với tiền để dành tháng vừa qua (A).'},
   {k:'conlai',l:'Còn lại cho chi tiêu',t:'calc',f:d=>sub(d.thu,d.tmt)},
   {k:'ty',l:'Chi thiết yếu mỗi tháng, ước (triệu)',t:'num',h:'Ăn uống, điện nước, học của con, xăng xe… ước số tròn.'},
   {k:'du',l:'Đủ chi thiết yếu?',t:'calc',f:d=>(isNum(d.conlai)&&isNum(d.ty))?(n(d.conlai)>=n(d.ty)?'Đủ':'Thiếu '+fmtN(n(d.ty)-n(d.conlai))+' triệu, ghi lại, đừng sửa số'):'',h:'Thiếu thì xem lại chi thiết yếu, hoặc giữ tỷ lệ thấp và ghi lại phần thiếu. Đừng sửa số cho đẹp.'},
+  {k:'hth',l:'Chi tận hưởng mỗi tháng',t:'calc',f:d=>(isNum(d.conlai)&&isNum(d.ty)&&n(d.conlai)>n(d.ty))?sub(d.conlai,d.ty):'',h:'Phiếu tự tính: còn lại cho chi tiêu trừ chi thiết yếu. Đây là phần để cả nhà tận hưởng cuộc sống: đi chơi, ăn ngoài, quà cho mình, mà không thấy có lỗi.'},
   {k:'tkts',l:'Tài khoản Tài sản vừa mở (ngân hàng, 4 số cuối)',t:'text',ph:'Chỉ ghi 4 số cuối',h:'Trên app, mở thêm một tài khoản (tài khoản phụ, tài khoản số, hay "túi"), đặt tên hiển thị là <b>Tài sản</b>. Tiền vào đây là để lại cho chị và cả nhà về sau, không dùng để chi tiêu.'},
-  {k:'lenh2',l:'Lệnh 2 (Tiền nhà → Tài sản) đã cài',t:'select',o:YN,h:'Cài lệnh chuyển định kỳ từ <b>Tiền nhà</b> sang <b>Tài sản</b>, số tiền bằng con số B, chạy cùng ngày với lệnh 1.'}]},
+  {k:'lenh2',l:'Lệnh 2 (Tiền nhà → Tài sản) đã cài',t:'select',o:YN,h:'Cài lệnh chuyển định kỳ từ <b>Tiền nhà</b> sang <b>Tài sản</b>, số tiền bằng tiền trả mình trước (B), chạy cùng ngày với lệnh 1.'}]},
  'tmt-d6':{fields:[
   {k:'ngayhop',l:'Ngày giờ họp tiền chị chọn',t:'text',ph:'VD: 20h Chủ nhật 27/12',h:'Chọn ngày giờ họp tiền đầu tiên với anh, 30 phút. Ghi vào lịch điện thoại, đặt nhắc lặp lại mỗi tháng.'},
   {k:'loimoi',l:'Câu mời của chị (sửa theo giọng mình)',t:'area',def:'Anh ơi, em vừa đặt lương cho em và để riêng một phần cho tài sản nhà mình. Tối Chủ nhật mình ngồi 30 phút xem con số cùng em nhé?',h:'Đã có sẵn câu mẫu, chị sửa theo giọng mình. Nói ngắn, có con số, không trách.'},
   {k:'damoi',l:'Chị đã mời anh chưa?',t:'select',o:['Đã mời','Chưa mời được'],h:'Mời ngay hôm nay: nói trực tiếp, hoặc bấm "Chép câu mời" rồi nhắn tin nếu ngại nói thẳng.'},
   {k:'ketqua',l:'Anh trả lời thế nào?',t:'select',o:['Đồng ý, đã họp xong','Đồng ý, đã hẹn ngày họp','Chưa sẵn sàng, để lần sau','Chưa mời được'],h:'Cuối ngày quay lại chọn.'},
-  {k:'hop',l:'Nếu đã họp: hai vợ chồng thống nhất gì? Ngày họp tháng sau?',t:'area',ph:'VD: anh đồng ý lương chủ 56, trả mình trước 14. Họp lại Chủ nhật đầu tháng 2.',h:'Buổi họp chỉ 3 câu: <b>1.</b> Tháng qua tiền nhà mình đi đâu? (mở phiếu Ngày 1) <b>2.</b> Từ tháng này nhà mình làm gì? (lương chủ, số B, ngày lệnh chạy) <b>3.</b> Khoản lớn thì quyết sao? (trên 50 triệu chờ 72 giờ, rồi đưa vào buổi họp). Cuối buổi chốt ngày họp tháng sau.'},
-  {k:'lamsau',l:'Nếu chưa thành công: ghi lại để làm sau (vì sao, khi nào mời lại)',t:'area',ph:'VD: anh bận cuối năm. Mời lại sau Tết, nhắn tin trước 1 ngày.',h:'Không sao hết, nhiều anh ngồi vào ở lần mời thứ hai, thứ ba. Ngoan đọc và gợi ý cách mời lại.'}]},
- 'tmt-d7':{map:true,guide:['Bản đồ bên dưới <b>tự gom số</b> từ phiếu các ngày trước. Ô nào "chưa có" thì mở lại ngày đó và nộp phiếu. Chênh lệch một năm = (B − A) × 12: số chuyển thêm vào tài sản mỗi năm, chưa tính lãi hay lợi suất.'],fields:[
+  {k:'hop',opt:1,l:'Nếu đã họp: hai vợ chồng thống nhất gì? Ngày họp tháng sau?',t:'area',ph:'VD: anh đồng ý lương chủ 56, trả mình trước 14. Họp lại Chủ nhật đầu tháng 2.',h:'Buổi họp chỉ 3 câu: <b>1.</b> Tháng qua tiền nhà mình đi đâu? (mở phiếu Ngày 1) <b>2.</b> Từ tháng này nhà mình làm gì? (lương chủ, tiền trả mình trước, ngày lệnh chạy) <b>3.</b> Khoản lớn thì quyết sao? (trên 50 triệu chờ 72 giờ, rồi đưa vào buổi họp). Cuối buổi chốt ngày họp tháng sau.'},
+  {k:'lamsau',opt:1,l:'Nếu chưa thành công: ghi lại để làm sau (vì sao, khi nào mời lại)',t:'area',ph:'VD: anh bận cuối năm. Mời lại sau Tết, nhắn tin trước 1 ngày.',h:'Không sao hết, nhiều anh ngồi vào ở lần mời thứ hai, thứ ba. Ngoan đọc và gợi ý cách mời lại.'}]},
+ 'tmt-d7':{map:true,guide:['Bản đồ bên dưới <b>tự gom số</b> từ phiếu các ngày trước. Ô nào "chưa có" thì mở lại ngày đó và nộp phiếu. Chênh lệch một năm = (tiền trả mình trước (B) − tiền để dành tháng vừa qua (A)) × 12: số chuyển thêm vào tài sản mỗi năm, chưa tính lãi hay lợi suất.'],fields:[
   {k:'kieumoi',l:'Làm lại Money Root Check · 8 câu',t:'quiz',h:'Trả lời như hôm nay, không nhìn lại kết quả Ngày 0. Xong 8 câu, phiếu tự so với Ngày 0.'},
   {k:'kyluong',l:'Kỳ lương đầu tiên tự chạy vào ngày',t:'date',h:'Ngày lệnh 1 và lệnh 2 chạy lần đầu. Sau kỳ lương đó, chị làm lại Check thêm một lần nữa.'}]}
 };
@@ -446,12 +447,12 @@ function recalc(lid){ const F=FORMS[fkey(lid)]; if(!F) return; const d=formVals(
 function mapRows(cur){
   const d0=hwData('tmt-d0'), d1=hwData('tmt-d1'), d2=hwData('tmt-d2'), d3=hwData('tmt-d3'), d4=hwData('tmt-d4'), d5=hwData('tmt-d5'), d6=hwData('tmt-d6');
   const chenh=(isNum(d5.tmt)&&isNum(d1.A))?fmtN((n(d5.tmt)-n(d1.A))*12)+' triệu':'';
-  return [['Kiểu ban đầu','Ngày 0',d0.kieu||d1.kieu],['Tài sản đứng thứ mấy','Ngày 1',d1.vitri],['A, tháng 11 vào tài sản','Ngày 1',isNum(d1.A)?d1.A+' triệu':''],['Câu nói mới','Ngày 2',d2.moi],['3 tài khoản: Kinh doanh, Tiền nhà, Tài sản','Ngày 3, 5',[d3.tkkd,d3.tknha,d5.tkts||d3.tkts].filter(Boolean).join(' · ')],['Lương chủ, ngày lương về','Ngày 4',d4.luong?(d4.luong+' triệu'+(d4.ngay?', ngày '+d4.ngay:'')):''],['Số B: trả mình trước mỗi tháng','Ngày 5',d5.tmt?d5.tmt+' triệu':''],['Họp tiền với anh','Ngày 6',[d6.ngayhop,d6.ketqua].filter(Boolean).join(' · ')],['Chênh lệch một năm = (B − A) × 12','Tự tính',chenh]];
+  return [['Kiểu ban đầu','Ngày 0',d0.kieu||d1.kieu],['Tài sản đứng thứ mấy','Ngày 1',d1.vitri],['Tiền để dành tháng vừa qua (A)','Ngày 1',isNum(d1.A)?d1.A+' triệu':''],['Câu nói mới','Ngày 2',d2.moi],['3 tài khoản: Kinh doanh, Tiền nhà, Tài sản','Ngày 3, 5',[d3.tkkd,d3.tknha,d5.tkts||d3.tkts].filter(Boolean).join(' · ')],['Lương chủ, ngày lương về','Ngày 4',d4.luong?(d4.luong+' triệu'+(d4.ngay?', ngày '+d4.ngay:'')):''],['Tiền trả mình trước mỗi tháng (B)','Ngày 5',d5.tmt?d5.tmt+' triệu':''],['Họp tiền với anh','Ngày 6',[d6.ngayhop,d6.ketqua].filter(Boolean).join(' · ')],['Chênh lệch một năm = (B − A) × 12','Tự tính',chenh]];
 }
 function renderBig(){ const el=document.getElementById('hwBig'); if(!el) return; const A=hwData('tmt-d1').A, B=hwData('tmt-d5').tmt;
-  if(!isNum(A)||!isNum(B)){ el.innerHTML=`<div class="bigl">Chênh lệch một năm = (B − A) × 12</div><div class="bigs">Cần con số A (Ngày 1) và con số B (Ngày 5). Chị mở lại ngày còn thiếu và nộp phiếu nhé.</div>`; return; }
+  if(!isNum(A)||!isNum(B)){ el.innerHTML=`<div class="bigl">Chênh lệch một năm = (tiền trả mình trước (B) − tiền để dành tháng vừa qua (A)) × 12</div><div class="bigs">Cần tiền để dành tháng vừa qua (A) ở Ngày 1 và tiền trả mình trước (B) ở Ngày 5. Chị mở lại ngày còn thiếu và nộp phiếu nhé.</div>`; return; }
   const d=(n(B)-n(A))*12;
-  el.innerHTML=`<div class="bigl">Chênh lệch một năm = (B − A) × 12</div><div class="bign">${d>0?'+':''}${fmtN(d)} triệu</div><div class="bigs">Trước đây mỗi tháng nhà mình chủ động để dành <b>${fmtN(n(A))} triệu</b> (A). Từ tháng này lệnh tự chuyển <b>${fmtN(n(B))} triệu</b> (B) vào tài sản. (${fmtN(n(B))} − ${fmtN(n(A))}) × 12 = <b>${fmtN(d)} triệu</b> mỗi năm.</div>${d>0?`<div class="bigc">🎉 Chúc mừng chị! Không kiếm thêm một đồng, chỉ đổi thứ tự, mỗi năm nhà mình chuyển thêm ${fmtN(d)} triệu vào tài sản.</div>`:`<div class="bigs" style="margin-top:8px">B chưa lớn hơn A cũng không sao. Giữ lệnh chạy đều, mỗi quý tăng tỷ lệ một chút.</div>`}<small>Con số minh hoạ cho nhà chị, chưa tính lãi hay lợi suất. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</small>`; }
+  el.innerHTML=`<div class="bigl">Chênh lệch một năm = (tiền trả mình trước (B) − tiền để dành tháng vừa qua (A)) × 12</div><div class="bign">${d>0?'+':''}${fmtN(d)} triệu</div><div class="bigs">Trước đây mỗi tháng nhà mình chủ động để dành <b>${fmtN(n(A))} triệu</b> (A). Từ tháng này lệnh tự chuyển <b>${fmtN(n(B))} triệu</b> (B) vào tài sản. (${fmtN(n(B))} − ${fmtN(n(A))}) × 12 = <b>${fmtN(d)} triệu</b> mỗi năm.</div>${d>0?`<div class="bigc">🎉 Chúc mừng chị! Không kiếm thêm một đồng, chỉ đổi thứ tự, mỗi năm nhà mình chuyển thêm ${fmtN(d)} triệu vào tài sản.</div>`:`<div class="bigs" style="margin-top:8px">B chưa lớn hơn A cũng không sao. Giữ lệnh chạy đều, mỗi quý tăng tỷ lệ một chút.</div>`}<small>Con số minh hoạ cho nhà chị, chưa tính lãi hay lợi suất. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</small>`; }
 function renderMap(cur){ renderBig(); const el=document.getElementById('hwMap'); if(!el) return; el.innerHTML=mapRows(cur||{}).map(r=>`<tr><td>${esc(r[0])}</td><td class="src">${esc(r[1])}</td><td>${r[2]?esc(r[2]):'<span class="miss">chưa có</span>'}</td></tr>`).join(''); }
 function chipAdd(k,i,num){ const el=document.getElementById('f_'+k); const F=FORMS[fkey(state.lessonId)]; const f=F.fields.find(x=>x.k===k); const t=f.chips[i]; if(el.tagName==='TEXTAREA'&&num){ const lines=el.value.split('\n').map(x=>x.trim()).filter(Boolean); if(lines.some(x=>x.replace(/^\d+\.\s*/,'')===t)) return; lines.push((lines.length+1)+'. '+t); el.value=lines.join('\n'); } else el.value=t; recalc(state.lessonId); }
 function copyText(t){ try{ navigator.clipboard.writeText(t); toast('Đã chép câu mời','ok'); }catch(e){ toast('Chị nhấn giữ để chép nhé','err'); } }
@@ -545,11 +546,11 @@ async function shrinkImg(file){
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.82);
 }
 const CHEER={'tmt-d0':['Chúc mừng chị đã bắt đầu!','Chị vừa nhìn thẳng vào tiền nhà mình. Đó là bước khó nhất. Hẹn chị ở Ngày 1.'],
- 'tmt-d1':['Chúc mừng chị xong Ngày 1!','Chị đã thấy tài sản nhà mình đứng thứ mấy, và có con số A. Biết rồi mới đổi được.'],
+ 'tmt-d1':['Chúc mừng chị xong Ngày 1!','Chị đã thấy tài sản nhà mình đứng thứ mấy, và có tiền để dành tháng vừa qua (A). Biết rồi mới đổi được.'],
  'tmt-d2':['Chúc mừng chị xong Ngày 2!','Câu nói cũ đã có tên. Lần sau nó vang lên, chị sẽ nhận ra liền.'],
  'tmt-d3':['Chúc mừng chị xong Ngày 3!','Tiền nhà đã có túi riêng, có tên. Ngày mai, người làm 12 tiếng mỗi ngày có lương.'],
  'tmt-d4':['Chúc mừng chị xong Ngày 4!','Lần đầu tiên chị có lương chủ, có ngày về. Ngoan sẽ xem con số và chữa ngay dưới bài.'],
- 'tmt-d5':['Chúc mừng chị xong Ngày 5!','Tài sản nhà mình đã được trả đầu tiên, bằng con số B. Chị vừa làm một việc rất lớn.'],
+ 'tmt-d5':['Chúc mừng chị xong Ngày 5!','Tài sản nhà mình đã được trả đầu tiên, bằng tiền trả mình trước (B). Chị vừa làm một việc rất lớn.'],
  'tmt-d6':['Chúc mừng chị xong Ngày 6!','Chị đã mời anh cùng nhìn tiền nhà mình. Dù kết quả thế nào, chị đã mở được cánh cửa.']};
 function celebrate(key){
   const big=key==='tmt-d7'; let t,m;
@@ -564,6 +565,11 @@ function celebrate(key){
 async function submitHw(lid){
   const F=FORMS[fkey(lid)]; let data={}, lines=[];
   if(F){ data=formVals(F); F.fields.forEach(f=>{ if(f.t==='card72') return; if(data[f.k]) lines.push((f.t==='quiz'?'Kiểu tiền (Money Root Check)':f.l)+': '+data[f.k]+(f.t==='calc'&&f.k!=='du'?' triệu':'')); }); }
+  if(F){ const miss=F.fields.filter(f=>!['calc','card72'].includes(f.t)&&!f.opt&&!String(data[f.k]||'').trim());
+    document.querySelectorAll('.hwf.miss').forEach(e=>e.classList.remove('miss'));
+    if(miss.length){ miss.forEach(f=>{ const el=document.getElementById(f.t==='quiz'?('f_'+f.k+'_res'):('f_'+f.k)); const w=el&&el.closest('.hwf'); if(w) w.classList.add('miss'); });
+      const f0=miss[0]; const e0=document.getElementById(f0.t==='quiz'?('f_'+f0.k+'_res'):('f_'+f0.k)); if(e0) e0.scrollIntoView({behavior:'smooth',block:'center'});
+      toast('Chị điền đủ '+miss.length+' ô còn trống (viền đỏ) rồi nộp nhé','err'); return; } }
   const note=(document.getElementById('hwText').value||'').trim();
   if(F&&note){ data._note=note; lines.push('Ghi chú: '+note); }
   const text=F?lines.join('\n'):note;
