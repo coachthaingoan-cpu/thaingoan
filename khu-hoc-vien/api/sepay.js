@@ -55,7 +55,7 @@ export default async function handler(req, res){
      <p><b>Quà đi kèm của chị:</b></p>
      <p><a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/money-date-kit.pdf">Money Date Kit</a>: 3 câu mở lời và khung họp tiền 15 phút, dùng ở Ngày 6.<br><a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/so-tet-binh-an-2027.pdf">Sổ Tết Bình An 2027</a>: tách tiền Tết kinh doanh và tiền Tết nhà, giữ lương chủ qua Tết.<br><a href="https://www.youtube.com/live/JPooeYwidB0">Workshop "Vợ hiểu tiền, gia đình bình yên"</a>: bản ghi xem lại.</p>
      ${(order.bump_ids || []).includes('b1') ? '<p>Chị đã chọn thêm <b>Bộ Giữ Lương Chủ 2027</b> (sổ tay 12 tình huống và bảng Giữ nhịp 12 tháng). Ngoan gửi bộ này qua một email riêng.</p>' : ''}
-     ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút 1-1 lập kế hoạch tài chính gia đình 2027</b>. Ngoan sẽ nhắn Zalo để hẹn lịch với chị.</p>' : ''}
+     ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút 1-1 lập kế hoạch tài chính gia đình 2027</b>. Chị chọn giờ ở đây: <a href="https://calendly.com/coachthaingoan/coachthaingoan">https://calendly.com/coachthaingoan/coachthaingoan</a>. Trước buổi, chị làm xong Ngày 1 đến Ngày 5 để Ngoan lập kế hoạch năm 2027 trên lương chủ và con số thật của nhà mình.</p>' : ''}
      <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào Góc Trả Mình Trước</a></p><p>Chị vào Góc Trả Mình Trước tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), rồi nhập mã 6 số Ngoan gửi về email. Không thấy mã thì chị xem cả mục Spam nhé.</p><p>Ngoan · Bình An Tài Chính</p>`);
 
   // báo cho chủ: có đơn mới đã thanh toán
@@ -74,7 +74,7 @@ export default async function handler(req, res){
        <tr><td>Nguồn</td><td>${esc([order.utm && order.utm.utm_source, order.utm && order.utm.utm_campaign].filter(Boolean).join(' / ') || 'không rõ')}</td></tr>
        </table>
        ${(order.bump_ids || []).includes('b1') ? '<p><b>Khách chọn Bộ Giữ Lương Chủ 2027: gửi email riêng kèm sổ tay và bảng.</b></p>' : ''}
-       ${(order.bump_ids || []).includes('b2') ? '<p><b>Khách chọn 60 phút 1-1 lập kế hoạch tài chính gia đình 2027: nhắn Zalo hẹn lịch.</b></p>' : ''}
+       ${(order.bump_ids || []).includes('b2') ? '<p><b>Khách chọn 60 phút 1-1 lập kế hoạch tài chính gia đình 2027: đã gửi link Calendly trong email, kiểm khách đặt lịch chưa.</b></p>' : ''}
        <p>Khách đã được mở khoá và nhận email vào học. Xem tất cả đơn ở <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a> → Đăng nhập quản trị → Đơn hàng.</p>`);
   }catch(e){}
 

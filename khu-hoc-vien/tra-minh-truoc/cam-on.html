@@ -66,8 +66,7 @@ footer{padding-bottom:40px}
 
   <div class="call" id="oneOne" hidden>
     <h3><span class="k">Chị đã chọn</span> <span class="k">60 phút lập kế hoạch 2027</span></h3>
-    <p class="small">Chị đặt lịch ở đây. Trước buổi, chị làm xong Ngày 1 đến Ngày 5 để Ngoan lập kế hoạch năm 2027 trên lương chủ và con số B thật của nhà mình.</p>
-    <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener">Đặt lịch 60 phút</a>
+    <p class="small"><b>Ngoan đã gửi link đặt lịch (Calendly) vào email của chị.</b> Chị mở email chào mừng, kể cả mục Spam và Quảng cáo, rồi chọn giờ hợp với mình. Trước buổi, chị làm xong Ngày 1 đến Ngày 5 để Ngoan lập kế hoạch năm 2027 trên lương chủ và con số B thật của nhà mình.</p>
   </div>
 
   <div class="step"><div class="n">🎁</div><div>
@@ -108,7 +107,7 @@ const TY = {
   if (code) { $('code').textContent = 'Mã đơn: ' + code; $('code').hidden = false; }
   ['zaloBtn','zaloTop'].forEach(function(id){ if (TY.ZALO_GROUP) $(id).href = TY.ZALO_GROUP; });
   if (!TY.ZALO_GROUP) $('zaloBtn').textContent = 'Vào nhóm Zalo [link chờ bổ sung]';
-  if ((o.bump_ids || []).includes('b2')) { $('oneOne').hidden = false; if (TY.BOOKING_1_1) $('bookBtn').href = TY.BOOKING_1_1; }
+  if ((o.bump_ids || []).includes('b2')) { $('oneOne').hidden = false;  }
   if (TY.VIDEO_YT) $('video').innerHTML = '<iframe style="width:100%;height:100%;border:0;border-radius:16px" src="https://www.youtube-nocookie.com/embed/' + TY.VIDEO_YT + '" allowfullscreen title="Lời chào từ Ngoan"></iframe>';
 })();
 </script>
