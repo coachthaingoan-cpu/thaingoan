@@ -31,20 +31,38 @@
 .call{background:var(--sand);border-radius:16px;padding:20px;margin-top:22px}
 .ghost{display:block;text-align:center;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--gold);font-weight:700;text-decoration:none}
 footer{padding-bottom:40px}
+.flow{display:flex;justify-content:space-between;max-width:420px;margin:0 auto 22px;position:relative;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9FB2B5;font-weight:700}
+.flow:before{content:"";position:absolute;left:12%;right:12%;top:13px;height:2px;background:rgba(227,203,152,.35)}
+.flow div{position:relative;text-align:center;width:33%}
+.flow i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:#1C3A44;border:1px solid rgba(227,203,152,.45);font-style:normal;color:#EFE7D6}
+.flow .on{color:var(--gold-l)}.flow .on i{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.first{margin-top:12px;font-size:16px;color:#D9E3E2}
+.lich{display:grid;gap:8px;margin-top:4px}
+.lich div{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:14.5px;color:var(--ink2);border-bottom:1px dashed var(--line);padding-bottom:7px}
+.lich b{color:var(--navy);font-size:13px}
+.next{background:var(--navy);color:#EFE7D6;border-radius:18px;padding:22px;margin-top:34px}
+.next .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.next .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.next .who span{font-size:13px;color:#B9C7C8}.next .who b{display:block;color:#FBF6EC;font-size:15px}
+.next h3{color:#FBF6EC;font-size:24px}
+.next p{color:#D3DCDB;font-size:15.5px}
+.next .btn{margin-top:6px}
 </style>
 <script src="chung.js"></script>
 </head>
 <body>
 <div class="top"><div class="wrap">
+  <div class="flow"><div class="on"><i>1</i>Thông tin</div><div class="on"><i>2</i>Thanh toán</div><div class="on"><i>3</i>Nhận sản phẩm</div></div>
   <svg class="tick" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34"/><path d="M23 38l10 10 18-22"/></svg>
   <h1><span class="k">Chào mừng chị</span> <span class="k">đến với</span> <span class="k g">7 Ngày Trả Mình Trước</span></h1>
   <div class="code" id="code" hidden></div>
+  <p class="first">Việc đầu tiên: vào nhóm Zalo, rồi vào Góc Trả Mình Trước làm Ngày 0.</p>
 </div></div>
 
 <main class="wrap sec" style="padding-top:26px">
   <a class="zbig" id="zaloTop" href="#" target="_blank" rel="noopener"><span>Bước quan trọng nhất</span><b>Vào nhóm Zalo đồng hành 7 ngày</b></a>
   <div class="spam"><b>Kiểm tra email ngay, kể cả mục Spam (Thư rác) và Quảng cáo.</b> Email chào mừng kèm link vào Góc Trả Mình Trước đã gửi tới chị. Nếu thư nằm trong Spam, chị bấm "Không phải thư rác" và kéo sang Hộp thư chính để không lỡ bài các ngày sau.</div>
-  <span class="eyebrow">Làm ngay 3 việc, khoảng 5 phút</span>
+  <span class="eyebrow">Làm ngay 2 việc, khoảng 5 phút</span>
 
   <div class="step"><div class="n">1</div><div>
     <h3><span class="k">Vào nhóm Zalo đồng hành</span> <span class="k">"Trả Mình Trước"</span></h3>
@@ -53,15 +71,24 @@ footer{padding-bottom:40px}
   </div></div>
 
   <div class="step"><div class="n">2</div><div>
-    <h3>Vào Góc Trả Mình Trước, xem bài Ngày 1</h3>
+    <h3>Vào Góc Trả Mình Trước, làm Ngày 0</h3>
     <p>Cả 7 bài nằm ở Góc Trả Mình Trước. Chị nhập <b>đúng email đã dùng khi mua</b>, Ngoan gửi mã 6 số về email đó. Không thấy mã trong Hộp thư chính thì chị xem mục Spam (Thư rác) và Quảng cáo. Sau 10 phút vẫn chưa thấy, chị nhắn Zalo hỗ trợ kèm mã đơn.</p>
+    <p>Bắt đầu từ Ngày 0: xem video chào mừng và làm Money Root Check 8 câu (3 phút). Kết quả hiện luôn, Ngày 7 chị làm lại để so.</p>
     <a class="btn" href="https://hoc.binhantaichinh.com/" target="_blank" rel="noopener">Vào Góc Trả Mình Trước</a>
   </div></div>
 
   <div class="step"><div class="n">3</div><div>
-    <h3>Làm Ngày 0 trước Ngày 1</h3>
-    <p>Vào Góc Trả Mình Trước, làm Money Root Check 8 câu ngay trong bài Ngày 0 (3 phút). Kết quả hiện luôn, Ngày 7 chị làm lại để so.</p>
-    <a class="btn" href="https://hoc.binhantaichinh.com/" target="_blank" rel="noopener">Vào Góc Trả Mình Trước</a>
+    <h3>7 ngày tới, mỗi ngày một việc</h3>
+    <p>Mỗi bài có 1 video ngắn và 1 việc khoảng 10 phút. Hết 7 ngày, kỳ lương chủ đầu tiên của chị tự chạy.</p>
+    <div class="lich">
+      <div><b>Ngày 1</b><span>Tài sản nhà mình đang đứng thứ mấy</span></div>
+      <div><b>Ngày 2</b><span>Câu nói cũ về tiền, luật chờ 72 giờ</span></div>
+      <div><b>Ngày 3</b><span>Mở tài khoản Tiền nhà, tách khỏi tiền kinh doanh</span></div>
+      <div><b>Ngày 4</b><span>Lương chủ và lệnh chuyển 1. Ngoan xem con số của chị</span></div>
+      <div><b>Ngày 5</b><span>Mở tài khoản Tài sản, đặt lệnh trả mình trước</span></div>
+      <div><b>Ngày 6</b><span>Chọn ngày họp tiền, gửi câu mời</span></div>
+      <div><b>Ngày 7</b><span>Bản đồ tiền nhà mình trên một trang</span></div>
+    </div>
   </div></div>
 
   <div class="call" id="oneOne" hidden>
@@ -77,10 +104,17 @@ footer{padding-bottom:40px}
     <a class="btn" style="margin-top:8px" href="https://www.youtube.com/live/JPooeYwidB0" target="_blank" rel="noopener">Xem workshop "Vợ hiểu tiền"</a>
   </div></div>
 
+  <div id="welcome" hidden>
   <h2 style="margin-top:40px">Lời chào từ <span class="g">Ngoan</span></h2>
-  <div class="video" id="video">Video 2 phút: 7 ngày tới sẽ đi thế nào, và sau 7 ngày bước tiếp theo là gì.<br><span class="todo">[Chị quay video, gửi link YouTube để em gắn vào]</span></div>
-  <p style="margin-top:16px">Sau 7 ngày, nếu chị muốn đi tiếp phần tài sản và kế hoạch 12 tháng, một mình trước hay cùng chồng đều được, Ngoan có cuộc gọi 30 phút dành cho người phù hợp.</p>
-  <a class="ghost" href="https://moneyroot.binhantaichinh.com/ung-tuyen" target="_blank" rel="noopener">Xem cuộc gọi 30 phút với Ngoan</a>
+  <div class="video" id="video"></div>
+  </div>
+  <div class="next">
+    <div class="who"><img src="chan-dung.jpg" alt="Thái Ngoan"><div><b>Thái Ngoan</b><span>Tài chính cá nhân cho nữ chủ kinh doanh</span></div></div>
+    <h3>Muốn đi tiếp <span class="g">cùng Ngoan?</span></h3>
+    <p>Sau 7 ngày, phần tiếp theo là giữ cho lương chủ và lệnh trả mình trước chạy đều cả năm, và lập kế hoạch tài sản 12 tháng cho nhà mình. Một mình trước hay cùng chồng đều được.</p>
+    <p>Ngoan làm phần này trong một nhóm nhỏ 12 tuần, chọn người qua cuộc gọi 30 phút. Gửi đơn không ràng buộc, và không phải ai gửi đơn cũng được mời.</p>
+    <a class="btn" href="https://moneyroot.binhantaichinh.com/ung-tuyen" target="_blank" rel="noopener">Tìm hiểu và ứng tuyển</a>
+  </div>
 
   <p class="small muted" style="margin-top:28px">Cần hỗ trợ: <a href="https://zalo.me/0566503999" target="_blank" rel="noopener">Zalo Trợ lý Thái Ngoan, 056 6503 999</a>, kèm mã đơn của chị.</p>
 </main>
@@ -88,7 +122,8 @@ footer{padding-bottom:40px}
 <footer>
   <div class="wrap">
     <p>7 Ngày Trả Mình Trước là sản phẩm thông tin điện tử chia sẻ cách tổ chức tiền gia đình, không phải tư vấn đầu tư, thuế hay pháp lý. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</p>
-    <p class="links"><a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a></p>
+    <p class="links"><a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a><a href="https://zalo.me/0566503999" target="_blank" rel="noopener">Zalo hỗ trợ</a></p>
+    <p>Thông tin chị điền chỉ dùng để giao sản phẩm và hỗ trợ đơn hàng. Ngoan không bán hay chia sẻ thông tin này.</p>
   </div>
 </footer>
 <script>
@@ -108,6 +143,7 @@ const TY = {
   ['zaloBtn','zaloTop'].forEach(function(id){ if (TY.ZALO_GROUP) $(id).href = TY.ZALO_GROUP; });
   if (!TY.ZALO_GROUP) $('zaloBtn').textContent = 'Vào nhóm Zalo [link chờ bổ sung]';
   if ((o.bump_ids || []).includes('b2')) { $('oneOne').hidden = false;  }
+  if (TY.VIDEO_YT) $('welcome').hidden = false;
   if (TY.VIDEO_YT) $('video').innerHTML = '<iframe style="width:100%;height:100%;border:0;border-radius:16px" src="https://www.youtube-nocookie.com/embed/' + TY.VIDEO_YT + '" allowfullscreen title="Lời chào từ Ngoan"></iframe>';
 })();
 </script>
