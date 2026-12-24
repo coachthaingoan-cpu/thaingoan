@@ -85,11 +85,12 @@ export function normalizeContent(c){
     if(!all.some(l => l.id === 'tmt-d0' || /ng[àa]y\s*0(?!\d)|chào mừng/i.test(l.title || ''))){
       const m0 = course.modules[0]; m0.lessons = [Object.assign({}, D0)].concat(m0.lessons || []);
     }
-    const VID = { d0:'https://www.youtube.com/live/Ju71E4FDwGk', d1:'https://www.youtube.com/live/OhbPfHyQ5MY' };
+    const VID = { d0:'https://www.youtube.com/live/Ju71E4FDwGk', d1:'https://www.youtube.com/live/OhbPfHyQ5MY', d2:'https://www.youtube.com/live/UBs4l1bqr6I', d3:'https://www.youtube.com/live/OPs4WLO0NpE', d4:'https://www.youtube.com/live/vFy-6_GYCno', d5:'https://www.youtube.com/live/FvZ2FMG3Swg', d6:'https://www.youtube.com/live/hrDM0zsNiss', d7:'https://www.youtube.com/live/ghw-b7wr43s' };
     all.concat(course.modules[0].lessons || []).forEach(l => {
       const t = l.title || '';
       if(!l.videoUrl && (l.id === 'tmt-d0' || /ng[àa]y\s*0(?!\d)/i.test(t))) l.videoUrl = VID.d0;
       if(!l.videoUrl && /ng[àa]y\s*1(?!\d)/i.test(t)) l.videoUrl = VID.d1;
+      for(let n = 2; n <= 7; n++){ if(!l.videoUrl && new RegExp('ng[àa]y\\s*' + n + '(?!\\d)', 'i').test(t)) l.videoUrl = VID['d' + n]; }
     });
     all.forEach(l => {
       const t = l.title || '', d = l.description || '';
