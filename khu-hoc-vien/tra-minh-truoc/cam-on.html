@@ -23,7 +23,7 @@
 .spam{background:#FFF1B8;border:1px solid #E8C75A;border-left:5px solid #C0392B;border-radius:12px;padding:14px 16px;font-size:15.5px;line-height:1.6;margin-bottom:26px}
 .spam b{color:#9A2B1B}
 .step{display:grid;grid-template-columns:40px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.step .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-l);display:grid;place-items:center;font:700 19px var(--serif)}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold-l);display:grid;place-items:center;font:700 17px var(--sans)}
 .step h3{font-size:22px}
 .step p{font-size:15.5px;color:var(--ink2);margin-bottom:12px}
 .step .btn{min-height:52px;font-size:16px}
@@ -60,7 +60,6 @@ footer{padding-bottom:40px}
 </div></div>
 
 <main class="wrap sec" style="padding-top:26px">
-  <a class="zbig" id="zaloTop" href="#" target="_blank" rel="noopener"><span>Bước quan trọng nhất</span><b>Vào nhóm Zalo đồng hành 7 ngày</b></a>
   <div class="spam"><b>Kiểm tra email ngay, kể cả mục Spam (Thư rác) và Quảng cáo.</b> Email chào mừng kèm link vào Góc Trả Mình Trước đã gửi tới chị. Nếu thư nằm trong Spam, chị bấm "Không phải thư rác" và kéo sang Hộp thư chính để không lỡ bài các ngày sau.</div>
   <span class="eyebrow">Làm ngay 2 việc, khoảng 5 phút</span>
 
@@ -140,7 +139,7 @@ const TY = {
   let o = {}; try { o = JSON.parse(localStorage.getItem('fs_order') || '{}'); } catch (e) {}
   const code = q.get('order') || o.code;
   if (code) { $('code').textContent = 'Mã đơn: ' + code; $('code').hidden = false; }
-  ['zaloBtn','zaloTop'].forEach(function(id){ if (TY.ZALO_GROUP) $(id).href = TY.ZALO_GROUP; });
+  ['zaloBtn'].forEach(function(id){ if (TY.ZALO_GROUP) $(id).href = TY.ZALO_GROUP; });
   if (!TY.ZALO_GROUP) $('zaloBtn').textContent = 'Vào nhóm Zalo [link chờ bổ sung]';
   if ((o.bump_ids || []).includes('b2')) { $('oneOne').hidden = false;  }
   if (TY.VIDEO_YT) $('welcome').hidden = false;
