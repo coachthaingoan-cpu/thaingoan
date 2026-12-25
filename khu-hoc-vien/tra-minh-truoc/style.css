@@ -289,3 +289,4 @@ h1,h2,h3{text-wrap:wrap}
 .day .dt img{width:100%;max-width:420px;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .day .dt figcaption{font-size:12px;color:var(--muted,#888);margin-top:4px}
 @media (min-width:860px){.day{grid-template-columns:44px 1fr 340px;align-items:start}.day .dt{grid-column:3}}
+@media (max-width:400px){h1 .k{white-space:normal}}
