@@ -9,6 +9,7 @@ import { sendEmail } from '../lib/email.js';
 const GOC = 'https://hoc.binhantaichinh.com/';
 const CALL = 'https://moneyroot.binhantaichinh.com/ung-tuyen';
 const BASE = 'https://hoc.binhantaichinh.com';
+const ZALO = 'https://zalo.me/g/9pxatsonheua3sont7qw';
 
 const EMAILS = {
   1: { subject: 'Ngày 1: tài sản nhà mình đang đứng thứ mấy?', preview: 'Tiền về, ai được trả trước, và ai luôn đứng cuối hàng.', body: [
@@ -73,6 +74,7 @@ function render(day, name, unsubUrl){
   return `<div style="display:none;max-height:0;overflow:hidden">${esc(e.preview)}</div>
 <div style="max-width:560px;margin:0 auto;padding:8px 4px;font-family:-apple-system,Segoe UI,Arial,sans-serif">
 <p style="${P}">${hi}</p>${body}
+<p style="${P}">Làm xong, chị báo “Xong Ngày ${day}” trong <a href="${ZALO}" style="color:#1F5FA8;text-decoration:underline">nhóm Zalo Trả Mình Trước</a> nha. Kẹt chỗ nào cứ hỏi trong nhóm.</p>
 <p style="${P};margin-bottom:2px">${SIGN[0]}</p><p style="${P};margin-top:0">${SIGN[1]}</p>
 <div style="margin-top:28px">${FOOT.map(f => `<p style="${S}">${f}</p>`).join('')}
 <p style="${S}">Chị nhận thư này vì đã tham gia 7 Ngày Trả Mình Trước. Nếu thư không còn hợp với chị nữa, chị <a href="${unsubUrl}" style="color:#777">bấm hủy ở đây</a> nhé, không sao cả.</p></div></div>`;

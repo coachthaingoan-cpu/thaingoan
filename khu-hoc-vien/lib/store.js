@@ -99,6 +99,10 @@ export function normalizeContent(c){
       if(!l.videoUrl && /ng[àa]y\s*1(?!\d)/i.test(t)) l.videoUrl = VID.d1;
       for(let n = 2; n <= 7; n++){ if(!l.videoUrl && new RegExp('ng[àa]y\\s*' + n + '(?!\\d)', 'i').test(t)) l.videoUrl = VID['d' + n]; }
     });
+    const ZALO = { name:'Vào nhóm Zalo "Trả Mình Trước"', url:'https://zalo.me/g/9pxatsonheua3sont7qw' };
+    all.concat(course.modules[0].lessons || []).forEach(l => {
+      if((l.id === 'tmt-d0' || /ng[àa]y\s*0(?!\d)/i.test(l.title || '')) && !(l.materials || []).some(m => m && /zalo\.me\/g\//.test(m.url || ''))) l.materials = [Object.assign({}, ZALO)].concat(l.materials || []);
+    });
     all.forEach(l => { l.description = fixWords(l.description); l.title = fixWords(l.title); (l.materials || []).forEach(m => { if(m) { m.title = fixWords(m.title); m.label = fixWords(m.label); } }); });
     all.forEach(l => {
       const t = l.title || '', d = l.description || '';

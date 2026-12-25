@@ -54,6 +54,7 @@ export default async function handler(req, res){
   await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${esc(user.name || '')},</p>
      <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Góc Trả Mình Trước của chị đã mở, cả 7 bài đang chờ chị.</p>
+     <p><b>Vào nhóm Zalo "Trả Mình Trước":</b> <a href="https://zalo.me/g/9pxatsonheua3sont7qw">bấm vào đây để vào nhóm</a>. Kẹt chỗ nào chị hỏi trong nhóm, làm xong mỗi ngày chị báo "Xong Ngày ..." để giữ nhịp.</p>
      <p><b>Quà đi kèm của chị:</b></p>
      <p><a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/money-date-kit.pdf">Money Date Kit</a>: 3 câu mở lời và khung họp tiền 15 phút, dùng ở Ngày 6.<br><a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/so-tet-binh-an-2027.pdf">Sổ Tết Bình An 2027</a>: tách tiền Tết kinh doanh và tiền Tết nhà, giữ lương chủ qua Tết.<br><a href="https://www.youtube.com/live/JPooeYwidB0">Workshop "Vợ hiểu tiền, gia đình bình yên"</a>: bản ghi xem lại.</p>
      ${(order.bump_ids || []).includes('b1') ? '<p>Chị đã chọn thêm <b>Bộ Giữ Lương Chủ 2027</b>. Chị tải ở đây: <a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/so-tay-giu-luong-chu-2027.pdf">Sổ tay Tháng khó vẫn giữ lương chủ</a> và <a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/giu-nhip-12-thang-2027.xlsx">Bảng Giữ nhịp 12 tháng 2027</a> (mở bằng Google Sheets hoặc Excel).</p>' : ''}
