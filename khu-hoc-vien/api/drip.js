@@ -13,7 +13,7 @@ const BASE = 'https://hoc.binhantaichinh.com';
 const EMAILS = {
   1: { subject: 'Ngày 1: tài sản nhà mình đang đứng thứ mấy?', preview: 'Tiền về, ai được trả trước, và ai luôn đứng cuối hàng.', body: [
     'Tháng vừa qua, tiền về, ai được trả trước?',
-    'Nhà cung cấp, nhân viên, mặt bằng, tiền chợ, học phí của con, biếu bố mẹ. Ai cũng có phần. Còn phần để dành cho nhà mình, nếu có, thường đứng ở cuối hàng.',
+    'Nhà cung cấp, nhân viên, mặt bằng, tiền chợ, tiền học của con, biếu bố mẹ. Ai cũng có phần. Còn phần để dành cho nhà mình, nếu có, thường đứng ở cuối hàng.',
     'Không phải vì chị không muốn để dành. Mà vì chưa ai xếp lại hàng người nhận tiền đó. Hai nhà cùng có một số tiền về như nhau, chỉ khác nhau ở thứ tự trả, một năm sau đã chênh nhau rất xa.',
     'Bài hôm nay giúp chị nhìn thấy hàng người nhận tiền đó của nhà mình. Mọi thứ của 6 ngày sau đều bắt đầu từ đây.',
     ['Video Ngày 1 chị xem ở đây: ', 'Vào bài Ngày 1', GOC],
@@ -101,9 +101,18 @@ export default async function handler(req, res){
   const today = vnDay(Date.now());
   const orders = await listKind('orders');
   const out = [];
+  // Một email chỉ nhận một chuỗi thư: tính theo đơn đã thanh toán sớm nhất của email đó.
+  const first = new Map();
   for(const o of orders){
-    if(!o || o.status !== 'paid' || !o.email || !o.paidAt || o.dripStop) continue;
+    if(!o || o.status !== 'paid' || !o.email || !o.paidAt) continue;
     if(o.courseId && o.courseId !== 'tra-minh-truoc') continue;
+    const k = String(o.email).trim().toLowerCase();
+    const cur = first.get(k);
+    if(!cur || o.paidAt < cur.paidAt) first.set(k, o);
+  }
+  const stopped = new Set(orders.filter(o => o && o.dripStop && o.email).map(o => String(o.email).trim().toLowerCase()));
+  for(const [k, o] of first){
+    if(stopped.has(k)) continue;
     const day = today - vnDay(o.paidAt);
     if(day < 1 || day > 7) continue;
     o.drip = o.drip || [];
