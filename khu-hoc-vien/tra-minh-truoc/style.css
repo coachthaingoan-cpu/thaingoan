@@ -289,4 +289,8 @@ h1,h2,h3{text-wrap:wrap}
 .day .dt img{width:100%;max-width:420px;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .day .dt figcaption{font-size:12px;color:var(--muted,#888);margin-top:4px}
 @media (min-width:860px){.day{grid-template-columns:44px 1fr 340px;align-items:start}.day .dt{grid-column:3}}
-@media (max-width:400px){h1 .k{white-space:normal}}
+@media (max-width:820px){.k{display:inline;white-space:normal}h1 .g,h2 .g{white-space:normal}h1 .k.g,h2 .k.g{display:inline-block}}
+.bg-sand .card,.bg-paper .card{background:#fffdf8;border-color:var(--line)}
+.bg-sand .card b,.bg-paper .card b{color:var(--navy)}
+.bg-sand .card span,.bg-paper .card span{color:var(--ink2)}
+.cards+p{margin-top:16px}
