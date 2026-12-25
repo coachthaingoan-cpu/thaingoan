@@ -90,8 +90,8 @@ export function normalizeContent(c){
     if(!all.some(l => l.id === 'tmt-d0' || /ng[àa]y\s*0(?!\d)|chào mừng/i.test(l.title || ''))){
       const m0 = course.modules[0]; m0.lessons = [Object.assign({}, D0)].concat(m0.lessons || []);
     }
-    const VID = { d0:'https://www.youtube.com/live/Ju71E4FDwGk', d1:'https://www.youtube.com/live/0f_vklp_444', d2:'https://www.youtube.com/live/iZ-9nx_8fe8', d3:'https://www.youtube.com/live/ItI5wrRoL8k', d4:'https://www.youtube.com/watch?v=QwTeTwqbW3s', d5:'https://www.youtube.com/live/FvZ2FMG3Swg', d6:'https://www.youtube.com/live/hrDM0zsNiss', d7:'https://www.youtube.com/live/ghw-b7wr43s' };
-    const OLDV = /OhbPfHyQ5MY|UBs4l1bqr6I|OPs4WLO0NpE|vFy-6_GYCno/;
+    const VID = { d0:'https://www.youtube.com/live/Ju71E4FDwGk', d1:'https://www.youtube.com/live/0f_vklp_444', d2:'https://www.youtube.com/live/iZ-9nx_8fe8', d3:'https://www.youtube.com/live/ItI5wrRoL8k', d4:'https://www.youtube.com/watch?v=QwTeTwqbW3s', d5:'https://www.youtube.com/watch?v=iCgWh3BOOAo', d6:'https://www.youtube.com/watch?v=KeBTrO9qYg0', d7:'https://www.youtube.com/watch?v=8vcbu1bwBoo' };
+    const OLDV = /OhbPfHyQ5MY|UBs4l1bqr6I|OPs4WLO0NpE|vFy-6_GYCno|FvZ2FMG3Swg|hrDM0zsNiss|ghw-b7wr43s/;
     all.concat(course.modules[0].lessons || []).forEach(l => {
       const t = l.title || '';
       if(l.videoUrl && OLDV.test(l.videoUrl)) l.videoUrl = '';
