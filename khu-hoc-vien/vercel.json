@@ -1,3 +1,6 @@
 {
-  "crons": [{ "path": "/api/drip", "schedule": "0 0 * * *" }]
+  "crons": [
+    { "path": "/api/drip", "schedule": "0 0 * * *" },
+    { "path": "/api/drip", "schedule": "0 8 * * *" }
+  ]
 }
