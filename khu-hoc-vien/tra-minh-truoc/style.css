@@ -294,3 +294,5 @@ h1,h2,h3{text-wrap:wrap}
 .bg-sand .card b,.bg-paper .card b{color:var(--navy)}
 .bg-sand .card span,.bg-paper .card span{color:var(--ink2)}
 .cards+p{margin-top:16px}
+.vrow small{display:block;font-size:13.5px;line-height:1.5;color:var(--ink2);margin-top:3px;font-weight:400}
+.vlabel{margin:14px 0 2px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
