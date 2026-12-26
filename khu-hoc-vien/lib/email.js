@@ -49,3 +49,27 @@ export async function sendEmail(to, subject, html){
     return { sent:false, reason:'not-configured' };
   }catch(e){ return { sent:false, reason:'error' }; }
 }
+
+// Hẹn giờ gửi qua Resend (scheduled_at), trả về id để có thể hủy khi khách đã thanh toán.
+export async function scheduleEmail(to, subject, html, atISO){
+  const key = (process.env.RESEND_API_KEY || '').trim();
+  if(!key) return { sent:false, reason:'not-configured' };
+  try{
+    const r = await fetch('https://api.resend.com/emails', {
+      method:'POST',
+      headers:{ 'Authorization':'Bearer ' + key, 'Content-Type':'application/json' },
+      body: JSON.stringify({ from: `${FROM_NAME()} <${FROM_EMAIL()}>`, to:[to], reply_to: REPLY_TO(), subject, html, scheduled_at: atISO })
+    });
+    const j = await r.json().catch(() => ({}));
+    return r.ok ? { sent:true, id:j.id } : { sent:false, reason:'resend-' + r.status };
+  }catch(e){ return { sent:false, reason:'error' }; }
+}
+
+export async function cancelEmail(id){
+  const key = (process.env.RESEND_API_KEY || '').trim();
+  if(!key || !id) return { ok:false };
+  try{
+    const r = await fetch('https://api.resend.com/emails/' + encodeURIComponent(id) + '/cancel', { method:'POST', headers:{ 'Authorization':'Bearer ' + key } });
+    return { ok: r.ok, status: r.status };
+  }catch(e){ return { ok:false }; }
+}

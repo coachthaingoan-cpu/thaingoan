@@ -1,7 +1,7 @@
 // SePay webhook receiver. When a transfer arrives, match its memo to a pending order,
 // mark it paid, create/enroll the student account, and email them the welcome/login note.
 import { lc, pathFor, readAt, writeAt, listKind } from '../lib/store.js';
-import { sendEmail } from '../lib/email.js';
+import { sendEmail, cancelEmail } from '../lib/email.js';
 import { sendPurchase } from '../lib/meta-capi.js';
 import { sheetRow } from '../lib/sheet.js';
 
@@ -50,6 +50,8 @@ export default async function handler(req, res){
   if(order.name) user.name = order.name;
   if(order.courseId && !(user.courses || []).includes(order.courseId)) user.courses = (user.courses || []).concat([order.courseId]);
   await writeAt(pathFor('users', email), user);
+  // Đã thanh toán: hủy thư mời đang hẹn giờ (nếu chưa gửi).
+  try{ const mk = await readAt(pathFor('nhac-chua-mua', email)); if(mk && mk.id && !mk.cancelled && Date.now() < mk.at){ const c = await cancelEmail(mk.id); mk.cancelled = c.ok; await writeAt(pathFor('nhac-chua-mua', email), mk); } }catch(e){}
 
   await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${esc(user.name || '')},</p>
