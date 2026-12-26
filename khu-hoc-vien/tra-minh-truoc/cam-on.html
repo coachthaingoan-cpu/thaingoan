@@ -71,15 +71,20 @@ h1,h2,h3{font-variant-numeric:lining-nums}
 
   <div class="step"><div class="n">2</div><div>
     <h3>Kiểm tra email</h3>
-    <p>Email chào mừng kèm link vào Góc Trả Mình Trước đã gửi tới chị. Chị xem cả mục <b>Spam (Thư rác)</b> và <b>Quảng cáo</b>. Nếu thư nằm trong Spam, chị bấm "Không phải thư rác" và kéo sang Hộp thư chính, để không lỡ bài các ngày sau.</p>
+    <p>Email chào mừng kèm link vào nhóm và quà tặng đã gửi tới chị. Chị xem cả mục <b>Spam (Thư rác)</b> và <b>Quảng cáo</b>. Nếu thư nằm trong Spam, chị bấm "Không phải thư rác" và kéo sang Hộp thư chính, để không lỡ bài các ngày sau.</p>
     <a class="btn" href="https://mail.google.com/" target="_blank" rel="noopener">Mở hộp thư Gmail</a>
   </div></div>
 
   <div class="step"><div class="n">3</div><div>
-    <h3>Vào Góc Trả Mình Trước, làm Ngày 0</h3>
-    <p>Cả 7 bài nằm ở Góc Trả Mình Trước. Chị nhập <b>đúng email đã dùng khi mua</b>, Ngoan gửi mã 6 số về email đó. Không thấy mã trong Hộp thư chính thì chị xem mục Spam (Thư rác) và Quảng cáo. Sau 10 phút vẫn chưa thấy, chị nhắn Zalo hỗ trợ kèm mã đơn.</p>
-    <p>Bắt đầu từ Ngày 0: xem video chào mừng và làm Money Root Check 8 câu (3 phút). Kết quả hiện luôn, Ngày 7 chị làm lại để so.</p>
-    <a class="btn" href="https://hoc.binhantaichinh.com/" target="_blank" rel="noopener">Vào Góc Trả Mình Trước</a>
+    <h3>Tạo mật khẩu và vào học</h3>
+    <p>Chị đặt mật khẩu ngay ở đây. Lần sau vào học, chị chỉ cần <b>email đã dùng khi mua</b> và mật khẩu này, không phải chờ mã.</p>
+    <div id="pwBox">
+      <div style="position:relative;margin-top:12px"><input id="newPw" type="password" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:13px 64px 13px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px"><a id="pwEye" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;cursor:pointer;color:var(--gold)">Hiện</a></div>
+      <p id="pwMsg" style="font-size:14px;color:#B03A2E;margin:8px 0 0"></p>
+      <a class="btn" id="pwBtn" href="#" style="margin-top:10px">Lưu mật khẩu và vào học</a>
+    </div>
+    <p style="font-size:14px;color:var(--ink2);margin-top:12px">Bắt đầu từ Ngày 0: xem video chào mừng và làm Money Root Check 8 câu (3 phút). Quên mật khẩu thì ở trang đăng nhập chị bấm "Nhận mã qua email".</p>
+    <a class="ghost" id="goLearn" href="https://hoc.binhantaichinh.com/">Vào Góc Trả Mình Trước</a>
   </div></div>
 
   <div class="step"><div class="n">4</div><div>
@@ -156,6 +161,20 @@ const TY = {
   if (!TY.ZALO_GROUP) $('zaloBtn').textContent = 'Vào nhóm Zalo [link chờ bổ sung]';
   if ((o.bump_ids || []).includes('b2')) { $('oneOne').hidden = false;  }
   if ((o.bump_ids || []).includes('b1')) { $('glc').hidden = false; }
+  // Đặt mật khẩu bằng mã đơn
+  $('pwEye').onclick = function(){ const i = $('newPw'); i.type = i.type === 'password' ? 'text' : 'password'; this.textContent = i.type === 'password' ? 'Hiện' : 'Ẩn'; };
+  $('pwBtn').onclick = async function(e){
+    e.preventDefault(); const pw = $('newPw').value || ''; const m = $('pwMsg');
+    if (!code) { m.textContent = 'Không thấy mã đơn. Chị vào Góc Trả Mình Trước và bấm "Nhận mã qua email".'; return; }
+    if (pw.length < 6) { m.textContent = 'Mật khẩu cần từ 6 ký tự.'; return; }
+    this.textContent = 'Đang lưu...'; m.textContent = '';
+    let r = {}; try { r = await (await fetch('/api/auth', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'set-password-order', code: code, password: pw }) })).json(); } catch (err) {}
+    this.textContent = 'Lưu mật khẩu và vào học';
+    if (r.ok) { try { localStorage.setItem('cp_token', r.token); } catch (err) {} $('pwBox').innerHTML = '<p style="color:#1E6544;font-weight:700;margin-top:10px">Đã lưu mật khẩu cho ' + r.email + '. Chị bấm nút bên dưới để vào học.</p>'; $('goLearn').className = 'btn'; return; }
+    if (r.hasPassword) { m.textContent = 'Email ' + (r.email || '') + ' đã có mật khẩu. Chị bấm "Vào Góc Trả Mình Trước" và đăng nhập.'; return; }
+    if (r.unpaid) { m.textContent = 'Đơn chưa xác nhận thanh toán. Chị chờ 1 phút rồi bấm lại.'; return; }
+    m.textContent = 'Chưa lưu được. Chị bấm "Vào Góc Trả Mình Trước" rồi chọn "Nhận mã qua email".';
+  };
   if (TY.VIDEO_YT) $('welcome').hidden = false;
   if (TY.VIDEO_YT) $('video').innerHTML = '<iframe style="width:100%;height:100%;border:0;border-radius:16px" src="https://www.youtube-nocookie.com/embed/' + TY.VIDEO_YT + '" allowfullscreen title="Lời chào từ Ngoan"></iframe>';
 })();

@@ -11,7 +11,7 @@ export default async function handler(req, res){
   if(action === 'list-users'){
     const users = await listKind('users');
     users.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    return res.status(200).json({ ok:true, users });
+    return res.status(200).json({ ok:true, users: users.map(u => { const { pwHash, pwSalt, ...rest } = u || {}; return Object.assign(rest, { hasPassword: !!pwHash }); }) });
   }
   if(action === 'enroll'){
     const email = lc(body.email);

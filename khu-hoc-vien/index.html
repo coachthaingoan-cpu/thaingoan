@@ -226,53 +226,90 @@ function allLessons(c){ const o=[]; (c.modules||[]).forEach(m=>(m.lessons||[]).f
 function findCourse(id){ return activeCourses.find(c=>c.id===id); }
 function applyBrand(){ const s=state.settings||DEFAULT_SETTINGS; if(s && (!s.siteName || /bình an tài chính/i.test(s.siteName))) s.siteName='Coach Thái Ngoan'; if(s && (!s.siteTag || /khu học viên|góc trả mình trước/i.test(s.siteTag))) s.siteTag='Tài chính cá nhân cho nữ chủ kinh doanh'; const i=document.getElementById('brandIcon'); if(i){i.textContent=s.icon||'▶'; document.getElementById('brandName').textContent=s.siteName||'Bình An Tài Chính'; document.getElementById('brandTag').textContent=isAdmin()?'CHẾ ĐỘ QUẢN TRỊ':(s.siteTag||'KHU HỌC VIÊN');} }
 
-/* ============ LOGIN (student OTP) ============ */
+/* ============ LOGIN (email + mật khẩu, mã email khi quên) ============ */
 function showLogin(){ document.getElementById('login').classList.remove('hidden'); document.getElementById('adminLogin').classList.add('hidden'); document.getElementById('app').classList.add('hidden'); state.loginStep='email'; renderLogin(); }
+function pwField(id,ph,ac){ return `<div style="position:relative;margin-top:10px"><input id="${id}" class="input" type="password" placeholder="${ph}" autocomplete="${ac}" style="padding-right:64px"><a onclick="const i=document.getElementById('${id}');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Hiện':'Ẩn'" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;cursor:pointer">Hiện</a></div>`; }
 function renderLogin(){
   const s=state.settings||DEFAULT_SETTINGS;
   let h=`<div class="logo">${esc(s.icon||'▶')}</div><h1>${esc(s.siteName||'Góc Trả Mình Trước')}</h1>`;
   if(state.loginStep==='email'){
-    h+=`<p>${esc(s.welcome||'Nhập email bạn đã dùng khi mua khóa để nhận mã đăng nhập.')}</p>
-      <input id="liEmail" class="input" type="email" placeholder="Email của bạn" autocomplete="email" value="${esc(state.loginEmail)}">
+    h+=`<p>Nhập email đã dùng khi mua và mật khẩu của chị.</p>
+      <input id="liEmail" class="input" type="email" placeholder="Email của chị" autocomplete="email" value="${esc(state.loginEmail)}">
+      ${pwField('liPw','Mật khẩu','current-password')}
       <div class="err" id="liErr"></div>
-      <button class="btn primary" id="liBtn" style="width:100%;margin-top:14px" onclick="requestOtp()"><span>Gửi mã đăng nhập</span></button>
-      <div class="alt">Bạn là giảng viên? <a onclick="openAdminLogin()">Đăng nhập quản trị</a></div>`;
-  } else {
-    h+=`<p>Mã 6 số đã gửi tới<br><b style="color:var(--w80)">${esc(state.loginEmail)}</b></p>
+      <button class="btn primary" id="liBtn" style="width:100%;margin-top:14px" onclick="loginPw()"><span>Vào học</span></button>
+      <div class="alt" style="line-height:1.9"><a onclick="forgotPw()"><b>Quên mật khẩu hoặc chưa có mật khẩu?</b> Nhận mã qua email</a><br>Bạn là giảng viên? <a onclick="openAdminLogin()">Đăng nhập quản trị</a></div>`;
+  } else if(state.loginStep==='otp'){
+    h+=`<p>Mã 6 số đã gửi tới<br><b style="color:var(--w80)">${esc(state.loginEmail)}</b><br><span style="font-size:13px">Không thấy thì chị xem cả mục Spam và Quảng cáo.</span></p>
       ${state._devCode?`<div class="testbox">Email chưa cấu hình gửi đi. Mã test của bạn:<br><b>${esc(state._devCode)}</b></div>`:''}
       <input id="liCode" class="input otp" maxlength="6" inputmode="numeric" placeholder="------" autocomplete="one-time-code">
       <div class="err" id="liErr"></div>
-      <button class="btn primary" id="liBtn" style="width:100%;margin-top:14px" onclick="verifyOtp()"><span>Vào học</span></button>
-      <div class="alt"><a onclick="resendOtp()">Gửi lại mã</a> · <a onclick="backToEmail()">Đổi email</a></div>`;
+      <button class="btn primary" id="liBtn" style="width:100%;margin-top:14px" onclick="verifyOtp()"><span>Tiếp tục</span></button>
+      <div class="alt"><a onclick="resendOtp()">Gửi lại mã</a> · <a onclick="backToEmail()">Quay lại</a></div>`;
+  } else {
+    h+=`<p>Chị đặt mật khẩu để lần sau vào học chỉ cần email và mật khẩu, không phải chờ mã.</p>
+      ${pwField('liNewPw','Mật khẩu mới (từ 6 ký tự)','new-password')}
+      <div class="err" id="liErr"></div>
+      <button class="btn primary" id="liBtn" style="width:100%;margin-top:14px" onclick="saveNewPw()"><span>Lưu mật khẩu và vào học</span></button>
+      <div class="alt"><a onclick="skipNewPw()">Để sau</a></div>`;
   }
   document.getElementById('loginCard').innerHTML=h;
-  const f=document.getElementById(state.loginStep==='email'?'liEmail':'liCode'); if(f){ f.focus(); f.addEventListener('keydown',e=>{if(e.key==='Enter'){state.loginStep==='email'?requestOtp():verifyOtp();}}); }
+  const fid={email:'liEmail',otp:'liCode',setpw:'liNewPw'}[state.loginStep]; const f=document.getElementById(state.loginStep==='email'&&state.loginEmail?'liPw':fid);
+  if(f){ f.focus(); }
+  document.querySelectorAll('#loginCard input').forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ ({email:loginPw,otp:verifyOtp,setpw:saveNewPw})[state.loginStep](); } }));
 }
 function backToEmail(){ state.loginStep='email'; state._devCode=null; renderLogin(); }
-async function requestOtp(){
-  const email=(document.getElementById('liEmail').value||'').trim();
-  const err=document.getElementById('liErr');
+async function loginPw(){
+  const email=(document.getElementById('liEmail').value||'').trim(); const pw=document.getElementById('liPw').value||'';
+  const err=document.getElementById('liErr'); state.loginEmail=email;
   if(!email||email.indexOf('@')<0){ err.textContent='Nhập email hợp lệ.'; return; }
+  if(!pw){ err.textContent='Nhập mật khẩu. Chưa có mật khẩu thì bấm "Nhận mã qua email" bên dưới.'; return; }
   err.textContent=''; btnLoad('liBtn',true);
-  const r=await apiPost('/api/auth',{action:'request-otp',email});
-  btnLoad('liBtn',false,'Gửi mã đăng nhập');
-  if(r.notfound){ err.textContent='Email này chưa có khóa nào. Kiểm tra đúng email đã dùng khi mua, hoặc liên hệ người bán.'; return; }
-  if(!r.ok){ err.textContent='Lỗi gửi mã, thử lại.'; return; }
-  state.loginEmail=email; state._devCode=r.devCode||null; state.loginStep='otp'; renderLogin();
+  const r=await apiPost('/api/auth',{action:'login-password',email,password:pw});
+  btnLoad('liBtn',false,'Vào học');
+  if(r.notfound){ err.textContent='Email này chưa có khóa nào. Kiểm tra đúng email đã dùng khi mua, hoặc nhắn Zalo hỗ trợ.'; return; }
+  if(r.noPassword){ err.innerHTML='Email này chưa đặt mật khẩu. <a onclick="forgotPw()"><b>Bấm vào đây để nhận mã qua email</b></a>, rồi đặt mật khẩu.'; return; }
+  if(r.locked){ err.textContent='Nhập sai nhiều lần. Chị thử lại sau 15 phút, hoặc bấm "Nhận mã qua email".'; return; }
+  if(!r.ok){ err.textContent='Mật khẩu chưa đúng. Quên mật khẩu thì bấm "Nhận mã qua email".'; return; }
+  state.token=r.token; localStorage.setItem(LS_TOKEN,r.token); await loadMe(); enterStudent();
 }
-async function resendOtp(){ const r=await apiPost('/api/auth',{action:'request-otp',email:state.loginEmail}); if(r.ok){ state._devCode=r.devCode||null; renderLogin(); toast('Đã gửi lại mã','ok'); } }
+async function forgotPw(){
+  const el=document.getElementById('liEmail'); const email=((el&&el.value)||state.loginEmail||'').trim();
+  const err=document.getElementById('liErr');
+  if(!email||email.indexOf('@')<0){ if(err) err.textContent='Nhập email trước, rồi bấm "Nhận mã qua email".'; return; }
+  if(err) err.textContent='';
+  const r=await apiPost('/api/auth',{action:'request-otp',email});
+  if(r.notfound){ if(err) err.textContent='Email này chưa có khóa nào. Kiểm tra đúng email đã dùng khi mua, hoặc nhắn Zalo hỗ trợ.'; return; }
+  if(r.limit){ if(err) err.textContent='Hôm nay đã gửi mã 5 lần. Chị nhắn Zalo hỗ trợ để được mở giúp.'; return; }
+  if(!r.ok){ if(err) err.textContent='Lỗi gửi mã, thử lại.'; return; }
+  state.loginEmail=email; state._devCode=r.devCode||null; state.loginStep='otp'; renderLogin();
+  if(r.cooldown) toast('Mã vừa gửi rồi, chị kiểm tra email nhé','ok');
+}
+async function requestOtp(){ return forgotPw(); }
+async function resendOtp(){ const r=await apiPost('/api/auth',{action:'request-otp',email:state.loginEmail}); if(r.limit){ toast('Hôm nay đã gửi 5 lần, chị nhắn Zalo hỗ trợ','err'); return; } if(r.cooldown){ toast('Chờ 1 phút rồi gửi lại nhé','ok'); return; } if(r.ok){ state._devCode=r.devCode||null; renderLogin(); toast('Đã gửi lại mã','ok'); } }
 async function verifyOtp(){
   const code=(document.getElementById('liCode').value||'').trim();
   const err=document.getElementById('liErr');
   if(code.length<4){ err.textContent='Nhập mã 6 số.'; return; }
   err.textContent=''; btnLoad('liBtn',true);
   const r=await apiPost('/api/auth',{action:'verify-otp',email:state.loginEmail,code});
-  btnLoad('liBtn',false,'Vào học');
+  btnLoad('liBtn',false,'Tiếp tục');
   if(r.expired){ err.textContent='Mã đã hết hạn. Gửi lại mã mới.'; return; }
   if(r.locked){ err.textContent='Nhập sai quá nhiều. Gửi lại mã mới.'; return; }
   if(!r.ok){ err.textContent='Mã không đúng.'; return; }
-  state.token=r.token; localStorage.setItem(LS_TOKEN,r.token); await loadMe(); enterStudent();
+  state.token=r.token; localStorage.setItem(LS_TOKEN,r.token);
+  state.loginStep='setpw'; renderLogin();
 }
+async function saveNewPw(){
+  const pw=document.getElementById('liNewPw').value||''; const err=document.getElementById('liErr');
+  if(pw.length<6){ err.textContent='Mật khẩu cần từ 6 ký tự.'; return; }
+  btnLoad('liBtn',true);
+  const r=await apiPost('/api/auth',{action:'set-password',token:state.token,password:pw});
+  btnLoad('liBtn',false,'Lưu mật khẩu và vào học');
+  if(!r.ok){ err.textContent='Chưa lưu được, chị thử lại.'; return; }
+  state.token=r.token; localStorage.setItem(LS_TOKEN,r.token); toast('Đã lưu mật khẩu','ok'); await loadMe(); enterStudent();
+}
+async function skipNewPw(){ await loadMe(); enterStudent(); }
 
 /* ============ ADMIN LOGIN ============ */
 function openAdminLogin(){ document.getElementById('login').classList.add('hidden'); document.getElementById('adminLogin').classList.remove('hidden'); const p=document.getElementById('adminPass'); p.value=''; p.focus(); p.onkeydown=e=>{if(e.key==='Enter')tryAdmin();}; }
