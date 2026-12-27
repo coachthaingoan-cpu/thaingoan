@@ -296,3 +296,10 @@ h1,h2,h3{text-wrap:wrap}
 .cards+p{margin-top:16px}
 .vrow small{display:block;font-size:13.5px;line-height:1.5;color:var(--ink2);margin-top:3px;font-weight:400}
 .vlabel{margin:14px 0 2px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+
+.hero .hlabel{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-l);margin-bottom:14px}
+.hero .for2{color:#E9E1D1;font-size:16.5px;line-height:1.6;margin:0 0 16px}
+.hero .hquote{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:#F3ECDD;border-left:3px solid var(--gold-l);padding:4px 0 4px 14px;margin:0 0 22px}
+.hero h1.h1-long{font-size:clamp(28px,6.4vw,44px);line-height:1.22;margin-bottom:16px}
+.hero h1.h1-long .g{white-space:normal}
+.sticky .btn{line-height:1.2}
