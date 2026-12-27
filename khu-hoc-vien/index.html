@@ -643,7 +643,7 @@ function adminUsers(){
   const opts=state.adminData.courses.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}</option>`).join('');
   const rows=state.users.map(u=>{
     const cs=(u.courses||[]).map(id=>{ const c=state.adminData.courses.find(x=>x.id===id); return esc(c?c.title:id); }).join(', ')||'<span style="color:var(--w30)">chưa có</span>';
-    return `<tr><td><b style="color:var(--w)">${esc(u.email)}</b></td><td>${esc(u.name||'-')}</td><td>${cs}</td><td>${fmtDate(u.lastLogin)}</td><td style="text-align:right"><button class="btn sm danger" onclick="removeUser('${esc(u.email)}')">Xóa</button></td></tr>`;
+    return `<tr><td><b style="color:var(--w)">${esc(u.email)}</b></td><td>${esc(u.name||'-')}</td><td>${cs}</td><td>${u.hasPassword?'<span style="color:#7FB77E">Đã đặt</span>':'<span style="color:#E0A458">Chưa đặt</span>'}</td><td>${fmtDate(u.lastLogin)}</td><td style="text-align:right"><button class="btn sm danger" onclick="removeUser('${esc(u.email)}')">Xóa</button></td></tr>`;
   }).join('');
   return `<div class="card" style="padding:16px 18px;margin-bottom:18px"><div style="font-size:13px;font-weight:700;color:var(--w);margin-bottom:10px">Thêm / cấp quyền học viên thủ công</div>
     <div style="display:grid;grid-template-columns:1.4fr 1fr 1.2fr auto;gap:8px">
@@ -651,7 +651,7 @@ function adminUsers(){
       <select class="select" id="enCourse">${opts||'<option value="">(chưa có khóa)</option>'}</select>
       <button class="btn primary" onclick="enrollUser()"><span>Cấp quyền</span></button></div>
     <div class="hint">Khi đã bật webhook SePay, việc này tự động sau mỗi thanh toán. Đây là cách cấp tay khi cần.</div></div>
-    <div class="card" style="padding:6px 4px;overflow:auto"><table class="tbl"><thead><tr><th>Email</th><th>Tên</th><th>Khóa</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="5" style="text-align:center;color:var(--w30);padding:30px">Chưa có học viên</td></tr>'}</tbody></table></div>`;
+    <div class="card" style="padding:6px 4px;overflow:auto"><table class="tbl"><thead><tr><th>Email</th><th>Tên</th><th>Khóa</th><th>Mật khẩu</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center;color:var(--w30);padding:30px">Chưa có học viên</td></tr>'}</tbody></table></div>`;
 }
 async function refreshHw(){ const r=await apiPost('/api/homework',{action:'list',password:state.adminPw}); state.hwList=(r.ok&&r.items)||[]; }
 function adminHw(){
@@ -667,7 +667,7 @@ async function sendFeedback(i){
   else { btnLoad('fbBtn'+i,false,'Gửi lời chữa'); toast('Chưa gửi được','err'); }
 }
 function adminOrders(){
-  const rows=state.orders.map(o=>{ const c=state.adminData.courses.find(x=>x.id===o.courseId); return `<tr><td><code style="color:var(--or-soft)">${esc(o.code)}</code></td><td>${esc(o.email)}</td><td>${esc(c?c.title:(o.courseId||'-'))}</td><td>${fmtVnd(o.amount)}</td><td><span class="badge ${o.status==='paid'?'paid':'pending'}">${o.status==='paid'?'Đã thanh toán':'Chờ'}</span></td><td>${fmtDate(o.createdAt)}</td><td style="text-align:right"><button class="icon-btn danger" onclick="removeOrder('${esc(o.code)}')" title="Xóa đơn">✕</button></td></tr>`; }).join('');
+  const rows=state.orders.map(o=>{ const c=state.adminData.courses.find(x=>x.id===o.courseId); return `<tr><td><code style="color:var(--or-soft)">${esc(o.code)}</code></td><td>${esc(o.email)}</td><td>${esc(c?c.title:(o.courseId||'-'))}</td><td>${fmtVnd(o.amount)}</td><td><span class="badge ${o.status==='paid'?'paid':'pending'}">${o.status==='paid'?'Đã thanh toán':'Chờ'}</span>${o.welcome?`<div class="hint" style="margin:4px 0 0">${o.welcome.sent?'Thư chào mừng: đã gửi':'Thư chào mừng: lỗi '+esc(o.welcome.reason||'')}</div>`:''}</td><td>${fmtDate(o.createdAt)}</td><td style="text-align:right"><button class="icon-btn danger" onclick="removeOrder('${esc(o.code)}')" title="Xóa đơn">✕</button></td></tr>`; }).join('');
   return `<div class="card" style="padding:6px 4px;overflow:auto"><table class="tbl"><thead><tr><th>Mã đơn</th><th>Email</th><th>Khóa</th><th>Số tiền</th><th>Trạng thái</th><th>Thời gian</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="7" style="text-align:center;color:var(--w30);padding:30px">Chưa có đơn hàng</td></tr>'}</tbody></table></div><div class="hint" style="margin-top:10px">Đơn tạo khi học viên thanh toán trên sales page (qua mã đơn nhúng trong nội dung chuyển khoản VietQR). Webhook SePay sẽ tự chuyển sang "Đã thanh toán" và cấp quyền.</div>`;
 }
 function adminSettings(){

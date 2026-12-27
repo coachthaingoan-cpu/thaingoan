@@ -53,7 +53,7 @@ export default async function handler(req, res){
   // Đã thanh toán: hủy thư mời đang hẹn giờ (nếu chưa gửi).
   try{ const mk = await readAt(pathFor('nhac-chua-mua', email)); if(mk && mk.id && !mk.cancelled && Date.now() < mk.at){ const c = await cancelEmail(mk.id); mk.cancelled = c.ok; await writeAt(pathFor('nhac-chua-mua', email), mk); } }catch(e){}
 
-  await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
+  const welcome = await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${esc(user.name || '')},</p>
      <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Góc Trả Mình Trước của chị đã mở, cả 7 bài đang chờ chị.</p>
      <p><b>Vào nhóm Zalo "Trả Mình Trước":</b> <a href="https://zalo.me/g/9pxatsonheua3sont7qw">bấm vào đây để vào nhóm</a>. Kẹt chỗ nào chị hỏi trong nhóm, làm xong mỗi ngày chị báo "Xong Ngày ..." để giữ nhịp.</p>
@@ -62,6 +62,8 @@ export default async function handler(req, res){
      ${(order.bump_ids || []).includes('b1') ? '<p>Chị đã chọn thêm <b>Bộ Giữ Lương Chủ 2027</b>. Chị tải ở đây: <a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/so-tay-giu-luong-chu-2027.pdf">Sổ tay Tháng khó vẫn giữ lương chủ</a> và <a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/giu-nhip-12-thang-2027.xlsx">Bảng Giữ nhịp 12 tháng 2027</a> (mở bằng Google Sheets hoặc Excel).</p>' : ''}
      ${(order.bump_ids || []).includes('b2') ? '<p>Chị đã chọn thêm <b>60 phút 1-1 lập kế hoạch tài chính gia đình 2027</b>. Chị chọn giờ ở đây: <a href="https://calendly.com/coachthaingoan/coachthaingoan">https://calendly.com/coachthaingoan/coachthaingoan</a>. Trước buổi, chị làm xong Ngày 1 đến Ngày 5 để Ngoan lập kế hoạch năm 2027 trên lương chủ và con số thật của nhà mình.</p>' : ''}
      <p><a href="https://hoc.binhantaichinh.com/" style="display:inline-block;background:#B8914A;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Vào Góc Trả Mình Trước</a></p><p>Chị vào Góc Trả Mình Trước tại <a href="https://hoc.binhantaichinh.com/">hoc.binhantaichinh.com</a>, nhập chính email này (<b>${email}</b>), và mật khẩu chị đã đặt ở trang cảm ơn. Chưa đặt hoặc quên mật khẩu thì chị bấm "Nhận mã qua email" ở trang đăng nhập.</p><p>Ngoan · Bình An Tài Chính</p>`);
+
+  try{ order.welcome = { sent: !!(welcome && welcome.sent), id: (welcome && welcome.id) || '', reason: (welcome && welcome.reason) || '', at: Date.now() }; await writeAt(pathFor('orders', order.code), order); }catch(e){}
 
   try{ const c = await sendPurchase(order); order.capi = c.ok ? 'ok' : (c.skipped || c.error); await writeAt(pathFor('orders', order.code), order); }catch(e){}
 
