@@ -5,7 +5,7 @@ import crypto from 'crypto';
 const SECRET = (process.env.SESSION_SECRET || 'dev-secret-change-me').trim();
 
 export function lc(email){ return String(email || '').trim().toLowerCase(); }
-export function adminOk(pass){ return String(pass || '') === (process.env.ADMIN_PASSWORD || 'admin').trim(); }
+export function adminOk(pass){ return String(pass || '').trim() === (process.env.ADMIN_PASSWORD || 'admin').trim(); }
 
 // deterministic-but-secret path so user/order data can't be guessed even if the store base URL leaks
 export function pathFor(kind, key){
