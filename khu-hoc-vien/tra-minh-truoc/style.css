@@ -303,3 +303,5 @@ h1,h2,h3{text-wrap:wrap}
 .hero h1.h1-long{font-size:clamp(28px,6.4vw,44px);line-height:1.22;margin-bottom:16px}
 .hero h1.h1-long .g{white-space:normal}
 .sticky .btn{line-height:1.2}
+
+.hero .hpre{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.3;color:var(--gold-l);margin:0 0 8px}
