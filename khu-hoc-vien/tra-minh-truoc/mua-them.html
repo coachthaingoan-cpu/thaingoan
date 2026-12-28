@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chọn thêm · 7 Ngày Trả Mình Trước</title>
+<meta name="theme-color" content="#0F2A33">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:var(--navy);color:#EFE7D6;padding:22px 0 26px}
+.top h1{font-size:clamp(28px,6.5vw,38px);margin-top:12px;color:#FBF6EC}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px}
+.tagline{display:inline-block;background:#FBF0E0;color:#A63D2A;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.pname{font:700 24px/1.25 var(--serif);color:var(--navy);margin:0 0 6px}
+.price{font-size:17px;font-weight:800;margin:6px 0 4px}
+.price s{color:var(--muted);font-weight:400;margin-right:8px}
+.price b{font:700 30px/1 var(--serif);color:var(--navy)}
+.bimg{width:100%;border-radius:12px;margin:10px 0}
+.gain{list-style:none;margin:10px 0 0;padding:0}
+.gain li{position:relative;padding:6px 0 6px 28px;font-size:15.5px;line-height:1.5}
+.gain li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 16px var(--sans);outline:none}
+input:focus{border-color:var(--gold)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:400;line-height:1.5;margin:14px 0 0;color:var(--ink2)}
+.agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.err{display:none;color:var(--err);font-size:14px;margin-top:10px}
+#payBox{display:none}#payBox.on{display:block}
+.qr{background:#fff;border-radius:14px;padding:12px;max-width:280px;margin:6px auto 14px;border:1px solid var(--line);min-height:120px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{text-align:right}
+.cp{border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 8px;font:600 12px var(--sans);margin-left:6px;cursor:pointer}
+.wait{display:flex;gap:10px;align-items:center;font-size:14.5px;margin:14px 0;color:var(--ink2)}
+.spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold-d);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.done{color:var(--ok);font-weight:700}
+.btn2{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1px solid var(--gold);background:transparent;font:700 15px var(--sans);color:var(--gold-d);cursor:pointer}
+main.wrap{width:min(640px,100% - 36px)}
+</style>
+<script src="chung.js"></script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="backlink" href="https://hoc.binhantaichinh.com/">← Về Góc Trả Mình Trước</a>
+  <h1 id="h1">Chọn thêm</h1>
+  <p class="lead">Ưu đãi dành cho chị đã tham gia 7 Ngày Trả Mình Trước.</p>
+</div></div>
+
+<main class="wrap" style="padding-bottom:40px">
+  <div id="orderBox">
+    <div class="box" id="itemBox"></div>
+
+    <div class="box">
+      <div class="lbl">Thông tin của chị</div>
+      <label for="name">Họ và tên</label><input id="name" autocomplete="name" placeholder="Nguyễn Thị Lan">
+      <label for="email">Email chị dùng để vào học</label><input id="email" type="email" autocomplete="email" placeholder="chi@email.com">
+      <label class="agree"><input type="checkbox" id="agree"> <span>Tôi đồng ý với <a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a> và <a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a>.</span></label>
+      <div style="margin-top:14px"><button class="btn" id="payBtn" type="button">Thanh toán</button></div>
+      <p class="err" id="err">Chị kiểm lại giúp: họ tên và email chị dùng để vào học.</p>
+      <p class="err" id="err2">Chị tích vào ô đồng ý chính sách giúp Ngoan nhé.</p>
+    </div>
+  </div>
+
+  <div id="payBox" class="box">
+    <div class="lbl">Quét mã để thanh toán</div>
+    <div class="qr"><img id="qrImg" alt="Mã QR chuyển khoản" onerror="this.replaceWith(document.createTextNode('Mã QR hiện khi trang chạy trên tên miền thật. Chị chuyển khoản theo thông tin bên dưới.'))"></div>
+    <div class="kv"><span>Ngân hàng</span><b id="kBank"></b></div>
+    <div class="kv"><span>Số tài khoản</span><b><span id="kAcc"></span><button class="cp" data-cp="kAcc">Chép</button></b></div>
+    <div class="kv"><span>Chủ tài khoản</span><b id="kName"></b></div>
+    <div class="kv"><span>Số tiền</span><b><span id="kAmt"></span><span id="kAmtRaw" hidden></span><button class="cp" data-cp="kAmtRaw">Chép</button></b></div>
+    <div class="kv"><span>Nội dung (bắt buộc)</span><b><span id="kDes"></span><button class="cp" data-cp="kDes">Chép</button></b></div>
+    <div class="wait" id="wait"><i class="spin"></i><span>Đang chờ ngân hàng báo về. Trang tự báo khi nhận được tiền.</span></div>
+    <button class="btn2" id="sentBtn" type="button">Tôi đã chuyển khoản</button>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sản phẩm thông tin điện tử chia sẻ cách tổ chức tiền gia đình, không phải tư vấn đầu tư, thuế hay pháp lý. Kết quả phụ thuộc lợi nhuận kinh doanh và kỷ luật của từng gia đình.</p>
+    <p class="links"><a href="chinh-sach-bao-mat.html" target="_blank" rel="noopener">Chính sách bảo mật</a><a href="chinh-sach-hoan-tien.html" target="_blank" rel="noopener">Chính sách hoàn tiền</a><a href="https://zalo.me/0566503999" target="_blank" rel="noopener">Zalo hỗ trợ: 056 6503 999</a></p>
+  </div>
+</footer>
+
+<script>
+const ITEMS = {
+  b1: { name: 'Bộ Giữ Lương Chủ 2027', price: 159000, compare: 795000, img: 'bump-giu-luong-chu.jpg',
+    lead: 'Những tháng khó là lúc lương chủ hay bị rút lại đầu tiên. Bộ này cho chị cách xử lý từng tình huống trong 5 phút, và một bảng báo ngay tháng nào lệnh chưa chạy.',
+    gain: ['Sổ tay "Tháng khó vẫn giữ lương chủ": 12 tình huống hay làm vỡ lương chủ (nhập hàng lớn, Tết, khách nợ, người quen hỏi vay...), mỗi tình huống 1 trang làm theo', 'Bảng "Giữ nhịp 12 tháng 2027": mỗi tháng ghi lương chủ và phần trả mình trước, bảng tự cộng tài sản dồn lại, tháng nào lệnh chưa chạy thì tô đỏ', 'Mở ngay trong mục "Quà của chị" sau khi thanh toán'] },
+  b2: { name: '60 phút 1-1 lập kế hoạch tài chính gia đình 2027', price: 999000, compare: 5555000, img: 'bump-ke-hoach-2027.jpg',
+    lead: 'Có lương chủ rồi, bước tiếp theo là cho số tiền đó một kế hoạch cả năm. 60 phút riêng với Ngoan, trên con số thật của nhà mình. Sau buổi, chị có:',
+    gain: ['Ngân sách 2027 cho cả nhà: thu, chi thiết yếu, chi cho bản thân, các khoản lớn như Tết, học phí', 'Mục tiêu tài chính 2027: mỗi mục tiêu có số tiền, có hạn, có thứ tự', 'Kế hoạch phân bổ thu nhập và tài sản từng tháng', 'Cách tự lập kế hoạch cho những năm sau', 'Link đặt lịch gửi qua email ngay sau khi thanh toán. Gọi online.'] }
+};
+const BANK = { acc: '51449897', bank: 'ACB', name: 'HO KINH DOANH COACH THAI NGOAN BINH AN TAI CHINH' };
+const API = (location.hostname.endsWith('binhantaichinh.com') || location.hostname.endsWith('vercel.app')) ? '/api' : '';
+(function(){
+  const S = window.SITE, $ = id => document.getElementById(id), vnd = n => Number(n).toLocaleString('vi-VN') + 'đ';
+  const id = new URLSearchParams(location.search).get('item');
+  const it = ITEMS[id];
+  if (!it) { location.href = 'https://hoc.binhantaichinh.com/'; return; }
+  $('h1').textContent = it.name;
+  $('itemBox').innerHTML = '<span class="tagline">Ưu đãi cho chị đã mua 7 Ngày Trả Mình Trước</span>' +
+    '<div class="pname">' + it.name + '</div>' +
+    '<div class="price"><s>Giá gốc ' + vnd(it.compare) + '</s><b>' + vnd(it.price) + '</b></div>' +
+    (it.img ? '<img class="bimg" src="' + it.img + '" alt="' + it.name + '">' : '') +
+    '<p style="margin:6px 0 0">' + it.lead + '</p><ul class="gain">' + it.gain.map(g => '<li>' + g + '</li>').join('') + '</ul>';
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('fs_buyer') || '{}'); } catch (e) {}
+  $('name').value = saved.name || ''; $('email').value = saved.email || '';
+  const okM = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  let code = '', amt = 0, timer = null, t0 = 0;
+  $('payBtn').addEventListener('click', async () => {
+    const d = { name: $('name').value.trim(), email: $('email').value.trim() };
+    if (d.name.length < 2 || !okM(d.email)) { $('err').style.display = 'block'; return; }
+    $('err').style.display = 'none';
+    if (!$('agree').checked) { $('err2').style.display = 'block'; return; }
+    $('err2').style.display = 'none';
+    if (!code) {
+      if (!API) { $('err').textContent = 'Bản xem trước: thanh toán chỉ chạy trên trang thật.'; $('err').style.display = 'block'; return; }
+      $('payBtn').disabled = true;
+      try {
+        const r = await fetch(API + '/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ addon: id }, d)) });
+        const j = await r.json(); if (!j.ok) throw new Error('order');
+        code = j.code; amt = j.amount;
+      } catch (e) {
+        $('payBtn').disabled = false;
+        $('err').textContent = 'Chưa tạo được đơn. Chị thử lại sau vài giây, hoặc nhắn Zalo hỗ trợ.'; $('err').style.display = 'block'; return;
+      }
+    }
+    $('qrImg').src = 'https://qr.sepay.vn/img?acc=' + encodeURIComponent(BANK.acc) + '&bank=' + encodeURIComponent(BANK.bank) + '&amount=' + amt + '&des=' + encodeURIComponent(code);
+    $('kBank').textContent = BANK.bank; $('kAcc').textContent = BANK.acc; $('kName').textContent = BANK.name;
+    $('kAmt').textContent = vnd(amt); $('kAmtRaw').textContent = String(amt); $('kDes').textContent = code;
+    $('orderBox').style.display = 'none'; $('payBox').classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (S && S.track) S.track('AddPaymentInfo', { value: amt, currency: 'VND' });
+    if (!timer) { t0 = Date.now(); timer = setInterval(check, 6000); }
+  });
+  async function check(){
+    if (Date.now() - t0 > 30 * 60 * 1000) { clearInterval(timer); return; }
+    try {
+      const j = await (await fetch(API + '/check?code=' + encodeURIComponent(code), { cache: 'no-store' })).json();
+      if (j.status === 'paid') {
+        clearInterval(timer);
+        if (S && S.track) S.track('Purchase', { value: amt, currency: 'VND', content_name: it.name }, { eventID: code });
+        $('wait').innerHTML = '<span class="done">Đã nhận thanh toán. ' + (id === 'b2' ? 'Link đặt lịch đã gửi vào email của chị.' : 'Món của chị đã mở trong mục "Quà của chị".') + '</span>';
+        $('sentBtn').outerHTML = '<a class="btn" href="https://hoc.binhantaichinh.com/" style="margin-top:10px">Về Góc Trả Mình Trước</a>';
+      } else if (j.status === 'partial') {
+        $('wait').innerHTML = '<i class="spin"></i><span>Đã nhận ' + vnd(j.got) + ', còn thiếu ' + vnd(j.need - j.got) + '. Chị chuyển thêm phần còn thiếu với cùng nội dung ' + code + '.</span>';
+      }
+    } catch (e) {}
+  }
+  $('sentBtn').addEventListener('click', () => {
+    $('wait').innerHTML = '<i class="spin"></i><span>Ngân hàng thường báo về trong 1 đến 3 phút. Quá 15 phút chưa thấy, chị nhắn <a href="https://zalo.me/0566503999" target="_blank" rel="noopener">Zalo hỗ trợ</a> kèm mã đơn ' + code + '.</span>';
+    check();
+  });
+  document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', () => { try { navigator.clipboard.writeText($(b.dataset.cp).textContent); b.textContent = 'Đã chép'; setTimeout(() => b.textContent = 'Chép', 1400); } catch (e) {} }));
+})();
+</script>
+</body>
+</html>

@@ -24,8 +24,10 @@ export default async function handler(req, res){
   const email = lc(body.email);
   if(!email || email.indexOf('@') < 0) return res.status(400).json({ ok:false, error:'email' });
 
-  const price = Date.now() < SALE_END ? PRICE_SALE : PRICE_REGULAR;
-  const bumpIds = (Array.isArray(body.bump_ids) ? body.bump_ids : []).filter(id => BUMPS[id]);
+  // Mua thêm món kèm từ trang học (học viên đã có khoá): chỉ tính tiền món kèm.
+  const addon = BUMPS[body.addon] ? String(body.addon) : '';
+  const price = addon ? 0 : (Date.now() < SALE_END ? PRICE_SALE : PRICE_REGULAR);
+  const bumpIds = addon ? [addon] : (Array.isArray(body.bump_ids) ? body.bump_ids : []).filter(id => BUMPS[id]);
   const amount = price + bumpIds.reduce((s, id) => s + BUMPS[id].price, 0);
 
   const code = 'TMT' + crypto.randomInt(1000000, 10000000);
@@ -39,14 +41,14 @@ export default async function handler(req, res){
     fbp: String(body.fbp || '').slice(0, 120), fbc: String(body.fbc || '').slice(0, 200),
     ip: String((req.headers['x-forwarded-for'] || '').split(',')[0] || '').trim().slice(0, 60),
     ua: String(req.headers['user-agent'] || '').slice(0, 300),
-    status: 'pending', got: 0, createdAt: Date.now()
+    status: 'pending', got: 0, createdAt: Date.now(), addon: !!addon
   };
   await writeAt(pathFor('orders', code), order);
   try{ await sheetRow('7-ngay-cho-thanh-toan', order, { trang_thai: 'Chờ thanh toán' }, 3000); }catch(e){}
   // Hẹn thư mời cho người chưa chuyển khoản: mỗi email chỉ một lần, chỉ trong đợt giá 299k.
   try{
     const at = Date.now() + NHAC_SAU_PHUT * 60000;
-    if(at < SALE_END){
+    if(at < SALE_END && !addon){
       const mk = pathFor('nhac-chua-mua', email);
       const user = await readAt(pathFor('users', email));
       const daMua = user && (user.courses || []).includes(COURSE_ID);

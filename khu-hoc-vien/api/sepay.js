@@ -54,7 +54,14 @@ export default async function handler(req, res){
   // Đã thanh toán: hủy thư mời đang hẹn giờ (nếu chưa gửi).
   try{ const mk = await readAt(pathFor('nhac-chua-mua', email)); if(mk && mk.id && !mk.cancelled && Date.now() < mk.at){ const c = await cancelEmail(mk.id); mk.cancelled = c.ok; await writeAt(pathFor('nhac-chua-mua', email), mk); } }catch(e){}
 
-  const welcome = await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
+  const addonHtml = `<p>Chào chị ${esc(user.name || '')},</p>
+     <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Cảm ơn chị đã chọn thêm.</p>
+     ${(order.bump_ids || []).includes('b1') ? '<p><b>Bộ Giữ Lương Chủ 2027</b> của chị đã mở trong mục "Quà của chị" ở Góc Trả Mình Trước. Chị tải ngay ở đây: <a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/so-tay-giu-luong-chu-2027.pdf">Sổ tay Tháng khó vẫn giữ lương chủ</a> và <a href="https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/giu-nhip-12-thang-2027.xlsx">Bảng Giữ nhịp 12 tháng 2027</a>.</p>' : ''}
+     ${(order.bump_ids || []).includes('b2') ? '<p><b>60 phút 1-1 lập kế hoạch tài chính gia đình 2027</b>: chị chọn giờ ở đây <a href="https://calendly.com/coachthaingoan/coachthaingoan">https://calendly.com/coachthaingoan/coachthaingoan</a>. Trước buổi, chị làm xong Ngày 1 đến Ngày 5 để Ngoan lập kế hoạch trên con số thật của nhà mình.</p>' : ''}
+     <p>Ngoan · Bình An Tài Chính</p>`;
+  const welcome = order.addon
+    ? await sendEmail(email, 'Món chị chọn thêm đã sẵn sàng', addonHtml)
+    : await sendEmail(email, 'Chị đã có quyền vào 7 Ngày Trả Mình Trước',
     `<p>Chào chị ${esc(user.name || '')},</p>
      <p>Ngoan đã nhận được thanh toán cho đơn <b>${order.code}</b>. Góc Trả Mình Trước của chị đã mở, cả 7 bài đang chờ chị.</p>
      <p><b>Vào nhóm Zalo "Trả Mình Trước":</b> <a href="https://zalo.me/g/9pxatsonheua3sont7qw">bấm vào đây để vào nhóm</a>. Kẹt chỗ nào chị hỏi trong nhóm, làm xong mỗi ngày chị báo "Xong Ngày ..." để giữ nhịp.</p>

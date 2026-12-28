@@ -191,7 +191,7 @@ main.wrap{width:min(1080px,100% - 36px)}
       </div>
     </div>
 
-    <h2 class="bhead">Thêm vào đơn, <i>giá chỉ có ở bước này</i></h2>
+    <h2 class="bhead">Thêm vào đơn, <i>giá ưu đãi cho người mua 7 ngày</i></h2>
     <p class="bsub">Tick để thêm. Bỏ tick nếu chị đổi ý, tổng tiền tự cập nhật.</p>
     <div id="bumps"></div>
 
@@ -316,8 +316,7 @@ const CONFIG = {
       (b.forWho ? '<div class="for">' + b.forWho + '</div>' : '') +
       '<div class="bar"><span class="arrow">➜</span><span class="cb"></span><span>' + b.head + '</span></div>' +
       '<div class="body"><div class="bp">' + (b.compare ? '<s>' + vnd(b.compare) + '</s>' : '') + '+' + vnd(b.price) + (b.compare ? ' <span class="offs">Giảm ' + Math.round(100 - b.price * 100 / b.compare) + '%</span>' : '') + '</div>' +
-      '<div class="only">Giá này chỉ có một lần ở bước thanh toán này.</div>' +
-      (b.img ? '<img class="bimg" src="' + b.img + '" alt="' + b.name + '" loading="lazy">' : '') + b.desc +
+            (b.img ? '<img class="bimg" src="' + b.img + '" alt="' + b.name + '" loading="lazy">' : '') + b.desc +
       (b.tag ? '<div><span class="tag">' + b.tag + '</span></div>' : '') +
       (b.more ? '<details><summary>Xem chi tiết ' + b.name + '</summary>' + b.more + '</details>' : '') + '</div></div>').join('');
   document.querySelectorAll('.bump details').forEach(d => d.addEventListener('click', e => e.stopPropagation()));
