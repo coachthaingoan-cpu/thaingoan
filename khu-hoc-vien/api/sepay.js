@@ -49,6 +49,7 @@ export default async function handler(req, res){
   let user = await readAt(pathFor('users', email)) || { email, name: order.name || '', courses: [], createdAt: Date.now() };
   if(order.name) user.name = order.name;
   if(order.courseId && !(user.courses || []).includes(order.courseId)) user.courses = (user.courses || []).concat([order.courseId]);
+  user.bumps = Array.from(new Set((user.bumps || []).concat(order.bump_ids || [])));
   await writeAt(pathFor('users', email), user);
   // Đã thanh toán: hủy thư mời đang hẹn giờ (nếu chưa gửi).
   try{ const mk = await readAt(pathFor('nhac-chua-mua', email)); if(mk && mk.id && !mk.cancelled && Date.now() < mk.at){ const c = await cancelEmail(mk.id); mk.cancelled = c.ok; await writeAt(pathFor('nhac-chua-mua', email), mk); } }catch(e){}

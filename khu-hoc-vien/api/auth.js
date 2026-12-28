@@ -1,7 +1,7 @@
 // Student auth: email + mật khẩu (chính), mã 6 số qua email (khi quên hoặc chưa đặt mật khẩu).
 // Tài khoản phải có sẵn (tạo khi thanh toán hoặc admin thêm).
 import crypto from 'crypto';
-import { lc, pathFor, readAt, writeAt, deleteAt, readContent, sign, verify } from '../lib/store.js';
+import { lc, pathFor, readAt, writeAt, deleteAt, readContent, sign, verify, listKind } from '../lib/store.js';
 import { sendEmail } from '../lib/email.js';
 
 const SESSION_MS = 90*24*3600*1000;
@@ -109,10 +109,20 @@ export default async function handler(req, res){
     if(!p) return res.status(401).json({ ok:false });
     const user = await readAt(pathFor('users', p.email));
     if(!user) return res.status(401).json({ ok:false });
+    // Món kèm đã mua: đơn cũ chưa ghi vào hồ sơ thì tìm một lần trong danh sách đơn rồi lưu lại.
+    if(!Array.isArray(user.bumps)){
+      try{
+        const orders = await listKind('orders');
+        const b = new Set();
+        orders.filter(o => o && o.status === 'paid' && String(o.email || '').toLowerCase() === user.email).forEach(o => (o.bump_ids || []).forEach(id => b.add(id)));
+        user.bumps = Array.from(b);
+        await writeAt(pathFor('users', user.email), user);
+      }catch(e){ user.bumps = []; }
+    }
     const content = await readContent();
     const all = (content && content.courses) || [];
     const mine = all.filter(c => (user.courses || []).includes(c.id));
-    return res.status(200).json({ ok:true, user: { email:user.email, name:user.name || '', hasPassword: !!user.pwHash }, courses: mine });
+    return res.status(200).json({ ok:true, user: { email:user.email, name:user.name || '', hasPassword: !!user.pwHash, bumps: user.bumps || [] }, courses: mine });
   }
 
   return res.status(400).json({ ok:false });

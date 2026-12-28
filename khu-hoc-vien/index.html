@@ -381,6 +381,19 @@ function renderCatalog(courses,adminPreview){
   const back=adminPreview?`<a class="back" onclick="enterAdmin()">← Về quản trị</a>`:'';
   view().innerHTML=`<div class="page"><div class="wrap">${back}<div class="hero"><span class="sec-label">${esc(s.siteTag||'Góc Trả Mình Trước')}</span><h1>${esc(adminPreview?(s.siteName||'Khóa học'):('Xin chào'+(state.user&&state.user.name?', '+esc(state.user.name):'')))}</h1><div class="divider"></div><p>${courses.length?'Chọn khóa học để tiếp tục.':''}</p></div>${courses.length?`<div class="grid">${cards}</div>`:empty}</div></div>`;
 }
+function giftBox(c){
+  if(!c||c.id!=='tra-minh-truoc') return '';
+  const T='https://hoc.binhantaichinh.com/tra-minh-truoc/tai-lieu/';
+  const b=(state.user&&state.user.bumps)||[];
+  const row=(ic,name,note,href,btn)=>`<a class="mat-row card" href="${href}" target="_blank" rel="noopener"><span class="mi">${ic}</span><span class="mn"><b style="color:var(--w)">${name}</b><br><span style="font-size:13px;color:var(--w60,rgba(255,255,255,.6))">${note}</span></span><span class="btn sm">${btn}</span></a>`;
+  let h=row('🎁','Money Date Kit','3 câu mở lời và cách ngồi xem con số cùng nhau, dùng ở Ngày 6',T+'money-date-kit.pdf','Tải về')
+   +row('🧧','Sổ Tết Bình An 2027','Tách tiền Tết kinh doanh và tiền Tết nhà, giữ lương chủ qua Tết',T+'so-tet-binh-an-2027.pdf','Tải về')
+   +row('🎥','Masterclass "Vợ hiểu tiền, gia đình bình yên"','Bản ghi xem lại','https://www.youtube.com/live/JPooeYwidB0','Xem');
+  if(b.includes('b1')) h+=row('📒','Sổ tay Tháng khó vẫn giữ lương chủ','Trong Bộ Giữ Lương Chủ 2027 chị đã chọn thêm',T+'so-tay-giu-luong-chu-2027.pdf','Tải về')
+   +row('📊','Bảng Giữ nhịp 12 tháng 2027','Mở bằng Google Sheets hoặc Excel',T+'giu-nhip-12-thang-2027.xlsx','Tải về');
+  if(b.includes('b2')) h+=row('📅','Đặt lịch 60 phút 1-1 với Ngoan','Chị làm xong Ngày 1 đến Ngày 5 trước buổi nhé','https://calendly.com/coachthaingoan/coachthaingoan','Chọn giờ');
+  return `<h2 style="font-family:var(--serif);font-size:19px;font-weight:800;color:var(--w);margin:34px 0 10px">Quà của chị</h2><div class="materials" style="margin-top:0">${h}</div>`;
+}
 function goCourse(id){ state.view='course'; state.courseId=id; renderCourse(); window.scrollTo(0,0); }
 function renderCourse(){
   const c=findCourse(state.courseId); if(!c){ goHome(); return; }
@@ -393,7 +406,7 @@ function renderCourse(){
   const first=allLessons(c)[0];
   const cta=first?`<button class="btn primary" onclick="goLesson('${c.id}','${first.l.id}')"><span>${st.done>0?'Tiếp tục học':'Bắt đầu học'} →</span></button>`:'';
   const back= state.builderPreview ? `<a class="back" onclick="exitPreview()">← Trình dựng</a>` : (state.courses.length>1 ? `<a class="back" onclick="goHome()">← Khóa học của tôi</a>` : (isAdmin()?`<a class="back" onclick="previewAsStudent()">← Danh sách</a>`:''));
-  view().innerHTML=`<div class="page"><div class="wrap">${back}<div class="detail-head"><div><span class="chip">${st.total} bài học${st.total?` · ${st.pct}% hoàn thành`:''}</span><h1>${esc(c.title)}</h1><div class="desc">${esc(c.description||c.subtitle||'')}</div><div style="margin-top:20px">${cta}</div></div><div class="art card">${art}</div></div><h2 style="font-family:var(--serif);font-size:19px;font-weight:800;color:var(--w);margin:34px 0 4px">Nội dung khóa học</h2>${modules||'<div class="empty"><div class="big">📝</div><h3>Khóa này chưa có bài học</h3></div>'}</div></div>`;
+  view().innerHTML=`<div class="page"><div class="wrap">${back}<div class="detail-head"><div><span class="chip">${st.total} bài học${st.total?` · ${st.pct}% hoàn thành`:''}</span><h1>${esc(c.title)}</h1><div class="desc">${esc(c.description||c.subtitle||'')}</div><div style="margin-top:20px">${cta}</div></div><div class="art card">${art}</div></div><h2 style="font-family:var(--serif);font-size:19px;font-weight:800;color:var(--w);margin:34px 0 4px">Nội dung khóa học</h2>${modules||'<div class="empty"><div class="big">📝</div><h3>Khóa này chưa có bài học</h3></div>'}${giftBox(c)}</div></div>`;
 }
 function goLesson(cid,lid){ state.view='lesson'; state.courseId=cid; state.lessonId=lid; renderLesson(); window.scrollTo(0,0); }
 function renderLesson(){
