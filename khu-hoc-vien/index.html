@@ -544,8 +544,12 @@ function card72(){
   x.strokeStyle='rgba(243,230,202,.55)'; x.lineWidth=3; [[-60,50],[0,66],[56,52],[-30,40],[32,36]].forEach(r=>{x.beginPath();x.moveTo(cx,gy);x.quadraticCurveTo(cx+r[0]*.3,gy+r[1]*.6,cx+r[0],gy+r[1]);x.stroke();});
   x.fillStyle='rgba(30,26,18,.75)'; x.font="500 32px "+SAN; x.fillText('Ngoan ở đây cùng chị · 7 Ngày Trả Mình Trước',W/2,H-110);
   const url=cv.toDataURL('image/png');
-  const a=document.createElement('a'); a.href=url; a.download='the-72-gio.png'; document.body.appendChild(a); a.click(); a.remove();
-  const ov=document.createElement('div'); ov.className='c72ov'; ov.innerHTML=`<div class="c72box"><img src="${url}" alt="Thẻ 72 giờ"><p>Ảnh đã tải về. Nếu chưa thấy, chị <b>nhấn giữ vào ảnh</b> rồi chọn <b>Lưu ảnh</b>.</p><button class="btn primary" onclick="this.closest('.c72ov').remove()"><span>Xong</span></button></div>`; document.body.appendChild(ov);
+  const inApp=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok/i.test(navigator.userAgent||'');
+  if(!inApp){ const a=document.createElement('a'); a.href=url; a.download='the-72-gio.png'; document.body.appendChild(a); a.click(); a.remove(); }
+  const msg=inApp
+    ? `Chị <b>nhấn giữ vào ảnh</b> rồi chọn <b>Lưu ảnh</b> nhé. Nếu Zalo không cho lưu, chị <b>chụp màn hình</b> ảnh này là được, hoặc bấm dấu <b>•••</b> góc trên bên phải, chọn <b>Mở bằng trình duyệt</b> rồi tải lại.`
+    : `Ảnh đã tải về. Nếu chưa thấy, chị <b>nhấn giữ vào ảnh</b> rồi chọn <b>Lưu ảnh</b>.`;
+  const ov=document.createElement('div'); ov.className='c72ov'; ov.innerHTML=`<div class="c72box"><img src="${url}" alt="Thẻ 72 giờ"><p>${msg}</p><button class="btn primary" onclick="this.closest('.c72ov').remove()"><span>Xong</span></button></div>`; document.body.appendChild(ov);
 }
 function fieldHtml(f,lid,val){
   const id='f_'+f.k;
