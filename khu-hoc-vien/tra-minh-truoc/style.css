@@ -360,3 +360,5 @@ h1,h2,h3{text-wrap:wrap}
  .hx-steps{gap:10px;font-size:13.5px}
  .hx-photo{width:min(330px,80vw)}
 }
+
+.hx-reg{color:#6B7471}.hx-reg s{opacity:.85}
