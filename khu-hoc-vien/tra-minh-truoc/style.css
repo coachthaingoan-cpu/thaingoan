@@ -362,3 +362,6 @@ h1,h2,h3{text-wrap:wrap}
 }
 
 .hx-reg{color:#6B7471}.hx-reg s{opacity:.85}
+
+.hx-h1,.hx-for,.hx-no{text-wrap:balance}
+@media (max-width:860px){.hx-h1{font-size:clamp(26px,7.4vw,34px);line-height:1.18}.hx-for{font-size:15.5px}}
